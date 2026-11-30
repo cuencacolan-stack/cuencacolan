@@ -3,4 +3,4 @@ Allow: /
 Disallow: /.github/
 Disallow: /data/
 
-Sitemap: https://cuencacolan.pe/sitemap.xml
+Sitemap: https://www.cuencacolan.pe/sitemap.xml
