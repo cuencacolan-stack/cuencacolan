@@ -1,0 +1,29 @@
+name: Solicitud Corporativa ESG / Servicio EO-RS
+description: Registrar una solicitud de campaña ESG deducible, salvataje 24/7, lodos o aceites.
+labels: ["empresas", "esg"]
+body:
+  - type: input
+    id: organization
+    attributes:
+      label: Empresa o Institución
+      placeholder: Ej. Caja Municipal / Banco / Aseguradora S.A.
+    validations:
+      required: true
+  - type: dropdown
+    id: service
+    attributes:
+      label: Servicio solicitado
+      options:
+        - Campaña ESG 100% Deducible (Valorización Amazónica)
+        - Salvataje ante Siniestros y Volcaduras 24/7
+        - Manejo y Disposición de Lodos (Cuadro 06)
+        - Aceites Vegetales Usados y Residuos Comunes
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Objetivo, alcance y datos de contacto
+      placeholder: Indique objetivo (Memoria SMV, Huella MINAM), teléfono y correo corporativo.
+    validations:
+      required: true

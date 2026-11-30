@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /.github/
+Disallow: /data/
+
+Sitemap: https://cuencacolan.pe/sitemap.xml

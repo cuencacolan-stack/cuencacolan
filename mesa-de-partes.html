@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesa de Partes Digital, Quejas y Reclamos | Cuenca Colán EO-RS MINAM Perú</title>
+  <meta name="description" content="Mesa de Partes Digital oficial y Libro de Quejas y Reclamos de Cuenca Colán E.I.R.L. (EO-RS-00208-2021-MINAM). Envía oficios, bases de subasta, donaciones RAEE y documentos de hasta 25 MB." />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; base-uri 'self'; object-src 'none';" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/png" href="./assets/img/logo-encabezado.png" />
+
+  <!-- Google Fonts: Roboto (Tipografía Universal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Architecture Stylesheet -->
+  <link rel="stylesheet" href="./assets/css/editorial.css" />
+
+  <style>
+    .dropzone-rail {
+      border: 1px dashed var(--hairline-strong);
+      background-color: rgba(22, 66, 50, 0.02);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+      cursor: pointer;
+    }
+    .dropzone-rail:hover,
+    .dropzone-rail.is-dragover {
+      border-color: var(--accent);
+      background-color: rgba(201, 51, 34, 0.05);
+    }
+    textarea.editorial-input {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.55;
+    }
+    @media print {
+      header,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="surface-page">
+
+  <!-- ===================================================================== -->
+  <!-- ENCABEZADO BLANCO PURO CON LOGO PROTAGONISTA (60-30-10)               -->
+  <!-- ===================================================================== -->
+  <header class="header-light sticky top-0 z-50 bg-white/96 backdrop-blur-md rule-b" style="border-top: 3px solid var(--fir);">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <span class="brand-logo-ring h-14 w-14 sm:h-[66px] sm:w-[66px] shrink-0">
+          <img src="./assets/img/logo-encabezado.png" alt="Logo Cuenca Colán E.I.R.L."
+            class="w-full h-full object-contain scale-[1.04]" />
+        </span>
+        <div class="min-w-0 leading-tight">
+          <span class="block font-display font-black text-base sm:text-xl tracking-[-0.02em] uppercase text-ink whitespace-nowrap">
+            Cuenca Colán
+          </span>
+          <span class="hidden sm:block font-mono-code text-[11px] font-semibold text-fir tracking-wider truncate mt-0.5" data-i18n="mdp.sub">
+            EO-RS-00208-2021-MINAM · MESA DE PARTES DIGITAL
+          </span>
+        </div>
+      </div>
+
+      <div class="lang-switch text-ink ml-auto" style="border-left: 0; padding-left: 0;" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="true" onclick="setLanguage('es')">ES</button>
+        <span class="text-[10px] opacity-35" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- BANDA SUPERIOR VERDE ABETO (30% ESTRUCTURAL — CERO TARJETAS)          -->
+  <!-- ===================================================================== -->
+  <section class="surface-fir py-12 sm:py-16 no-print">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <span class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent-light font-semibold" data-i18n="mdp.banner.eyebrow">
+            Canal Oficial de Trámite Documentario y Atención al Usuario
+          </span>
+          <h1 class="mt-3 font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.04] text-white" data-i18n-html="mdp.banner.h1">
+            Mesa de Partes <span class="font-editorial font-normal text-accent-light">Digital</span> y Quejas / Reclamos.
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed" data-i18n-html="mdp.banner.desc">
+            Recepción oficial de oficios, bases de subasta estatal, donaciones RAEE, órdenes de servicio, quejas y reclamos con adjuntos de hasta <strong class="text-white">25 MB</strong> y emisión inmediata de cargo digital.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 lg:text-right font-mono-code text-[11px] text-white/75 space-y-1.5">
+          <div data-i18n-html="mdp.banner.m1">REGISTRO DIGITAL: <strong class="text-white">24/7</strong></div>
+          <div data-i18n-html="mdp.banner.m2">ATENCIÓN: <strong class="text-white">LUN–VIE · 08:00 – 18:00 H</strong></div>
+          <div data-i18n-html="mdp.banner.m3">PESO MÁXIMO ADJUNTO: <strong class="text-accent-light">25 MB</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CUERPO PRINCIPAL: SELECTOR DE CANAL + FORMULARIOS (BLANCO 60%)        -->
+  <!-- ===================================================================== -->
+  <main class="surface-page py-16 sm:py-24">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Selector de Pestañas: Trámite Documentario | Quejas y Reclamos -->
+      <div class="rule-b pb-4 mb-12 flex flex-wrap items-center justify-between gap-6 no-print">
+        <div class="flex items-center gap-8 sm:gap-10" role="tablist" aria-label="Tipo de trámite en Mesa de Partes">
+          <button type="button" id="mdp-tab-tramite" onclick="switchMdpTab('tramite')" role="tab" aria-selected="true"
+            class="portal-tab text-ink" data-i18n="mdp.tab.1">
+            01 · Trámite Documentario
+          </button>
+          <button type="button" id="mdp-tab-reclamo" onclick="switchMdpTab('reclamo')" role="tab" aria-selected="false"
+            class="portal-tab text-ink" data-i18n="mdp.tab.2">
+            02 · Quejas y Reclamos
+          </button>
+        </div>
+        <span class="font-mono-code text-[11px] uppercase tracking-[0.12em] text-subtle" data-i18n-html="mdp.dest">
+          Destino oficial: <strong class="text-ink" data-mail-text="mesadepartes">Canal protegido</strong>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Columna Izquierda: Directorio y Reglas de Recepción -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-8 no-print">
+          <div id="mdp-side-tramite" class="step-fade">
+            <span class="font-mono-code text-[11px] uppercase tracking-[0.14em] text-accent font-semibold" data-i18n="mdp.side1.eyebrow">
+              Mesa de Partes · Documentos
+            </span>
+            <h2 class="mt-2 font-display font-bold text-2xl text-ink" data-i18n="mdp.side1.h2">
+              Ingreso formal de expedientes
+            </h2>
+            <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n-html="mdp.side1.desc">
+              Toda documentación ingresada genera un número de cargo único (<span class="font-mono-code text-xs text-ink font-semibold">MDP-2026-XXXX</span>) con fecha y hora de Lima y huella digital del archivo adjunto.
+            </p>
+          </div>
+
+          <div id="mdp-side-reclamo" class="hidden step-fade">
+            <span class="font-mono-code text-[11px] uppercase tracking-[0.14em] text-accent font-semibold" data-i18n="mdp.side2.eyebrow">
+              Ley N° 29571 · Atención al Usuario
+            </span>
+            <h2 class="mt-2 font-display font-bold text-2xl text-ink" data-i18n="mdp.side2.h2">
+              Registro de Quejas y Reclamos
+            </h2>
+            <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n-html="mdp.side2.desc">
+              Atendemos reclamos sobre nuestros servicios EO-RS, quejas de atención u observaciones ambientales en campo. Plazo máximo de respuesta formal: <strong class="text-ink">15 días hábiles</strong>.
+            </p>
+          </div>
+
+          <div class="pt-6 rule-t space-y-4 font-mono-code text-[11px]">
+            <div>
+              <span class="block text-subtle uppercase text-[10px]">Mesa de Partes Digital</span>
+              <a href="#form-tramite" data-mail-link="mesadepartes" class="text-ink font-semibold hover:text-accent">Canal Mesa de Partes Digital</a>
+            </div>
+            <div>
+              <span class="block text-subtle uppercase text-[10px]">Gerencia General</span>
+              <a href="#form-tramite" data-mail-link="gerencia" class="text-ink font-semibold hover:text-accent">Canal Gerencia General</a>
+            </div>
+            <div>
+              <span class="block text-subtle uppercase text-[10px]">Sostenibilidad y Operaciones EO-RS</span>
+              <a href="#form-tramite" data-mail-link="sostenibilidad" class="text-ink font-semibold hover:text-accent">Canal Sostenibilidad EO-RS</a>
+            </div>
+          </div>
+
+          <div class="pt-6 rule-t text-xs text-muted space-y-2">
+            <span class="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle" data-i18n="mdp.fmt.lbl">Formatos admitidos (Máx. 25 MB)</span>
+            <p data-i18n="mdp.fmt.desc">PDF, DOCX, XLSX, JPG, PNG o archivo comprimido ZIP. Si su expediente supera los 25 MB, puede incluir un enlace de Google Drive / OneDrive.</p>
+          </div>
+        </aside>
+
+        <!-- Columna Derecha: Formularios + Cargo Digital -->
+        <div class="lg:col-span-8">
+
+          <!-- ============================================================= -->
+          <!-- FORMULARIO 01: TRÁMITE DOCUMENTARIO                           -->
+          <!-- ============================================================= -->
+          <form id="form-tramite" class="step-fade formal-form space-y-8" onsubmit="submitTramite(event)">
+            <input id="tr-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label for="tr-doctype" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.doctype">
+                  Tipo de Documento *
+                </label>
+                <select id="tr-doctype" required class="editorial-input">
+                  <option value="Oficio / Carta Formal">Oficio / Carta Formal</option>
+                  <option value="Invitación a Subasta / Bases OCP">Invitación a Subasta / Bases OCP</option>
+                  <option value="Resolución de Baja / Donación RAEE">Resolución de Baja / Donación RAEE</option>
+                  <option value="Orden de Servicio / Facturación">Orden de Servicio / Facturación</option>
+                  <option value="Notificación Administrativa / Legal">Notificación Administrativa / Legal</option>
+                  <option value="Otro Documento">Otro Documento</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tr-org" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.org">
+                  Entidad o Empresa Remitente *
+                </label>
+                <input id="tr-org" type="text" required maxlength="180" placeholder="Razón social o entidad" data-i18n-placeholder="mdp.tr.org.ph" class="editorial-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label for="tr-sender" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.sender">
+                  Nombre del Responsable *
+                </label>
+                <input id="tr-sender" type="text" required maxlength="140" placeholder="Nombre completo" data-i18n-placeholder="mdp.tr.sender.ph" class="editorial-input" />
+              </div>
+
+              <div>
+                <label for="tr-docid" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.docid">
+                  RUC o DNI *
+                </label>
+                <input id="tr-docid" type="text" required maxlength="20" placeholder="Número de RUC o DNI" data-i18n-placeholder="mdp.tr.docid.ph" class="editorial-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label for="tr-email" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.email">
+                  Correo para Cargo Digital *
+                </label>
+                <input id="tr-email" type="email" required maxlength="160" placeholder="correo@entidad.pe" data-i18n-placeholder="mdp.tr.email.ph" class="editorial-input" />
+              </div>
+
+              <div>
+                <label for="tr-phone" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.phone">
+                  Teléfono / WhatsApp *
+                </label>
+                <input id="tr-phone" type="tel" required maxlength="40" placeholder="999 000 000" class="editorial-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="tr-subject" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.subject">
+                Asunto o N° de Documento *
+              </label>
+              <input id="tr-subject" type="text" required maxlength="260" placeholder="N° de oficio o asunto" data-i18n-placeholder="mdp.tr.subject.ph" class="editorial-input" />
+            </div>
+
+            <!-- Carga de Archivo hasta 25 MB -->
+            <div>
+              <span class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold mb-3" data-i18n="mdp.tr.file.lbl">
+                Adjuntar Documento (Hasta 25 MB)
+              </span>
+              <div id="tr-dropzone" class="dropzone-rail p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                onclick="document.getElementById('tr-file').click()">
+                <div class="min-w-0">
+                  <span id="tr-file-name" class="block text-sm font-semibold text-ink truncate" data-i18n="mdp.tr.file.name">
+                    Seleccionar o arrastrar archivo aquí
+                  </span>
+                  <span id="tr-file-meta" class="block font-mono-code text-[11px] text-subtle mt-1" data-i18n="mdp.tr.file.meta">
+                    PDF, DOCX, XLSX, ZIP, JPG o PNG · Máximo 25 MB
+                  </span>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <span class="font-mono-code text-[11px] font-bold uppercase tracking-[0.12em] text-accent underline" data-i18n="mdp.browse">
+                    Examinar
+                  </span>
+                  <button type="button" id="tr-file-clear" onclick="event.stopPropagation(); clearFile('tr');"
+                    class="hidden font-mono-code text-[11px] uppercase text-muted hover:text-ink bg-transparent border-0 cursor-pointer p-0">
+                    [ Quitar ]
+                  </button>
+                </div>
+              </div>
+              <input id="tr-file" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,.rar,.jpg,.jpeg,.png"
+                onchange="handleFileSelect('tr', this.files[0])" />
+              <p id="tr-file-error" class="hidden mt-2 font-mono-code text-xs text-red-700 font-semibold"></p>
+            </div>
+
+            <div>
+              <label for="tr-link" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.link">
+                Enlace Alternativo Drive / OneDrive (Opcional)
+              </label>
+              <input id="tr-link" type="url" placeholder="https://..." class="editorial-input" />
+            </div>
+
+            <div class="pt-4 flex flex-wrap items-center justify-between gap-4">
+              <span class="font-mono-code text-[11px] text-subtle" data-i18n="mdp.tr.hint">
+                Copia simultánea a los 3 correos corporativos
+              </span>
+              <button id="tr-submit-btn" type="submit" class="btn-editorial">
+                <span data-i18n="mdp.tr.submit">Ingresar Documento</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- ============================================================= -->
+          <!-- FORMULARIO 02: QUEJAS Y RECLAMOS                              -->
+          <!-- ============================================================= -->
+          <form id="form-reclamo" class="hidden step-fade formal-form space-y-8" onsubmit="submitReclamo(event)">
+            <input id="rc-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label for="rc-type" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.type">
+                  Naturaleza del Registro *
+                </label>
+                <select id="rc-type" required class="editorial-input">
+                  <option value="Reclamo">Reclamo (Disconformidad con el servicio)</option>
+                  <option value="Queja">Queja (Malestar respecto a la atención)</option>
+                  <option value="Observación Ambiental">Observación Ambiental / Seguridad en Campo</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="rc-org" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.org">
+                  Nombre o Razón Social *
+                </label>
+                <input id="rc-org" type="text" required maxlength="180" placeholder="Persona natural o empresa" data-i18n-placeholder="mdp.rc.org.ph" class="editorial-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label for="rc-docid" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.docid">
+                  DNI o RUC *
+                </label>
+                <input id="rc-docid" type="text" required maxlength="20" placeholder="Número de documento" data-i18n-placeholder="mdp.rc.docid.ph" class="editorial-input" />
+              </div>
+
+              <div>
+                <label for="rc-phone" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.phone">
+                  Teléfono / WhatsApp *
+                </label>
+                <input id="rc-phone" type="tel" required maxlength="40" placeholder="999 000 000" class="editorial-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label for="rc-email" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.email">
+                  Correo de Respuesta Formal *
+                </label>
+                <input id="rc-email" type="email" required maxlength="160" placeholder="correo@ejemplo.pe" data-i18n-placeholder="mdp.rc.email.ph" class="editorial-input" />
+              </div>
+
+              <div>
+                <label for="rc-ref" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.ref">
+                  Servicio, Orden o Lugar del Hecho *
+                </label>
+                <input id="rc-ref" type="text" required maxlength="180" placeholder="Servicio o ubicación" data-i18n-placeholder="mdp.rc.ref.ph" class="editorial-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="rc-detail" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.detail">
+                Detalle de la Queja o Reclamo *
+              </label>
+              <textarea id="rc-detail" required maxlength="1500" placeholder="Describe brevemente los hechos" data-i18n-placeholder="mdp.rc.detail.ph" class="editorial-input"></textarea>
+            </div>
+
+            <div>
+              <label for="rc-request" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.request">
+                Pedido o Solución Solicitada *
+              </label>
+              <input id="rc-request" type="text" required maxlength="400" placeholder="Acción o respuesta esperada" data-i18n-placeholder="mdp.rc.request.ph" class="editorial-input" />
+            </div>
+
+            <!-- Evidencia Adjunta hasta 25 MB -->
+            <div>
+              <span class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold mb-3" data-i18n="mdp.rc.file.lbl">
+                Adjuntar Evidencia o Sustento (Opcional · Hasta 25 MB)
+              </span>
+              <div id="rc-dropzone" class="dropzone-rail p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                onclick="document.getElementById('rc-file').click()">
+                <div class="min-w-0">
+                  <span id="rc-file-name" class="block text-sm font-semibold text-ink truncate" data-i18n="mdp.rc.file.name">
+                    Seleccionar o arrastrar sustento aquí
+                  </span>
+                  <span id="rc-file-meta" class="block font-mono-code text-[11px] text-subtle mt-1" data-i18n="mdp.rc.file.meta">
+                    PDF, fotografías JPG/PNG, DOCX o ZIP · Máximo 25 MB
+                  </span>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <span class="font-mono-code text-[11px] font-bold uppercase tracking-[0.12em] text-accent underline" data-i18n="mdp.browse">
+                    Examinar
+                  </span>
+                  <button type="button" id="rc-file-clear" onclick="event.stopPropagation(); clearFile('rc');"
+                    class="hidden font-mono-code text-[11px] uppercase text-muted hover:text-ink bg-transparent border-0 cursor-pointer p-0">
+                    [ Quitar ]
+                  </button>
+                </div>
+              </div>
+              <input id="rc-file" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,.rar,.jpg,.jpeg,.png"
+                onchange="handleFileSelect('rc', this.files[0])" />
+              <p id="rc-file-error" class="hidden mt-2 font-mono-code text-xs text-red-700 font-semibold"></p>
+            </div>
+
+            <div class="pt-4 flex flex-wrap items-center justify-between gap-4">
+              <span class="font-mono-code text-[11px] text-subtle" data-i18n="mdp.rc.hint">
+                Copia simultánea a los 3 correos corporativos
+              </span>
+              <button id="rc-submit-btn" type="submit" class="btn-editorial">
+                <span data-i18n="mdp.rc.submit">Registrar Queja / Reclamo</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- ============================================================= -->
+          <!-- CARGO OFICIAL DE RECEPCIÓN (CON SELLO ESTAMPADO IMPRIMIBLE)   -->
+          <!-- ============================================================= -->
+          <div id="mdp-cargo-sheet" class="hidden step-fade rule-y-strong py-10">
+            <div class="pb-6 rule-b flex flex-wrap items-center justify-between gap-6">
+              <div>
+                <span id="cargo-eyebrow" class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold">
+                  Cargo Oficial de Mesa de Partes Digital
+                </span>
+                <h2 id="cargo-title" class="mt-1 font-display font-bold text-2xl sm:text-3xl text-ink">
+                  Registro ingresado correctamente
+                </h2>
+                <p id="cargo-time" class="mt-1 font-mono-code text-xs text-muted">-</p>
+              </div>
+              <div class="flex items-center gap-5">
+                <div class="sm:text-right">
+                  <span class="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle">N° de Cargo</span>
+                  <span id="cargo-code" class="font-mono-code text-xl sm:text-2xl font-bold text-accent">-</span>
+                </div>
+                <img src="./assets/img/SELLOS-COLAN.png" alt="Sello oficial de recepción Cuenca Colán E.I.R.L."
+                  class="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0 seal-stamp-in select-none" />
+              </div>
+            </div>
+
+            <div class="py-5 rule-b font-mono-code text-xs text-ink flex items-center gap-3 no-print">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="cargo-dispatch-text">Procesando ingreso...</span>
+            </div>
+
+            <div class="py-6 rule-b grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+              <div>
+                <span class="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle">Clasificación</span>
+                <span id="cargo-type" class="mt-1 block font-semibold text-ink">-</span>
+              </div>
+              <div>
+                <span class="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle">Remitente / Documento</span>
+                <span id="cargo-sender" class="mt-1 block font-semibold text-ink">-</span>
+              </div>
+              <div class="sm:col-span-2">
+                <span class="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle">Asunto / Detalle</span>
+                <span id="cargo-detail" class="mt-1 block text-ink">-</span>
+              </div>
+              <div id="cargo-file-block" class="hidden sm:col-span-2 pt-3 rule-t font-mono-code text-xs">
+                <span class="block text-[10px] uppercase tracking-[0.14em] text-subtle">Archivo Adjunto Verificado</span>
+                <span id="cargo-file-info" class="mt-1 block text-ink font-semibold">-</span>
+                <span id="cargo-file-hash" class="mt-0.5 block text-[11px] text-subtle break-all">-</span>
+              </div>
+            </div>
+
+            <div class="pt-5 font-mono-code text-[11px] text-subtle">
+              Cuenca Colán E.I.R.L. · RUC 20607829749 · Registro MINAM EO-RS-00208-2021 · <span data-mail-text="mesadepartes"></span>
+            </div>
+
+            <div class="pt-8 flex flex-wrap items-center gap-4 no-print">
+              <a id="cargo-mailto" href="#mdp-cargo-sheet" class="btn-editorial" data-i18n="mdp.cargo.mail">
+                Enviar / Adjuntar por Correo
+              </a>
+              <button type="button" onclick="window.print()" class="btn-ghost-ink" data-i18n="mdp.cargo.print">
+                Imprimir / Guardar PDF
+              </button>
+              <button type="button" onclick="copyCargo()" class="btn-ghost-ink" data-i18n="mdp.cargo.copy">
+                Copiar Cargo
+              </button>
+              <button type="button" onclick="resetMdpPortal()" class="link-underline text-[11px] text-muted ml-auto" data-i18n="mdp.cargo.new">
+                Nuevo registro
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER INSTITUCIONAL CON LOGO OFICIAL                                 -->
+  <!-- ===================================================================== -->
+  <footer class="surface-dark pt-14 pb-10 no-print">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 rule-dark-b text-sm items-start">
+        <div class="md:col-span-6 space-y-5">
+          <div class="border-l-2 border-[#d83d2c] pl-5 py-1">
+            <img src="./assets/img/pie-pagina-logo.png" alt="CCOL — Cuenca Colán E.I.R.L. — Nuestro deber es con el medio ambiente y la salud pública"
+              class="h-24 sm:h-28 w-auto max-w-full object-contain brightness-110" />
+          </div>
+          <p class="font-mono-code text-xs sm:text-[13px] font-medium text-white/85">
+            RUC 20607829749 · EO-RS-00208-2021-MINAM · Amazonas — Perú
+          </p>
+        </div>
+
+        <div class="md:col-span-6 md:text-right space-y-1.5 font-mono-code text-xs">
+          <span class="block text-[10px] uppercase tracking-[0.16em] text-white/45 mb-2" data-i18n="ft.emails">Correos Institucionales</span>
+          <a href="#form-tramite" data-mail-link="mesadepartes" class="block text-accent-light hover:underline">Canal Mesa de Partes Digital</a>
+          <a href="#form-tramite" data-mail-link="gerencia" class="block text-white/80 hover:text-accent-light">Canal Gerencia General</a>
+          <a href="#form-tramite" data-mail-link="sostenibilidad" class="block text-white/80 hover:text-accent-light">Canal Sostenibilidad EO-RS</a>
+        </div>
+      </div>
+      <div class="pt-6 font-mono-code text-[11px] text-white/45 flex flex-wrap justify-between gap-4">
+        <span>© 2026 Cuenca Colán E.I.R.L.</span>
+        <span data-i18n="mdp.ft.note">Mesa de Partes Digital · Adjuntos hasta 25 MB</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"
+    class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 bg-[#103226] text-white font-mono-code text-xs uppercase tracking-wider font-bold">
+    Cargo copiado al portapapeles
+  </div>
+
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/backend.js"></script>
+  <script src="./assets/js/mesa-de-partes.js"></script>
+</body>
+</html>

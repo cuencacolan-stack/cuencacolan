@@ -1,0 +1,30 @@
+{
+  "company": {
+    "legalName": "Cuenca Colán E.I.R.L.",
+    "shortName": "Cuenca Colán",
+    "ruc": "20607829749",
+    "minamRegistry": "EO-RS-00208-2021-MINAM",
+    "minamLaw": "D.L. N° 1278",
+    "location": "Amazonas — Perú",
+    "coordinates": "05°38'18\"S 78°31'52\"W",
+    "sinceYear": 2021,
+    "steelPartner": "Aceros Arequipa S.A.",
+    "sanitationPartner": "SENASA (Perú Sano SRL)"
+  },
+  "backend": {
+    "formSubmitHash": "",
+    "githubRepo": "",
+    "responseSlaHours": 24,
+    "maxAjaxAttachmentMB": 4.2,
+    "timeoutMs": 6500
+  },
+  "simulator": {
+    "minBudget": 4500,
+    "maxBudget": 45000,
+    "stepBudget": 1500,
+    "defaultBudget": 10000,
+    "tonsPerThousandSoles": 0.65,
+    "co2FactorPerTon": 1.5,
+    "sunatIrRate": 0.295
+  }
+}

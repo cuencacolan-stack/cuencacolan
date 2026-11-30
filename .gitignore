@@ -1,0 +1,23 @@
+# Secretos y credenciales locales (NUNCA subir a GitHub)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+secrets.*
+credentials.*
+
+# Dependencias y archivos temporales
+node_modules/
+*.log
+*.tmp
+*.bak
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

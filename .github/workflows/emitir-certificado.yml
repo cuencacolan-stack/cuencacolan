@@ -1,0 +1,121 @@
+name: Emitir Certificado QR (EO-RS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Código único del certificado (ej. AMZ-2026-025)"
+        required: true
+        type: string
+      client:
+        description: "Nombre de la empresa o campaña beneficiaria"
+        required: true
+        type: string
+      sector:
+        description: "Sector o marco de reporte (ej. Sector Financiero · SMV)"
+        required: true
+        default: "Campaña ESG Amazónica · Huella de Carbono Perú"
+        type: string
+      tons:
+        description: "Toneladas de metal valorizado (número, ej. 6.50)"
+        required: true
+        type: string
+      basilea:
+        description: "Código Basilea (ej. Código Basilea B1010)"
+        required: true
+        default: "Código Basilea B1010"
+        type: string
+      ticket:
+        description: "Ticket de balanza Aceros Arequipa (ej. AAQ-CH-009420)"
+        required: true
+        type: string
+      location:
+        description: "Ubicación de valorización (ej. Región Amazonas — Perú)"
+        required: true
+        default: "Amazonas — Perú"
+        type: string
+      gps:
+        description: "Coordenadas GPS (ej. -5.6378, -78.5306)"
+        required: false
+        default: "-5.6378, -78.5306"
+        type: string
+      featured:
+        description: "¿Mostrar en los accesos rápidos de la portada?"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  issue-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Registrar certificado en data/certificates.json
+        env:
+          CERT_CODE: ${{ inputs.code }}
+          CERT_CLIENT: ${{ inputs.client }}
+          CERT_SECTOR: ${{ inputs.sector }}
+          CERT_TONS: ${{ inputs.tons }}
+          CERT_BASILEA: ${{ inputs.basilea }}
+          CERT_TICKET: ${{ inputs.ticket }}
+          CERT_LOCATION: ${{ inputs.location }}
+          CERT_GPS: ${{ inputs.gps }}
+          CERT_FEATURED: ${{ inputs.featured }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "data/certificates.json";
+            const db = JSON.parse(fs.readFileSync(file, "utf8"));
+            const code = process.env.CERT_CODE.trim().toUpperCase();
+            if (!/^[A-Z0-9-]{3,32}$/.test(code)) {
+              throw new Error("Código inválido: solo letras, números y guiones (3-32 caracteres).");
+            }
+            const tonsNum = Number(process.env.CERT_TONS);
+            if (Number.isNaN(tonsNum) || tonsNum <= 0) {
+              throw new Error("Tonelaje inválido.");
+            }
+            const co2Num = tonsNum * 1.5;
+            const today = new Date().toISOString().slice(0, 10);
+            const record = {
+              code,
+              label: `${code} (${tonsNum.toFixed(2)} t)`,
+              client: process.env.CERT_CLIENT.trim(),
+              sector: process.env.CERT_SECTOR.trim(),
+              date: today,
+              location: process.env.CERT_LOCATION.trim(),
+              gps: process.env.CERT_GPS.trim(),
+              tons: `${tonsNum.toFixed(2)} t`,
+              tonsNumeric: tonsNum,
+              basilea: process.env.CERT_BASILEA.trim(),
+              co2: `${co2Num.toFixed(2)} t CO₂e`,
+              ticket: process.env.CERT_TICKET.trim().toUpperCase(),
+              plant: "Corporación Aceros Arequipa S.A.",
+              status: "Verificado MINAM · Balanza Calibrada",
+              featured: process.env.CERT_FEATURED === "true"
+            };
+            const idx = db.certificates.findIndex(c => c.code.toUpperCase() === code);
+            if (idx >= 0) {
+              db.certificates[idx] = record;
+            } else {
+              db.certificates.unshift(record);
+            }
+            db.updatedAt = new Date().toISOString();
+            fs.writeFileSync(file, JSON.stringify(db, null, 2) + "\n", "utf8");
+            console.log("Certificado registrado:", code);
+          '
+
+      - name: Guardar cambios en el repositorio
+        env:
+          CERT_CODE: ${{ inputs.code }}
+        run: |
+          SAFE_CODE=$(printf '%s' "$CERT_CODE" | tr '[:lower:]' '[:upper:]' | tr -cd 'A-Z0-9-')
+          git config user.name "Cuenca Colán EO-RS Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/certificates.json
+          git commit -m "cert(qr): emitir certificado ${SAFE_CODE}"
+          git push

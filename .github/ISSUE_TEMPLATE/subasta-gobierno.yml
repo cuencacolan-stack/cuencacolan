@@ -1,0 +1,28 @@
+name: Registro de Subasta o Baja Patrimonial (OCP)
+description: Registrar una invitación a subasta estatal de chatarra/vehículos o donación de bienes RAEE sin pago (Cuadro 05 MINAM).
+labels: ["gobierno", "ocp"]
+body:
+  - type: input
+    id: entity
+    attributes:
+      label: Entidad Pública y Oficina (OCP)
+      placeholder: Ej. Gobierno Regional de Amazonas — Control Patrimonial
+    validations:
+      required: true
+  - type: dropdown
+    id: modality
+    attributes:
+      label: Modalidad
+      options:
+        - Subasta Pública / Restringida de Vehículos y Maquinaria (Chatarra)
+        - Enajenación de Chatarra Ferrosa y Estructuras Metálicas (B1010/B1020)
+        - Donación / Retiro Gratuito de Bienes RAEE (Sin Pago · Dir. 001-2020-EF/54.01)
+        - Acreditación y Carpeta Legal de Postor EO-RS para Padrón OCP
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Región, Resolución de Baja, tonelaje estimado y contacto (.gob.pe)
+    validations:
+      required: true

@@ -1,0 +1,61 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar integridad antes de desplegar
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            JSON.parse(fs.readFileSync("data/config.json", "utf8"));
+            JSON.parse(fs.readFileSync("data/certificates.json", "utf8"));
+            for (const f of ["assets/js/i18n.js", "assets/js/backend.js", "assets/js/app.js", "assets/js/mesa-de-partes.js"]) {
+              new vm.Script(fs.readFileSync(f, "utf8"), { filename: f });
+            }
+            for (const h of ["index.html", "mesa-de-partes.html"]) {
+              const s = fs.readFileSync(h, "utf8");
+              if (!/Content-Security-Policy/i.test(s)) throw new Error("CSP faltante en " + h);
+            }
+            console.log("Verificación pre-despliegue exitosa.");
+          '
+
+  deploy:
+    needs: verify
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetar sitio estático y datos JSON
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Desplegar a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

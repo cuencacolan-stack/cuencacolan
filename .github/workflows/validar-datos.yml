@@ -1,0 +1,85 @@
+name: Validar Seguridad e Integridad
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar JSON, sintaxis JS, CSP, correos protegidos y ausencia de secretos
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+
+            // 1. Validar data/config.json (sin correos en texto plano)
+            const cfg = JSON.parse(fs.readFileSync("data/config.json", "utf8"));
+            if (!cfg.company?.ruc || !cfg.backend) {
+              throw new Error("data/config.json incompleto: requiere company.ruc y backend");
+            }
+            if (cfg.backend.formSubmitHash && !/^[a-fA-F0-9]{16,64}$/.test(cfg.backend.formSubmitHash)) {
+              throw new Error("formSubmitHash inválido en data/config.json");
+            }
+
+            // 2. Validar data/certificates.json
+            const db = JSON.parse(fs.readFileSync("data/certificates.json", "utf8"));
+            if (!Array.isArray(db.certificates) || db.certificates.length === 0) {
+              throw new Error("data/certificates.json debe incluir al menos un certificado");
+            }
+            const seen = new Set();
+            for (const c of db.certificates) {
+              if (!c.code || !c.client || !c.tons || !c.ticket) {
+                throw new Error("Certificado incompleto: " + JSON.stringify(c));
+              }
+              const key = c.code.toUpperCase();
+              if (seen.has(key)) throw new Error("Código duplicado: " + key);
+              seen.add(key);
+            }
+
+            // 3. Validar sintaxis de todos los scripts
+            const jsFiles = ["assets/js/i18n.js", "assets/js/backend.js", "assets/js/app.js", "assets/js/mesa-de-partes.js"];
+            for (const jsFile of jsFiles) {
+              new vm.Script(fs.readFileSync(jsFile, "utf8"), { filename: jsFile });
+            }
+
+            // 4. Verificar CSP, Referrer-Policy y cero correos en texto plano
+            const publicFiles = [
+              "index.html", "mesa-de-partes.html",
+              "data/config.json", ...jsFiles
+            ];
+            for (const htmlFile of ["index.html", "mesa-de-partes.html"]) {
+              const html = fs.readFileSync(htmlFile, "utf8");
+              if (!/http-equiv="Content-Security-Policy"/i.test(html)) {
+                throw new Error(`Falta política CSP en ${htmlFile}`);
+              }
+              if (!/name="referrer"/i.test(html)) {
+                throw new Error(`Falta Referrer-Policy en ${htmlFile}`);
+              }
+            }
+            for (const f of publicFiles) {
+              const content = fs.readFileSync(f, "utf8");
+              if (/@cuencacolan\.pe/i.test(content)) {
+                throw new Error(`Correo corporativo expuesto en texto plano en ${f}`);
+              }
+            }
+
+            // 5. Detectar secretos o tokens filtrados accidentalmente
+            const secretRe = /(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)/;
+            for (const f of [...publicFiles, "data/certificates.json"]) {
+              if (secretRe.test(fs.readFileSync(f, "utf8"))) {
+                throw new Error(`Posible clave privada o token detectado en ${f}`);
+              }
+            }
+
+            console.log(`OK: Seguridad, correos protegidos, CSP, JS y ${db.certificates.length} registros validados.`);
+          '
