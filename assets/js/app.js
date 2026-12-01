@@ -469,6 +469,12 @@
     document.getElementById('portal-empresas').classList.toggle('hidden', !isEmp);
     document.getElementById('portal-gobierno').classList.toggle('hidden', isEmp);
 
+    // Garantizar visibilidad inmediata de todos los bloques del portal activo
+    const activeContainer = document.getElementById(isEmp ? 'portal-empresas' : 'portal-gobierno');
+    if (activeContainer) {
+      activeContainer.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    }
+
     document.getElementById('intake-empresas').classList.toggle('hidden', !isEmp);
     document.getElementById('intake-gobierno').classList.toggle('hidden', isEmp);
 
@@ -867,7 +873,7 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
     els.forEach((el) => observer.observe(el));
   }
