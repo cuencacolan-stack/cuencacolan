@@ -95,20 +95,18 @@
     'sec.t4': 'Contractors, Sludge & Catering',
     'sec.deliv.label': 'Technical documentation included in the Service Order',
 
-    // Section 04 Audit Table
-    'tbl.eyebrow': '04 — Tax & Regulatory Compliance',
-    'tbl.h2': 'Documentary guarantees when contracting our EO-RS directly.',
-    'tbl.desc': 'Technical standard built for Accounting, Compliance, External Audit, OEFA, and Corporate Sustainability teams.',
-    'tbl.th1': 'Audit Criterion',
-    'tbl.th2': 'Cuenca Colán E.I.R.L. (EO-RS MINAM) Backing',
-    'tbl.r1.k': 'SUNAT Tax Deductibility',
-    'tbl.r1.v': 'Environmental service invoice 100% deductible from Corporate Income Tax (Art. 37 LIR) + VAT (IGV) credit.',
-    'tbl.r2.k': 'Material Valorization Traceability',
-    'tbl.r2.v': 'Electronic waybills (GRE) and calibrated weighbridge tickets from direct intake at Corporación Aceros Arequipa S.A.',
-    'tbl.r3.k': 'MINAM Environmental Authorization',
-    'tbl.r3.v': 'Indefinite Authorized Registry <span class="font-mono-code text-xs text-ink font-semibold">EO-RS-00208-2021-MINAM</span> active under L.D. No. 1278 and S.D. No. 014-2017-MINAM.',
-    'tbl.r4.k': 'ESG Proof & SIGERSOL Reporting',
-    'tbl.r4.v': 'EO-RS Valorization Certificate or authorized sanitary landfill Final Disposal Certificate, with technical report signed by a licensed Environmental Engineer, GPS proof, and avoided t CO₂e.',
+    // Section 04 Audit Deliverables (Zero-Friction 4 Pillars)
+    'tbl.eyebrow': '04 — Zero Observations Before SUNAT & OEFA',
+    'tbl.h2': 'What you receive <span class="font-editorial font-normal text-accent">audit-ready.</span>',
+    'tbl.cta': 'Request Proposal',
+    'tbl.r1.k': 'Tax-Deductible before SUNAT',
+    'tbl.r1.v': 'Environmental service invoice (Art. 37 LIR) + VAT (IGV) credit.',
+    'tbl.r2.k': 'Zero OEFA Fine Risk',
+    'tbl.r2.v': 'Authorized <strong class="text-ink font-semibold">EO-RS-00208-2021-MINAM</strong> operation ready for SIGERSOL.',
+    'tbl.r3.k': 'Certified Mill Weighing',
+    'tbl.r3.v': 'Electronic waybills (GRE), Aceros Arequipa S.A. scale ticket & GPS.',
+    'tbl.r4.k': 'Signed Certificate',
+    'tbl.r4.v': 'EO-RS Valorization or Disposal Certificate signed by an Environmental Engineer + CO₂e.',
 
     // Gobierno Section 01
     'gob.s1.eyebrow': '01 — Technical-Legal Backing for Public Entities',

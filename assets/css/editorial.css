@@ -126,6 +126,10 @@ body {
   background-color: var(--bg-alt);
   color: var(--ink);
 }
+.surface-cream {
+  background-color: #f6f1e7;
+  color: var(--ink);
+}
 .surface-fir {
   background-color: var(--bg-fir);
   color: #ffffff;
