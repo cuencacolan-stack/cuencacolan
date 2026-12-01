@@ -61,7 +61,7 @@
       timeoutMs: DEFAULT_TIMEOUT_MS
     }),
     analytics: Object.freeze({
-      ga4MeasurementId: ''
+      ga4MeasurementId: 'G-MS2T9WWKD9'
     }),
     simulator: Object.freeze({
       minBudget: 4500,
@@ -121,6 +121,10 @@
 
   function initAnalytics(measurementId) {
     if (ga4Active || window.location.protocol === 'file:') return;
+    if (typeof global.gtag === 'function') {
+      ga4Active = true;
+      return;
+    }
     const id = (measurementId || '').trim().toUpperCase();
     if (!isValidGa4Id(id)) return;
 

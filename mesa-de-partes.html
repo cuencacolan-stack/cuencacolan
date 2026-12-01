@@ -19,6 +19,17 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Google tag (gtag.js — GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MS2T9WWKD9"></script>
+  <script>
+    if (window.location.protocol !== 'file:') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-MS2T9WWKD9', { anonymize_ip: true, cookie_flags: 'SameSite=None;Secure' });
+    }
+  </script>
+
   <!-- Editorial Architecture Stylesheet -->
   <link rel="stylesheet" href="./assets/css/editorial.css" />
 
