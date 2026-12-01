@@ -167,7 +167,7 @@
   <!-- FULL-BLEED CINEMATIC VIDEO HERO (ZERO CARDS)                          -->
   <!-- ===================================================================== -->
   <section id="hero-stage" class="hero-stage">
-    <!-- Background Video 1: Empresas (Cuenca Amazónica / Río & Bosque) -->
+    <!-- Background Video 1: Empresas (Versión ligera 837 KB por defecto para móvil; 720p HD en escritorio) -->
     <video
       id="hero-video-empresas"
       class="hero-video-layer is-active"
@@ -175,26 +175,33 @@
       muted
       loop
       playsinline
+      webkit-playsinline="true"
+      x5-playsinline="true"
+      disableRemotePlayback
       preload="auto"
       poster="./assets/video/hero-empresas-poster.jpg"
+      data-mobile-src="./assets/video/hero-empresas-mobile.mp4"
+      data-hd-src="./assets/video/hero-empresas.mp4"
       aria-hidden="true">
-      <source src="./assets/video/hero-empresas.mp4" type="video/mp4" />
-      <source src="https://assets.mixkit.co/videos/43605/43605-720.mp4" type="video/mp4" />
+      <source src="./assets/video/hero-empresas-mobile.mp4" type="video/mp4" />
+      <source src="https://assets.mixkit.co/videos/43605/43605-360.mp4" type="video/mp4" />
     </video>
 
-    <!-- Background Video 2: Gobierno (Valorización Siderúrgica & Maquinaria Pesada) -->
+    <!-- Background Video 2: Gobierno (Carga diferida bajo demanda — no consume datos en móvil al abrir Empresas) -->
     <video
       id="hero-video-gobierno"
       class="hero-video-layer is-inactive"
-      autoplay
       muted
       loop
       playsinline
-      preload="auto"
+      webkit-playsinline="true"
+      x5-playsinline="true"
+      disableRemotePlayback
+      preload="none"
       poster="./assets/video/hero-gobierno-poster.jpg"
+      data-mobile-src="./assets/video/hero-gobierno-mobile.mp4"
+      data-hd-src="./assets/video/hero-gobierno.mp4"
       aria-hidden="true">
-      <source src="./assets/video/hero-gobierno.mp4" type="video/mp4" />
-      <source src="https://assets.mixkit.co/videos/17897/17897-720.mp4" type="video/mp4" />
     </video>
 
     <div class="hero-scrim" aria-hidden="true"></div>

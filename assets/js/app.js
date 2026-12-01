@@ -305,17 +305,45 @@
     onScroll();
   }
 
-  // ---------------- CONTROL DE VIDEO HERO (AUTOPLAY GARANTIZADO) ----------------
-  function forcePlayVideo(video) {
-    if (!video || state.videoPaused) return;
+  // ---------------- CONTROL DE VIDEO HERO (LIGERO EN MÓVIL + AUTOPLAY GARANTIZADO) ----------------
+  function shouldUseLightweightVideo() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && (conn.saveData || /2g|3g/i.test(String(conn.effectiveType || '')))) return true;
+    return window.innerWidth < 1024;
+  }
+
+  function ensureVideoSource(video) {
+    if (!video) return;
+    const targetSrc = shouldUseLightweightVideo()
+      ? video.getAttribute('data-mobile-src')
+      : video.getAttribute('data-hd-src');
+    if (!targetSrc) return;
+    if (video.dataset.loadedSrc === targetSrc) return;
+
+    video.dataset.loadedSrc = targetSrc;
     video.muted = true;
     video.defaultMuted = true;
+    video.setAttribute('muted', '');
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', 'true');
+    video.preload = 'auto';
+    video.src = targetSrc;
+    video.load();
+  }
+
+  function forcePlayVideo(video) {
+    if (!video || state.videoPaused) return;
+    ensureVideoSource(video);
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute('muted', '');
     video.playsInline = true;
     video.loop = true;
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Si el navegador bloquea la reproducción hasta una interacción, reintentar automáticamente al primer gesto
+        // Si el navegador móvil pausa autoplay hasta interacción, reintentar al primer toque o scroll
         const resumeOnGesture = () => {
           if (!state.videoPaused) {
             video.muted = true;
@@ -323,10 +351,12 @@
           }
           window.removeEventListener('pointerdown', resumeOnGesture);
           window.removeEventListener('touchstart', resumeOnGesture);
+          window.removeEventListener('scroll', resumeOnGesture);
           window.removeEventListener('keydown', resumeOnGesture);
         };
         window.addEventListener('pointerdown', resumeOnGesture, { once: true, passive: true });
         window.addEventListener('touchstart', resumeOnGesture, { once: true, passive: true });
+        window.addEventListener('scroll', resumeOnGesture, { once: true, passive: true });
         window.addEventListener('keydown', resumeOnGesture, { once: true, passive: true });
       });
     }
@@ -338,6 +368,7 @@
       if (!video) return;
       video.muted = true;
       video.defaultMuted = true;
+      video.setAttribute('muted', '');
       video.playsInline = true;
       video.addEventListener('loadeddata', () => {
         const isActive = (state.portal === 'empresas' && id === 'hero-video-empresas') ||
@@ -350,6 +381,16 @@
         if (isActive && video.paused) forcePlayVideo(video);
       });
     });
+
+    // Asegurar carga óptima inmediata del video inicial (ligero en móvil, HD en escritorio)
+    const vEmp = document.getElementById('hero-video-empresas');
+    if (vEmp) {
+      if (shouldUseLightweightVideo()) {
+        vEmp.dataset.loadedSrc = vEmp.getAttribute('data-mobile-src');
+      } else {
+        ensureVideoSource(vEmp);
+      }
+    }
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && !state.videoPaused) syncHeroVideos();
