@@ -317,7 +317,8 @@
         signal: controller.signal
       });
       const data = await res.json().catch(() => ({}));
-      return { ok: res.ok && (data.success === 'true' || data.success === true || res.status === 200), data, status: res.status };
+      const isSuccess = res.ok && (data.success === 'true' || data.success === true);
+      return { ok: isSuccess, data, status: res.status };
     } finally {
       clearTimeout(timer);
     }
@@ -341,7 +342,8 @@
         signal: controller.signal
       });
       const data = await res.json().catch(() => ({}));
-      return { ok: res.ok && (data.success === 'true' || data.success === true || res.status === 200), data, status: res.status };
+      const isSuccess = res.ok && (data.success === 'true' || data.success === true);
+      return { ok: isSuccess, data, status: res.status };
     } finally {
       clearTimeout(timer);
     }
@@ -400,7 +402,7 @@
       _cc: route.ajaxCc,
       _template: 'table',
       _captcha: 'false',
-      _honey: '',
+      name: payload.organization,
       Codigo_Registro: payload.code,
       Canal: payload.portal === 'gobierno' ? 'Gobierno (OCP / DGA-MEF)' : 'Empresas (B2B / EO-RS)',
       Tipo_o_Servicio: payload.docType || payload.service,
@@ -423,17 +425,18 @@
         return {
           delivered: true,
           mode: 'email-ajax',
-          message: 'Enviado con éxito a los 3 correos corporativos (Sostenibilidad, Gerencia y Mesa de Partes).',
+          message: 'Enviado con éxito a los 3 correos corporativos (Mesa de Partes, Gerencia y Sostenibilidad).',
           mailtoUrl,
           githubIssueUrl
         };
       }
-      const needsAct = result.data && /activat/i.test(String(result.data.message || ''));
+      const rawMsg = String((result.data && result.data.message) || '');
+      const needsAct = /activat|confirm/i.test(rawMsg);
       return {
         delivered: false,
         mode: needsAct ? 'needs-activation' : 'mailto-fallback',
         message: needsAct
-          ? 'Activación única de FormSubmit pendiente en el buzón principal. Usa el botón de correo directo mientras se confirma el enlace de activación.'
+          ? 'Activación pendiente (1 sola vez): abre el correo "Activate Form" en Mesa de Partes (revisa también Spam) para habilitar este dominio. Mientras tanto usa el botón de correo directo.'
           : `Registro ${payload.code} listo. Pulsa el botón de correo para remitir copia inmediata a los 3 buzones corporativos.`,
         mailtoUrl,
         githubIssueUrl
@@ -463,7 +466,7 @@
       _cc: route.ajaxCc,
       _template: 'table',
       _captcha: 'false',
-      _honey: ''
+      name: fields.Entidad_Empresa || fields.Solicitante || 'Mesa de Partes Digital'
     };
 
     if (window.location.protocol === 'file:') {
@@ -553,12 +556,13 @@
           message: 'Enviado con éxito a los 3 correos corporativos (Mesa de Partes, Gerencia y Sostenibilidad).'
         };
       }
-      const needsAct = res.data && /activat/i.test(String(res.data.message || ''));
+      const rawMsg = String((res.data && res.data.message) || '');
+      const needsAct = /activat|confirm/i.test(rawMsg);
       return {
         delivered: false,
         mode: needsAct ? 'needs-activation' : 'mailto-fallback',
         message: needsAct
-          ? 'Activación única de FormSubmit pendiente en el buzón principal. Usa "Enviar / Adjuntar por Correo" mientras se confirma.'
+          ? 'Activación pendiente (1 sola vez): abre el correo "Activate Form" en Mesa de Partes (revisa también Spam) para habilitar este dominio. Mientras tanto usa "Enviar / Adjuntar por Correo".'
           : 'Cargo registrado. Pulsa "Enviar / Adjuntar por Correo" para remitir copia directa a los 3 correos corporativos.'
       };
     } catch (_) {
