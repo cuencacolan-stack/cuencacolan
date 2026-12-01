@@ -905,127 +905,54 @@
     <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
 
       <!-- ================================================================= -->
-      <!-- FLUJO EMPRESAS (3 PASOS CLAROS, SIN TARJETA)                      -->
+      <!-- FORMULARIO DIRECTO EMPRESAS (1 SOLA PANTALLA, CERO FRICCIÓN)      -->
       <!-- ================================================================= -->
       <div id="intake-empresas" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <!-- Columna Izquierda: Estado y Transparencia del Backend -->
         <div class="lg:col-span-4 lg:sticky lg:top-28">
-          <div class="flex items-center gap-4 font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold">
-            <span id="emp-step-counter">PASO 01 / 03</span>
-            <span class="opacity-35">—</span>
-            <span id="emp-step-label">SELECCIONA EL SERVICIO</span>
-          </div>
+          <span class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold" data-i18n="int.emp.eyebrow">
+            Contacto Directo · Empresas
+          </span>
 
-          <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="int.emp.h2">
-            Solicita tu propuesta <span class="font-editorial font-normal text-accent">técnica</span> en 20 segundos.
+          <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="int.emp.h2">
+            Solicita tu propuesta en <span class="font-editorial font-normal text-accent">20 segundos.</span>
           </h2>
 
           <p class="mt-4 text-sm text-muted leading-relaxed" data-i18n="int.emp.desc">
-            Indícanos el servicio que requieres y nuestro equipo de Ingeniería Ambiental te remitirá la propuesta técnico-económica y dossier EO-RS.
+            Elige el servicio y déjanos tus datos. Respondemos en menos de 24 horas hábiles.
           </p>
 
-          <!-- Indicador Arquitectónico Interactivo de 3 Pasos -->
-          <div class="mt-8 flex items-start gap-3" role="navigation" aria-label="Pasos del formulario Empresas">
-            <button type="button" id="emp-crumb-1" onclick="backToEmpStep1()" class="step-crumb is-clickable">
-              <span id="emp-bar-1" class="h-[3px] w-full bg-[#c93322] transition-colors"></span>
-              <span class="step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-bold text-ink transition-colors" data-i18n="int.step1.short">01 · Servicio</span>
-            </button>
-            <div id="emp-crumb-2" class="step-crumb">
-              <span id="emp-bar-2" class="h-[3px] w-full bg-black/15 transition-colors"></span>
-              <span class="step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-semibold text-subtle transition-colors" data-i18n="int.step2.short">02 · Tus datos</span>
-            </div>
-            <div id="emp-crumb-3" class="step-crumb">
-              <span id="emp-bar-3" class="h-[3px] w-full bg-black/15 transition-colors"></span>
-              <span class="step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-semibold text-subtle transition-colors" data-i18n="int.step3.short">03 · Envío</span>
-            </div>
-          </div>
-
-          <div class="mt-10 pt-6 rule-t space-y-2 font-mono-code text-[11px] text-subtle">
-            <div><span data-i18n="int.emp.meta1">INGENIERÍA AMBIENTAL:</span> <span class="text-ink font-semibold" data-mail-text="sostenibilidad">Correo institucional protegido</span></div>
-            <div><span data-i18n="int.emp.meta2">ENVÍO DE PROPUESTA:</span> <span class="text-ink font-semibold" data-i18n="int.sla">&lt; 24 HORAS HÁBILES</span></div>
+          <div class="mt-8 pt-6 rule-t space-y-2 font-mono-code text-[11px] text-subtle">
+            <div><span data-i18n="int.emp.meta1">CORREO:</span> <span class="text-ink font-semibold" data-mail-text="sostenibilidad">Canal institucional</span></div>
+            <div><span data-i18n="int.emp.meta2">RESPUESTA:</span> <span class="text-ink font-semibold" data-i18n="int.sla">&lt; 24 HORAS HÁBILES</span></div>
           </div>
         </div>
 
-        <!-- Columna Derecha: Pasos Interactivos -->
         <div class="lg:col-span-8">
-
-          <!-- PASO 1 EMPRESAS: Filas Interactivas con Hairlines -->
-          <div id="emp-step-1" class="step-fade rule-t">
-            <button type="button" onclick="selectEmpService('Campaña ESG y Valorización Amazónica (100% Deducible)', 'ESG', 'Memoria SMV o campaña ESG')" class="intake-row">
-              <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono-code text-xs text-accent font-bold">01</span>
-                  <span class="font-display font-bold text-lg sm:text-2xl text-ink" data-i18n="int.emp.s1.t">Campaña ESG y Valorización Amazónica</span>
-                  <span class="font-mono-code text-[10px] uppercase tracking-[0.14em] text-accent font-semibold border-b border-[#c93322]/40" data-i18n="int.emp.s1.tag">Bancos · Cajas · Corporaciones</span>
-                </div>
-                <p class="mt-1.5 pl-7 text-sm text-muted" data-i18n="int.emp.s1.d">Servicio deducible ante SUNAT + balanza calibrada Aceros Arequipa + Constancia de Valorización EO-RS.</p>
-              </div>
-              <span class="row-arrow font-mono-code text-xl text-subtle shrink-0" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" onclick="selectEmpService('Atención de Contingencias Viales y Salvataje (24/7)', 'SAL', 'Ruta o ubicación')" class="intake-row">
-              <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono-code text-xs text-accent font-bold">02</span>
-                  <span class="font-display font-bold text-lg sm:text-2xl text-ink" data-i18n="int.emp.s2.t">Contingencias Viales y Salvataje (24/7)</span>
-                </div>
-                <p class="mt-1.5 pl-7 text-sm text-muted" data-i18n="int.emp.s2.d">Aseguradoras y flotas: limpieza de vía (Anexo 01 MINAM), recolección de carga siniestrada y desinfección SENASA.</p>
-              </div>
-              <span class="row-arrow font-mono-code text-xl text-subtle shrink-0" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" onclick="selectEmpService('Evacuación y Disposición Final de Lodos No Peligrosos (Cuadro 06)', 'LOD', 'Volumen estimado')" class="intake-row">
-              <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono-code text-xs text-accent font-bold">03</span>
-                  <span class="font-display font-bold text-lg sm:text-2xl text-ink" data-i18n="int.emp.s3.t">Evacuación de Lodos PTAP, PTAR y Biodigestores (Cuadro 06)</span>
-                </div>
-                <p class="mt-1.5 pl-7 text-sm text-muted" data-i18n="int.emp.s3.d">Evacuación, transporte autorizado y disposición final de lodos no peligrosos en relleno sanitario autorizado, válido para OEFA y SIGERSOL.</p>
-              </div>
-              <span class="row-arrow font-mono-code text-xl text-subtle shrink-0" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" onclick="selectEmpService('Recolección de Aceites Vegetales Usados (AVU) y Residuos No Peligrosos', 'ACE', 'Frecuencia o volumen')" class="intake-row">
-              <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono-code text-xs text-accent font-bold">04</span>
-                  <span class="font-display font-bold text-lg sm:text-2xl text-ink" data-i18n="int.emp.s4.t">Recolección de Aceite de Cocina Usado (AVU) y Residuos No Peligrosos</span>
-                </div>
-                <p class="mt-1.5 pl-7 text-sm text-muted" data-i18n="int.emp.s4.d">Recolección selectiva y valorización formal de aceite vegetal usado para hoteles, restaurantes, comedores industriales y agroempresas.</p>
-              </div>
-              <span class="row-arrow font-mono-code text-xl text-subtle shrink-0" aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          <!-- PASO 2 EMPRESAS: Inputs Claros de Alta Visibilidad -->
-          <form id="emp-step-2" class="hidden step-fade formal-form space-y-8" onsubmit="submitEmpForm(event)">
+          <form id="emp-step-2" class="step-fade formal-form space-y-7" onsubmit="submitEmpForm(event)">
             <input id="emp-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-            <div class="pb-5 rule-b space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span class="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle font-semibold" data-i18n="int.selected">Servicio seleccionado</span>
-                  <span id="emp-selected-label" class="mt-1 block font-display font-bold text-xl text-accent">-</span>
-                </div>
-                <button type="button" onclick="backToEmpStep1()" class="btn-fir-action" data-i18n="int.change">
-                  ← Cambiar servicio
-                </button>
+
+            <!-- Selector de Servicio en 1 Clic -->
+            <div class="pb-5 rule-b">
+              <span class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold mb-3" data-i18n="int.choose.service">
+                Servicio *
+              </span>
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5" role="radiogroup" aria-label="Seleccionar servicio">
+                <button type="button" data-emp-switch="ESG" aria-pressed="true" onclick="switchEmpServiceInline('Campaña ESG y Valorización Amazónica (100% Deducible)', 'ESG')" class="quick-service-tab" data-i18n="int.emp.sw1">ESG Amazonas</button>
+                <button type="button" data-emp-switch="SAL" aria-pressed="false" onclick="switchEmpServiceInline('Atención de Contingencias Viales y Salvataje (24/7)', 'SAL')" class="quick-service-tab" data-i18n="int.emp.sw2">Salvataje 24/7</button>
+                <button type="button" data-emp-switch="LOD" aria-pressed="false" onclick="switchEmpServiceInline('Evacuación y Disposición Final de Lodos No Peligrosos (Cuadro 06)', 'LOD')" class="quick-service-tab" data-i18n="int.emp.sw3">Lodos</button>
+                <button type="button" data-emp-switch="ACE" aria-pressed="false" onclick="switchEmpServiceInline('Recolección de Aceites Vegetales Usados (AVU) y Residuos No Peligrosos', 'ACE')" class="quick-service-tab" data-i18n="int.emp.sw4">Aceite AVU</button>
               </div>
-              <!-- Selector rápido en 1 clic sin perder lo escrito -->
-              <div class="pt-3 rule-t flex flex-wrap items-center gap-x-5 gap-y-2" role="group" aria-label="Cambio rápido de servicio">
-                <span class="font-mono-code text-[10px] uppercase tracking-[0.12em] text-subtle" data-i18n="int.quickswitch">Cambiar rápido:</span>
-                <button type="button" data-emp-switch="ESG" aria-pressed="false" onclick="switchEmpServiceInline('Campaña ESG y Valorización Amazónica (100% Deducible)', 'ESG', 'Memoria SMV o campaña ESG')" class="quick-service-tab" data-i18n="int.emp.sw1">ESG Amazonas</button>
-                <button type="button" data-emp-switch="SAL" aria-pressed="false" onclick="switchEmpServiceInline('Atención de Contingencias Viales y Salvataje (24/7)', 'SAL', 'Ruta o ubicación')" class="quick-service-tab" data-i18n="int.emp.sw2">Salvataje 24/7</button>
-                <button type="button" data-emp-switch="LOD" aria-pressed="false" onclick="switchEmpServiceInline('Evacuación y Disposición Final de Lodos No Peligrosos (Cuadro 06)', 'LOD', 'Volumen estimado')" class="quick-service-tab" data-i18n="int.emp.sw3">Lodos Cuadro 06</button>
-                <button type="button" data-emp-switch="ACE" aria-pressed="false" onclick="switchEmpServiceInline('Recolección de Aceites Vegetales Usados (AVU) y Residuos No Peligrosos', 'ACE', 'Frecuencia o volumen')" class="quick-service-tab" data-i18n="int.emp.sw4">Aceite AVU</button>
-              </div>
+              <p id="emp-service-note" class="mt-3 text-xs text-muted">
+                Campaña ESG deducible ante SUNAT + balanza Aceros Arequipa + Constancia EO-RS.
+              </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
               <div>
                 <label for="emp-company" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.lbl.company">
-                  Empresa o Institución *
+                  Empresa *
                 </label>
-                <input id="emp-company" type="text" required maxlength="160" placeholder="Nombre de la empresa" data-i18n-placeholder="int.ph.company" class="editorial-input" />
+                <input id="emp-company" type="text" required maxlength="160" placeholder="Razón social" data-i18n-placeholder="int.ph.company" class="editorial-input" />
               </div>
 
               <div>
@@ -1036,17 +963,17 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
               <div>
                 <label for="emp-phone" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.lbl.phone">
-                  WhatsApp o Teléfono (+51) *
+                  Teléfono / WhatsApp *
                 </label>
                 <input id="emp-phone" type="tel" required maxlength="40" placeholder="999 000 000" class="editorial-input" />
               </div>
 
               <div>
                 <label for="emp-email" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.lbl.email">
-                  Correo Corporativo (Opcional)
+                  Correo
                 </label>
                 <input id="emp-email" type="email" maxlength="160" placeholder="correo@empresa.pe" data-i18n-placeholder="int.ph.email" class="editorial-input" />
               </div>
@@ -1054,18 +981,12 @@
 
             <div>
               <label for="emp-detail" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.lbl.detail">
-                Objetivo o Alcance Técnico *
+                Mensaje (opcional)
               </label>
-              <input id="emp-detail" type="text" required maxlength="260" placeholder="Alcance del servicio" data-i18n-placeholder="int.ph.detail" class="editorial-input" />
-              <div id="emp-quickfills" class="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono-code text-[11px] text-muted">
-                <!-- Opciones dinámicas según el servicio seleccionado -->
-              </div>
+              <input id="emp-detail" type="text" maxlength="260" placeholder="Ej. ciudad, volumen o fecha estimada" data-i18n-placeholder="int.ph.detail" class="editorial-input" />
             </div>
 
-            <div class="pt-4 rule-t flex flex-wrap items-center justify-between gap-4">
-              <button type="button" onclick="backToEmpStep1()" class="btn-ghost-ink" data-i18n="int.back">
-                ← Volver a servicios
-              </button>
+            <div class="pt-2 flex justify-end">
               <button id="emp-submit-btn" type="submit" class="btn-editorial">
                 <span data-i18n="int.emp.submit">Solicitar Propuesta</span>
                 <span aria-hidden="true">→</span>
@@ -1073,7 +994,7 @@
             </div>
           </form>
 
-          <!-- PASO 3 EMPRESAS: Confirmación y Telemetría de Envío -->
+          <!-- CONFIRMACIÓN EMPRESAS -->
           <div id="emp-step-3" class="hidden step-fade">
             <div class="pb-6 rule-b flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -1126,125 +1047,54 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- FLUJO GOBIERNO (3 PASOS CLAROS, SIN TARJETA)                      -->
+      <!-- FORMULARIO DIRECTO GOBIERNO OCP (1 SOLA PANTALLA, CERO FRICCIÓN)  -->
       <!-- ================================================================= -->
       <div id="intake-gobierno" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div class="lg:col-span-4 lg:sticky lg:top-28">
-          <div class="flex items-center gap-4 font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold">
-            <span id="gob-step-counter">PASO 01 / 03</span>
-            <span class="opacity-35">—</span>
-            <span id="gob-step-label">CONTROL PATRIMONIAL (OCP)</span>
-          </div>
+          <span class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold" data-i18n="int.gob.eyebrow">
+            Control Patrimonial · OCP
+          </span>
 
-          <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="int.gob.h2">
-            Solicita nuestra acreditación <span class="font-editorial font-normal text-accent">EO-RS</span> en 20 segundos.
+          <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="int.gob.h2">
+            Solicita nuestra carpeta <span class="font-editorial font-normal text-accent">EO-RS.</span>
           </h2>
 
           <p class="mt-4 text-sm text-muted leading-relaxed" data-i18n="int.gob.desc">
-            Remitiremos nuestra carpeta legal de postor EO-RS (RUC, Registro Autoritativo MINAM vigente y ficha técnica) directamente al correo de su oficina OCP.
+            Remitimos RUC, Registro MINAM vigente y ficha de postor a tu oficina OCP en menos de 24 h.
           </p>
 
-          <div class="mt-8 flex items-start gap-3" role="navigation" aria-label="Pasos del formulario Gobierno">
-            <button type="button" id="gob-crumb-1" onclick="backToGobStep1()" class="step-crumb is-clickable">
-              <span id="gob-bar-1" class="h-[3px] w-full bg-[#c93322] transition-colors"></span>
-              <span class="step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-bold text-ink transition-colors" data-i18n="int.gob.step1.short">01 · Modalidad</span>
-            </button>
-            <div id="gob-crumb-2" class="step-crumb">
-              <span id="gob-bar-2" class="h-[3px] w-full bg-black/15 transition-colors"></span>
-              <span class="step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-semibold text-subtle transition-colors" data-i18n="int.gob.step2.short">02 · Entidad</span>
-            </div>
-            <div id="gob-crumb-3" class="step-crumb">
-              <span id="gob-bar-3" class="h-[3px] w-full bg-black/15 transition-colors"></span>
-              <span class="step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-semibold text-subtle transition-colors" data-i18n="int.step3.short">03 · Envío</span>
-            </div>
-          </div>
-
-          <div class="mt-10 pt-6 rule-t space-y-2 font-mono-code text-[11px] text-subtle">
-            <div><span data-i18n="int.gob.meta1">MESA DE PARTES OCP:</span> <span class="text-ink font-semibold" data-mail-text="mesadepartes">Correo institucional protegido</span></div>
-            <div><span data-i18n="int.gob.meta2">GERENCIA GENERAL:</span> <span class="text-ink font-semibold" data-mail-text="gerencia">Correo institucional protegido</span></div>
-            <div><span data-i18n="int.gob.meta3">ENVÍO DE CARPETA EO-RS:</span> <span class="text-ink font-semibold" data-i18n="int.sla">&lt; 24 HORAS HÁBILES</span></div>
+          <div class="mt-8 pt-6 rule-t space-y-2 font-mono-code text-[11px] text-subtle">
+            <div><span data-i18n="int.gob.meta1">MESA OCP:</span> <span class="text-ink font-semibold" data-mail-text="mesadepartes">Canal institucional</span></div>
+            <div><span data-i18n="int.gob.meta2">GERENCIA:</span> <span class="text-ink font-semibold" data-mail-text="gerencia">Canal institucional</span></div>
           </div>
         </div>
 
         <div class="lg:col-span-8">
-          <!-- PASO 1 GOBIERNO -->
-          <div id="gob-step-1" class="step-fade rule-t">
-            <button type="button" onclick="selectGobService('Subasta Pública / Restringida de Vehículos y Maquinaria (Chatarra)')" class="intake-row">
-              <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono-code text-xs text-accent font-bold">01</span>
-                  <span class="font-display font-bold text-lg sm:text-2xl text-ink" data-i18n="int.gob.s1.t">Subasta de Vehículos y Maquinaria</span>
-                  <span class="font-mono-code text-[10px] uppercase tracking-[0.14em] text-accent font-semibold border-b border-[#c93322]/40">DGA–MEF · Dir. 0006-2021</span>
-                </div>
-                <p class="mt-1.5 pl-7 text-sm text-muted" data-i18n="int.gob.s1.d">Depósitos de DRTC, Gobiernos Regionales y Municipalidades con resolución de baja patrimonial.</p>
-              </div>
-              <span class="row-arrow font-mono-code text-xl text-subtle shrink-0" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" onclick="selectGobService('Enajenación de Chatarra Ferrosa y Estructuras Metálicas (B1010/B1020)')" class="intake-row">
-              <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono-code text-xs text-accent font-bold">02</span>
-                  <span class="font-display font-bold text-lg sm:text-2xl text-ink" data-i18n="int.gob.s2.t">Chatarra Ferrosa y Estructuras Metálicas</span>
-                </div>
-                <p class="mt-1.5 pl-7 text-sm text-muted" data-i18n="int.gob.s2.d">Mobiliario metálico, tuberías, puentes y lotes ferrosos Lista B Basilea B1010 / B1020.</p>
-              </div>
-              <span class="row-arrow font-mono-code text-xl text-subtle shrink-0" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" onclick="selectGobService('Donación / Retiro Gratuito de Bienes RAEE (Sin Pago · Dir. 001-2020-EF/54.01)')" class="intake-row">
-              <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono-code text-xs text-accent font-bold">03</span>
-                  <span class="font-display font-bold text-lg sm:text-2xl text-ink" data-i18n="int.gob.s3.t">Donación y Retiro de Bienes RAEE</span>
-                  <span class="font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle border-b border-black/25" data-i18n="int.gob.s3.tag">A título gratuito · Sin pago</span>
-                </div>
-                <p class="mt-1.5 pl-7 text-sm text-muted" data-i18n="int.gob.s3.d">No realizamos compra comercial de RAEE. Recibimos equipos en donación sin costo (Cuadro 05 MINAM · Dir. 001-2020-EF/54.01).</p>
-              </div>
-              <span class="row-arrow font-mono-code text-xl text-subtle shrink-0" aria-hidden="true">→</span>
-            </button>
-
-            <button type="button" onclick="selectGobService('Acreditación y Carpeta Legal de Postor EO-RS para Padrón OCP')" class="intake-row">
-              <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono-code text-xs text-accent font-bold">04</span>
-                  <span class="font-display font-bold text-lg sm:text-2xl text-ink" data-i18n="int.gob.s4.t">Solicitar Carpeta Legal de Postor EO-RS</span>
-                </div>
-                <p class="mt-1.5 pl-7 text-sm text-muted" data-i18n="int.gob.s4.d">Remisión inmediata de RUC, Registro Autoritativo MINAM indeterminado y ficha técnica.</p>
-              </div>
-              <span class="row-arrow font-mono-code text-xl text-subtle shrink-0" aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          <!-- PASO 2 GOBIERNO -->
-          <form id="gob-step-2" class="hidden step-fade formal-form space-y-8" onsubmit="submitGobForm(event)">
+          <form id="gob-step-2" class="step-fade formal-form space-y-7" onsubmit="submitGobForm(event)">
             <input id="gob-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-            <div class="pb-5 rule-b space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span class="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle font-semibold" data-i18n="int.gob.selected">Modalidad seleccionada</span>
-                  <span id="gob-selected-label" class="mt-1 block font-display font-bold text-xl text-accent">-</span>
-                </div>
-                <button type="button" onclick="backToGobStep1()" class="btn-fir-action" data-i18n="int.gob.change">
-                  ← Cambiar modalidad
-                </button>
-              </div>
-              <!-- Selector rápido en 1 clic sin perder lo escrito -->
-              <div class="pt-3 rule-t flex flex-wrap items-center gap-x-5 gap-y-2" role="group" aria-label="Cambio rápido de modalidad">
-                <span class="font-mono-code text-[10px] uppercase tracking-[0.12em] text-subtle" data-i18n="int.quickswitch">Cambiar rápido:</span>
-                <button type="button" data-gob-switch="vehiculos" aria-pressed="false" onclick="switchGobServiceInline('Subasta Pública / Restringida de Vehículos y Maquinaria (Chatarra)', 'vehiculos')" class="quick-service-tab" data-i18n="int.gob.sw1">Vehículos</button>
+
+            <!-- Selector de Modalidad en 1 Clic -->
+            <div class="pb-5 rule-b">
+              <span class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold mb-3" data-i18n="int.gob.choose">
+                Modalidad *
+              </span>
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5" role="radiogroup" aria-label="Seleccionar modalidad estatal">
+                <button type="button" data-gob-switch="vehiculos" aria-pressed="true" onclick="switchGobServiceInline('Subasta Pública / Restringida de Vehículos y Maquinaria (Chatarra)', 'vehiculos')" class="quick-service-tab" data-i18n="int.gob.sw1">Vehículos</button>
                 <button type="button" data-gob-switch="chatarra" aria-pressed="false" onclick="switchGobServiceInline('Enajenación de Chatarra Ferrosa y Estructuras Metálicas (B1010/B1020)', 'chatarra')" class="quick-service-tab" data-i18n="int.gob.sw2">Chatarra</button>
-                <button type="button" data-gob-switch="raee" aria-pressed="false" onclick="switchGobServiceInline('Donación / Retiro Gratuito de Bienes RAEE (Sin Pago · Dir. 001-2020-EF/54.01)', 'raee')" class="quick-service-tab" data-i18n="int.gob.sw3">RAEE Gratuito</button>
+                <button type="button" data-gob-switch="raee" aria-pressed="false" onclick="switchGobServiceInline('Donación / Retiro Gratuito de Bienes RAEE (Sin Pago · Dir. 001-2020-EF/54.01)', 'raee')" class="quick-service-tab" data-i18n="int.gob.sw3">RAEE (sin pago)</button>
                 <button type="button" data-gob-switch="carpeta" aria-pressed="false" onclick="switchGobServiceInline('Acreditación y Carpeta Legal de Postor EO-RS para Padrón OCP', 'carpeta')" class="quick-service-tab" data-i18n="int.gob.sw4">Carpeta EO-RS</button>
               </div>
+              <p id="gob-service-note" class="mt-3 text-xs text-muted">
+                Compra de vehículos y maquinaria dados de baja con abono previo del 100% a la cuenta del Estado (Dir. 0006-2021-EF/54.01).
+              </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
               <div>
                 <label for="gob-entity" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.entity">
-                  Entidad Pública y Oficina (OCP) *
+                  Entidad pública *
                 </label>
-                <input id="gob-entity" type="text" required maxlength="180" placeholder="Nombre de la entidad" data-i18n-placeholder="int.gob.ph.entity" class="editorial-input" />
+                <input id="gob-entity" type="text" required maxlength="180" placeholder="Nombre y oficina OCP" data-i18n-placeholder="int.gob.ph.entity" class="editorial-input" />
               </div>
 
               <div>
@@ -1255,34 +1105,31 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
               <div>
                 <label for="gob-contact" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.contact">
-                  Correo Institucional o Celular *
+                  Correo o celular *
                 </label>
-                <input id="gob-contact" type="text" required maxlength="140" placeholder="Correo o teléfono" data-i18n-placeholder="int.gob.ph.contact" class="editorial-input" />
+                <input id="gob-contact" type="text" required maxlength="140" placeholder="Correo institucional o teléfono" data-i18n-placeholder="int.gob.ph.contact" class="editorial-input" />
               </div>
 
               <div>
                 <label for="gob-detail" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.detail">
-                  Región, Resolución o Tonelaje *
+                  Detalle (opcional)
                 </label>
-                <input id="gob-detail" type="text" required maxlength="260" placeholder="Región o tonelaje" data-i18n-placeholder="int.gob.ph.detail" class="editorial-input" />
+                <input id="gob-detail" type="text" maxlength="260" placeholder="Región, resolución o toneladas" data-i18n-placeholder="int.gob.ph.detail" class="editorial-input" />
               </div>
             </div>
 
-            <div class="pt-4 rule-t flex flex-wrap items-center justify-between gap-4">
-              <button type="button" onclick="backToGobStep1()" class="btn-ghost-ink" data-i18n="int.gob.back">
-                ← Volver a modalidades
-              </button>
+            <div class="pt-2 flex justify-end">
               <button id="gob-submit-btn" type="submit" class="btn-editorial">
-                <span data-i18n="int.gob.submit">Solicitar Carpeta de Postor EO-RS</span>
+                <span data-i18n="int.gob.submit">Solicitar Carpeta EO-RS</span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>
           </form>
 
-          <!-- PASO 3 GOBIERNO -->
+          <!-- CONFIRMACIÓN GOBIERNO -->
           <div id="gob-step-3" class="hidden step-fade">
             <div class="pb-6 rule-b flex flex-wrap items-center justify-between gap-4">
               <div>

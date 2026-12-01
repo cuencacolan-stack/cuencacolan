@@ -9,10 +9,11 @@
     portal: 'empresas',
     activeSector: 'banca',
     activeGovModality: 'vehiculos',
-    empService: '',
-    empPrefix: 'CCOL',
+    empService: 'Campaña ESG y Valorización Amazónica (100% Deducible)',
+    empPrefix: 'ESG',
     empLastSummary: '',
-    gobService: '',
+    gobService: 'Subasta Pública / Restringida de Vehículos y Maquinaria (Chatarra)',
+    gobKey: 'vehiculos',
     gobLastSummary: '',
     simBudget: 10000,
     videoPaused: false
@@ -518,38 +519,58 @@
       .join('');
   };
 
-  // ---------------- PROGRESO DE PASOS ----------------
-  function setStepBars(prefix, step) {
-    for (let i = 1; i <= 3; i++) {
-      const bar = document.getElementById(`${prefix}-bar-${i}`);
-      if (bar) {
-        bar.className = i <= step
-          ? 'h-[3px] w-full bg-[#c93322] transition-colors'
-          : 'h-[3px] w-full bg-black/15 transition-colors';
-      }
-      const crumb = document.getElementById(`${prefix}-crumb-${i}`);
-      const lbl = crumb && crumb.querySelector('.step-crumb-label');
-      if (lbl) {
-        lbl.className = i === step
-          ? 'step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-bold text-accent transition-colors'
-          : i < step
-            ? 'step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-bold text-ink transition-colors'
-            : 'step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-semibold text-subtle transition-colors';
-      }
+  const EMP_NOTES = {
+    ESG: {
+      es: 'Campaña ESG deducible ante SUNAT + balanza Aceros Arequipa + Constancia EO-RS.',
+      en: 'SUNAT tax-deductible ESG campaign + Aceros Arequipa weighbridge + EO-RS Certificate.'
+    },
+    SAL: {
+      es: 'Respuesta vial 24/7 en el eje IIRSA Norte + limpieza Anexo 01 MINAM + desinfección SENASA.',
+      en: '24/7 road response along IIRSA North + MINAM Annex 01 cleanup + SENASA disinfection.'
+    },
+    LOD: {
+      es: 'Evacuación de lodos no peligrosos PTAP/PTAR y biodigestores en relleno sanitario autorizado (Cuadro 06).',
+      en: 'Authorized removal & sanitary landfill disposal of non-hazardous PTAP/PTAR sludge (Schedule 06).'
+    },
+    ACE: {
+      es: 'Recolección selectiva y valorización formal de aceite vegetal usado (AVU) con constancia EO-RS.',
+      en: 'Selective collection and formal valorization of used cooking oil (UCO) with EO-RS certificate.'
     }
-  }
+  };
+
+  const GOB_NOTES = {
+    vehiculos: {
+      es: 'Compra de vehículos y maquinaria dados de baja con abono previo del 100% a la cuenta del Estado (Dir. 0006-2021-EF/54.01).',
+      en: 'Acquisition of decommissioned vehicles & machinery with 100% upfront payment to State account (Dir. 0006-2021-EF/54.01).'
+    },
+    chatarra: {
+      es: 'Enajenación de chatarra ferrosa y estructuras metálicas Lista B B1010/B1020 con abono previo y pesaje certificado.',
+      en: 'Ferrous scrap & metal structures disposal (Basel B1010/B1020) with upfront payment and certified weighing.'
+    },
+    raee: {
+      es: 'Transferencia en donación a título gratuito (sin pago) conforme a la Directiva N° 001-2020-EF/54.01 y Cuadro 05 MINAM.',
+      en: 'No-cost donation transfer (no commercial payment) under Directive No. 001-2020-EF/54.01 & MINAM Schedule 05.'
+    },
+    carpeta: {
+      es: 'Envío de RUC, Registro Autoritativo EO-RS MINAM indeterminado y ficha técnica de postor para padrón OCP.',
+      en: 'Delivery of Tax ID (RUC), active indefinite MINAM EO-RS Registry, and technical bidder profile for OCP.'
+    }
+  };
 
   function syncEmpSwitchTabs(codePrefix) {
     document.querySelectorAll('[data-emp-switch]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-emp-switch') === codePrefix));
     });
+    const noteEl = document.getElementById('emp-service-note');
+    const note = EMP_NOTES[codePrefix] || EMP_NOTES.ESG;
+    if (noteEl && note) noteEl.textContent = isEnglish() ? note.en : note.es;
   }
 
   function detectGobKey(serviceName) {
     const s = String(serviceName || '').toLowerCase();
-    if (s.includes('raee')) return 'raee';
-    if (s.includes('chatarra') && s.includes('ferrosa')) return 'chatarra';
-    if (s.includes('carpeta') || s.includes('padrón')) return 'carpeta';
+    if (s.includes('raee') || s.includes('weee')) return 'raee';
+    if ((s.includes('chatarra') && s.includes('ferrosa')) || s.includes('ferrous')) return 'chatarra';
+    if (s.includes('carpeta') || s.includes('padrón') || s.includes('folder')) return 'carpeta';
     return 'vehiculos';
   }
 
@@ -557,6 +578,9 @@
     document.querySelectorAll('[data-gob-switch]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-gob-switch') === key));
     });
+    const noteEl = document.getElementById('gob-service-note');
+    const note = GOB_NOTES[key] || GOB_NOTES.vehiculos;
+    if (noteEl && note) noteEl.textContent = isEnglish() ? note.en : note.es;
   }
 
   window.quickSelectEmp = function (serviceName, codePrefix, detailPlaceholder) {
@@ -571,51 +595,20 @@
     document.getElementById('solicitud').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  window.fillEmpDetail = function (text) {
-    const detailInput = document.getElementById('emp-detail');
-    detailInput.value = text;
-    detailInput.focus();
-  };
-
-  function renderEmpQuickfills(prefix) {
-    const container = document.getElementById('emp-quickfills');
-    if (!container) return;
-    const dict = isEnglish() ? SERVICE_QUICKFILLS_EN : SERVICE_QUICKFILLS;
-    const items = dict[prefix] || dict.ESG;
-    const lbl = isEnglish() ? 'Quick options:' : 'Opciones rápidas:';
-    container.innerHTML = `<span class="text-subtle">${lbl}</span>` + items
-      .map((label) => `<button type="button" onclick="fillEmpDetail('${label}')" class="hover:text-accent transition-colors bg-transparent border-0 text-inherit cursor-pointer p-0 underline font-semibold">+ ${label}</button>`)
-      .join('');
-  }
-
-  // ---------------- FORMULARIO EMPRESAS ----------------
+  // ---------------- FORMULARIO DIRECTO EMPRESAS (1 PANTALLA) ----------------
   window.switchEmpServiceInline = function (serviceName, codePrefix, detailPlaceholder) {
     state.empService = serviceName;
-    state.empPrefix = codePrefix;
-    document.getElementById('emp-selected-label').textContent = serviceName;
-    document.getElementById('emp-detail').placeholder = detailPlaceholder;
-    renderEmpQuickfills(codePrefix);
-    syncEmpSwitchTabs(codePrefix);
+    state.empPrefix = codePrefix || 'ESG';
+    const detailInput = document.getElementById('emp-detail');
+    if (detailInput && detailPlaceholder) detailInput.placeholder = detailPlaceholder;
+    syncEmpSwitchTabs(state.empPrefix);
   };
 
   window.selectEmpService = function (serviceName, codePrefix, detailPlaceholder) {
     window.switchEmpServiceInline(serviceName, codePrefix, detailPlaceholder);
-    document.getElementById('emp-step-1').classList.add('hidden');
     document.getElementById('emp-step-2').classList.remove('hidden');
     document.getElementById('emp-step-3').classList.add('hidden');
-    document.getElementById('emp-step-counter').textContent = isEnglish() ? 'STEP 02 / 03' : 'PASO 02 / 03';
-    document.getElementById('emp-step-label').textContent = isEnglish() ? 'APPLICANT DETAILS' : 'DATOS DEL SOLICITANTE';
-    setStepBars('emp', 2);
     setTimeout(() => document.getElementById('emp-company').focus(), 120);
-  };
-
-  window.backToEmpStep1 = function () {
-    document.getElementById('emp-step-2').classList.add('hidden');
-    document.getElementById('emp-step-3').classList.add('hidden');
-    document.getElementById('emp-step-1').classList.remove('hidden');
-    document.getElementById('emp-step-counter').textContent = isEnglish() ? 'STEP 01 / 03' : 'PASO 01 / 03';
-    document.getElementById('emp-step-label').textContent = isEnglish() ? 'SELECT SERVICE' : 'SELECCIONA EL SERVICIO';
-    setStepBars('emp', 1);
   };
 
   window.submitEmpForm = async function (event) {
@@ -625,16 +618,17 @@
 
     const company = document.getElementById('emp-company').value.trim();
     const senderName = document.getElementById('emp-sender').value.trim();
-    const detail = document.getElementById('emp-detail').value.trim();
+    const rawDetail = document.getElementById('emp-detail').value.trim();
+    const detail = rawDetail || 'Solicitud de propuesta técnico-económica';
     const phone = document.getElementById('emp-phone').value.trim();
     const replyEmail = document.getElementById('emp-email').value.trim();
-    if (!company || !senderName || !detail || !phone) return;
+    if (!company || !senderName || !phone) return;
 
     const submitBtn = document.getElementById('emp-submit-btn');
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando solicitud...';
+    submitBtn.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
 
-    const code = generateCode(state.empPrefix);
+    const code = generateCode(state.empPrefix || 'ESG');
     const payload = {
       code,
       portal: 'empresas',
@@ -652,26 +646,22 @@
       `Servicio: ${state.empService}`,
       `Organización: ${company}`,
       `Responsable: ${senderName}`,
-      `Alcance técnico: ${detail}`,
+      rawDetail ? `Mensaje: ${rawDetail}` : null,
       `Contacto: ${payload.contact}`,
       replyEmail ? `Correo: ${replyEmail}` : null
     ].filter(Boolean).join('\n');
 
     document.getElementById('emp-res-code').textContent = code;
     document.getElementById('emp-res-service').textContent = state.empService;
-    document.getElementById('emp-res-company').textContent = `${company} (${detail})`;
+    document.getElementById('emp-res-company').textContent = rawDetail ? `${company} — ${senderName} (${rawDetail})` : `${company} — ${senderName}`;
 
-    // Enlace de correo listo al instante con los 3 correos corporativos (cero espera)
     document.getElementById('emp-mailto').href = window.ColanBackend.buildMailtoUrl(payload);
 
     document.getElementById('emp-step-2').classList.add('hidden');
     document.getElementById('emp-step-3').classList.remove('hidden');
-    document.getElementById('emp-step-counter').textContent = 'PASO 03 / 03';
-    document.getElementById('emp-step-label').textContent = 'SOLICITUD REGISTRADA';
-    setStepBars('emp', 3);
 
     const dispatchText = document.getElementById('emp-dispatch-text');
-    dispatchText.textContent = 'Enviando copia simultánea a los 3 correos corporativos...';
+    dispatchText.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
 
     try {
       window.ColanBackend.trackEvent('generate_lead', { portal: 'empresas', service: state.empService });
@@ -687,44 +677,32 @@
         ghBtn.classList.add('hidden');
       }
     } catch (_) {
-      dispatchText.textContent = `Registro ${code} listo. Usa el botón de correo para remitir a los 3 buzones corporativos.`;
+      dispatchText.textContent = 'Mensaje enviado';
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = 'Solicitar Propuesta <span aria-hidden="true">→</span>';
+      submitBtn.innerHTML = `${isEnglish() ? 'Request Proposal' : 'Solicitar Propuesta'} <span aria-hidden="true">→</span>`;
     }
   };
 
   window.resetEmpForm = function () {
     document.getElementById('emp-step-2').reset();
     document.getElementById('emp-step-3').classList.add('hidden');
-    window.backToEmpStep1();
+    document.getElementById('emp-step-2').classList.remove('hidden');
+    syncEmpSwitchTabs(state.empPrefix || 'ESG');
   };
 
-  // ---------------- FORMULARIO GOBIERNO ----------------
+  // ---------------- FORMULARIO DIRECTO GOBIERNO (1 PANTALLA) ----------------
   window.switchGobServiceInline = function (serviceName, key) {
     state.gobService = serviceName;
-    document.getElementById('gob-selected-label').textContent = serviceName;
-    syncGobSwitchTabs(key || detectGobKey(serviceName));
+    state.gobKey = key || detectGobKey(serviceName);
+    syncGobSwitchTabs(state.gobKey);
   };
 
   window.selectGobService = function (serviceName) {
     window.switchGobServiceInline(serviceName, detectGobKey(serviceName));
-    document.getElementById('gob-step-1').classList.add('hidden');
     document.getElementById('gob-step-2').classList.remove('hidden');
     document.getElementById('gob-step-3').classList.add('hidden');
-    document.getElementById('gob-step-counter').textContent = isEnglish() ? 'STEP 02 / 03' : 'PASO 02 / 03';
-    document.getElementById('gob-step-label').textContent = isEnglish() ? 'ENTITY DETAILS' : 'DATOS DE LA ENTIDAD';
-    setStepBars('gob', 2);
     setTimeout(() => document.getElementById('gob-entity').focus(), 120);
-  };
-
-  window.backToGobStep1 = function () {
-    document.getElementById('gob-step-2').classList.add('hidden');
-    document.getElementById('gob-step-3').classList.add('hidden');
-    document.getElementById('gob-step-1').classList.remove('hidden');
-    document.getElementById('gob-step-counter').textContent = isEnglish() ? 'STEP 01 / 03' : 'PASO 01 / 03';
-    document.getElementById('gob-step-label').textContent = isEnglish() ? 'ASSET CONTROL (OCP)' : 'CONTROL PATRIMONIAL (OCP)';
-    setStepBars('gob', 1);
   };
 
   window.submitGobForm = async function (event) {
@@ -734,13 +712,14 @@
 
     const entity = document.getElementById('gob-entity').value.trim();
     const senderName = document.getElementById('gob-sender').value.trim();
-    const detail = document.getElementById('gob-detail').value.trim();
+    const rawDetail = document.getElementById('gob-detail').value.trim();
+    const detail = rawDetail || 'Solicitud de carpeta legal EO-RS';
     const contact = document.getElementById('gob-contact').value.trim();
-    if (!entity || !senderName || !detail || !contact) return;
+    if (!entity || !senderName || !contact) return;
 
     const submitBtn = document.getElementById('gob-submit-btn');
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando solicitud OCP...';
+    submitBtn.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
 
     const code = generateCode('OCP');
     const isEmail = contact.includes('@');
@@ -761,25 +740,21 @@
       `Modalidad: ${state.gobService}`,
       `Entidad: ${entity}`,
       `Responsable: ${senderName}`,
-      `Detalle: ${detail}`,
+      rawDetail ? `Detalle: ${rawDetail}` : null,
       `Contacto: ${contact}`
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 
     document.getElementById('gob-res-code').textContent = code;
     document.getElementById('gob-res-service').textContent = state.gobService;
-    document.getElementById('gob-res-entity').textContent = `${entity} (${detail})`;
+    document.getElementById('gob-res-entity').textContent = rawDetail ? `${entity} — ${senderName} (${rawDetail})` : `${entity} — ${senderName}`;
 
-    // Enlace de correo listo al instante con los 3 correos corporativos (cero espera)
     document.getElementById('gob-mailto').href = window.ColanBackend.buildMailtoUrl(payload);
 
     document.getElementById('gob-step-2').classList.add('hidden');
     document.getElementById('gob-step-3').classList.remove('hidden');
-    document.getElementById('gob-step-counter').textContent = 'PASO 03 / 03';
-    document.getElementById('gob-step-label').textContent = 'SOLICITUD REGISTRADA';
-    setStepBars('gob', 3);
 
     const dispatchText = document.getElementById('gob-dispatch-text');
-    dispatchText.textContent = 'Enviando copia simultánea a los 3 correos corporativos...';
+    dispatchText.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
 
     try {
       window.ColanBackend.trackEvent('generate_lead', { portal: 'gobierno', service: state.gobService });
@@ -795,17 +770,18 @@
         ghBtn.classList.add('hidden');
       }
     } catch (_) {
-      dispatchText.textContent = `Registro ${code} listo. Usa el botón de correo para remitir a los 3 buzones corporativos.`;
+      dispatchText.textContent = 'Mensaje enviado';
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = 'Solicitar Carpeta de Postor EO-RS <span aria-hidden="true">→</span>';
+      submitBtn.innerHTML = `${isEnglish() ? 'Request EO-RS Folder' : 'Solicitar Carpeta EO-RS'} <span aria-hidden="true">→</span>`;
     }
   };
 
   window.resetGobForm = function () {
     document.getElementById('gob-step-2').reset();
     document.getElementById('gob-step-3').classList.add('hidden');
-    window.backToGobStep1();
+    document.getElementById('gob-step-2').classList.remove('hidden');
+    syncGobSwitchTabs(state.gobKey || 'vehiculos');
   };
 
   window.copyOrderSummary = function (type) {
@@ -877,22 +853,13 @@
       updateHeroEyebrow();
       window.selectSectorTab(state.activeSector);
       window.selectGovTab(state.activeGovModality);
-      renderEmpQuickfills(state.empPrefix || 'ESG');
+      syncEmpSwitchTabs(state.empPrefix || 'ESG');
+      syncGobSwitchTabs(state.gobKey || 'vehiculos');
       const vBtn = document.getElementById('video-toggle-btn');
       if (vBtn) {
         vBtn.textContent = state.videoPaused
           ? (isEnglish() ? '[ Play video ]' : '[ Reproducir video ]')
           : (isEnglish() ? '[ Pause video ]' : '[ Pausar video ]');
-      }
-      const empLbl = document.getElementById('emp-step-label');
-      const gobLbl = document.getElementById('gob-step-label');
-      if (empLbl && !document.getElementById('emp-step-1').classList.contains('hidden')) {
-        document.getElementById('emp-step-counter').textContent = isEnglish() ? 'STEP 01 / 03' : 'PASO 01 / 03';
-        empLbl.textContent = isEnglish() ? 'SELECT SERVICE' : 'SELECCIONA EL SERVICIO';
-      }
-      if (gobLbl && !document.getElementById('gob-step-1').classList.contains('hidden')) {
-        document.getElementById('gob-step-counter').textContent = isEnglish() ? 'STEP 01 / 03' : 'PASO 01 / 03';
-        gobLbl.textContent = isEnglish() ? 'ASSET CONTROL (OCP)' : 'CONTROL PATRIMONIAL (OCP)';
       }
     };
     syncDynamicLanguage();

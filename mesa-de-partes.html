@@ -144,65 +144,60 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-        <!-- Columna Izquierda: Directorio y Reglas de Recepción -->
-        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-8 no-print">
+        <!-- Columna Izquierda: Directorio Compacto -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-6 no-print">
           <div id="mdp-side-tramite" class="step-fade">
             <span class="font-mono-code text-[11px] uppercase tracking-[0.14em] text-accent font-semibold" data-i18n="mdp.side1.eyebrow">
-              Mesa de Partes · Documentos
+              Mesa de Partes
             </span>
             <h2 class="mt-2 font-display font-bold text-2xl text-ink" data-i18n="mdp.side1.h2">
-              Ingreso formal de expedientes
+              Ingreso de documentos
             </h2>
-            <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n-html="mdp.side1.desc">
-              Toda documentación ingresada genera un número de cargo único (<span class="font-mono-code text-xs text-ink font-semibold">MDP-2026-XXXX</span>) con fecha y hora de Lima y huella digital del archivo adjunto.
+            <p class="mt-2.5 text-sm text-muted leading-relaxed" data-i18n-html="mdp.side1.desc">
+              Emite cargo inmediato (<span class="font-mono-code text-xs text-ink font-semibold">MDP-2026-XXXX</span>) con huella digital SHA-256.
             </p>
           </div>
 
           <div id="mdp-side-reclamo" class="hidden step-fade">
             <span class="font-mono-code text-[11px] uppercase tracking-[0.14em] text-accent font-semibold" data-i18n="mdp.side2.eyebrow">
-              Ley N° 29571 · Atención al Usuario
+              Ley N° 29571
             </span>
             <h2 class="mt-2 font-display font-bold text-2xl text-ink" data-i18n="mdp.side2.h2">
-              Registro de Quejas y Reclamos
+              Quejas y Reclamos
             </h2>
-            <p class="mt-3 text-sm text-muted leading-relaxed" data-i18n-html="mdp.side2.desc">
-              Atendemos reclamos sobre nuestros servicios EO-RS, quejas de atención u observaciones ambientales en campo. Plazo máximo de respuesta formal: <strong class="text-ink">15 días hábiles</strong>.
+            <p class="mt-2.5 text-sm text-muted leading-relaxed" data-i18n-html="mdp.side2.desc">
+              Plazo máximo de respuesta formal: <strong class="text-ink">15 días hábiles</strong>.
             </p>
           </div>
 
-          <div class="pt-6 rule-t space-y-4 font-mono-code text-[11px]">
+          <div class="pt-5 rule-t space-y-3 font-mono-code text-[11px]">
             <div>
-              <span class="block text-subtle uppercase text-[10px]">Mesa de Partes Digital</span>
-              <a href="#form-tramite" data-mail-link="mesadepartes" class="text-ink font-semibold hover:text-accent">Canal Mesa de Partes Digital</a>
+              <span class="block text-subtle uppercase text-[10px]">Mesa de Partes</span>
+              <a href="#form-tramite" data-mail-link="mesadepartes" class="text-ink font-semibold hover:text-accent">Canal Mesa de Partes</a>
             </div>
             <div>
-              <span class="block text-subtle uppercase text-[10px]">Gerencia General</span>
-              <a href="#form-tramite" data-mail-link="gerencia" class="text-ink font-semibold hover:text-accent">Canal Gerencia General</a>
+              <span class="block text-subtle uppercase text-[10px]">Gerencia</span>
+              <a href="#form-tramite" data-mail-link="gerencia" class="text-ink font-semibold hover:text-accent">Canal Gerencia</a>
             </div>
             <div>
-              <span class="block text-subtle uppercase text-[10px]">Sostenibilidad y Operaciones EO-RS</span>
-              <a href="#form-tramite" data-mail-link="sostenibilidad" class="text-ink font-semibold hover:text-accent">Canal Sostenibilidad EO-RS</a>
+              <span class="block text-subtle uppercase text-[10px]">Sostenibilidad</span>
+              <a href="#form-tramite" data-mail-link="sostenibilidad" class="text-ink font-semibold hover:text-accent">Canal Sostenibilidad</a>
             </div>
-          </div>
-
-          <div class="pt-6 rule-t text-xs text-muted space-y-2">
-            <span class="block font-mono-code text-[10px] uppercase tracking-[0.14em] text-subtle" data-i18n="mdp.fmt.lbl">Formatos admitidos (Máx. 25 MB)</span>
-            <p data-i18n="mdp.fmt.desc">PDF, DOCX, XLSX, JPG, PNG o archivo comprimido ZIP. Si su expediente supera los 25 MB, puede incluir un enlace de Google Drive / OneDrive.</p>
           </div>
         </aside>
 
-        <!-- Columna Derecha: Formularios + Cargo Digital -->
+        <!-- Columna Derecha: Formularios Simplificados + Cargo Digital -->
         <div class="lg:col-span-8">
 
           <!-- ============================================================= -->
           <!-- FORMULARIO 01: TRÁMITE DOCUMENTARIO                           -->
           <!-- ============================================================= -->
-          <form id="form-tramite" class="step-fade formal-form space-y-8" onsubmit="submitTramite(event)">
+          <form id="form-tramite" class="step-fade formal-form space-y-6" onsubmit="submitTramite(event)">
             <input id="tr-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label for="tr-doctype" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.doctype">
-                  Tipo de Documento *
+                  Documento *
                 </label>
                 <select id="tr-doctype" required class="editorial-input">
                   <option value="Oficio / Carta Formal">Oficio / Carta Formal</option>
@@ -216,39 +211,39 @@
 
               <div>
                 <label for="tr-org" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.org">
-                  Entidad o Empresa Remitente *
+                  Entidad / Empresa *
                 </label>
                 <input id="tr-org" type="text" required maxlength="180" placeholder="Razón social o entidad" data-i18n-placeholder="mdp.tr.org.ph" class="editorial-input" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label for="tr-sender" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.sender">
-                  Nombre del Responsable *
+                  Responsable *
                 </label>
                 <input id="tr-sender" type="text" required maxlength="140" placeholder="Nombre completo" data-i18n-placeholder="mdp.tr.sender.ph" class="editorial-input" />
               </div>
 
               <div>
                 <label for="tr-docid" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.docid">
-                  RUC o DNI *
+                  RUC / DNI *
                 </label>
                 <input id="tr-docid" type="text" required maxlength="20" placeholder="Número de RUC o DNI" data-i18n-placeholder="mdp.tr.docid.ph" class="editorial-input" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label for="tr-email" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.email">
-                  Correo para Cargo Digital *
+                  Correo *
                 </label>
                 <input id="tr-email" type="email" required maxlength="160" placeholder="correo@entidad.pe" data-i18n-placeholder="mdp.tr.email.ph" class="editorial-input" />
               </div>
 
               <div>
                 <label for="tr-phone" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.phone">
-                  Teléfono / WhatsApp *
+                  Teléfono *
                 </label>
                 <input id="tr-phone" type="tel" required maxlength="40" placeholder="999 000 000" class="editorial-input" />
               </div>
@@ -256,27 +251,24 @@
 
             <div>
               <label for="tr-subject" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.subject">
-                Asunto o N° de Documento *
+                Asunto *
               </label>
-              <input id="tr-subject" type="text" required maxlength="260" placeholder="N° de oficio o asunto" data-i18n-placeholder="mdp.tr.subject.ph" class="editorial-input" />
+              <input id="tr-subject" type="text" required maxlength="260" placeholder="N° de oficio o asunto breve" data-i18n-placeholder="mdp.tr.subject.ph" class="editorial-input" />
             </div>
 
-            <!-- Carga de Archivo hasta 25 MB -->
-            <div>
-              <span class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold mb-3" data-i18n="mdp.tr.file.lbl">
-                Adjuntar Documento (Hasta 25 MB)
-              </span>
-              <div id="tr-dropzone" class="dropzone-rail p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            <!-- Carga Compacta hasta 25 MB + Enlace Drive Desplegable -->
+            <div class="space-y-3">
+              <div id="tr-dropzone" class="dropzone-rail py-3.5 px-4 flex items-center justify-between gap-4"
                 onclick="document.getElementById('tr-file').click()">
                 <div class="min-w-0">
                   <span id="tr-file-name" class="block text-sm font-semibold text-ink truncate" data-i18n="mdp.tr.file.name">
-                    Seleccionar o arrastrar archivo aquí
+                    Adjuntar archivo (PDF, Office, imagen o ZIP · máx. 25 MB)
                   </span>
-                  <span id="tr-file-meta" class="block font-mono-code text-[11px] text-subtle mt-1" data-i18n="mdp.tr.file.meta">
-                    PDF, DOCX, XLSX, ZIP, JPG o PNG · Máximo 25 MB
+                  <span id="tr-file-meta" class="block font-mono-code text-[11px] text-subtle mt-0.5" data-i18n="mdp.tr.file.meta">
+                    Opcional · Verificación SHA-256 automática
                   </span>
                 </div>
-                <div class="flex items-center gap-4 shrink-0">
+                <div class="flex items-center gap-3 shrink-0">
                   <span class="font-mono-code text-[11px] font-bold uppercase tracking-[0.12em] text-accent underline" data-i18n="mdp.browse">
                     Examinar
                   </span>
@@ -288,20 +280,18 @@
               </div>
               <input id="tr-file" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,.rar,.jpg,.jpeg,.png"
                 onchange="handleFileSelect('tr', this.files[0])" />
-              <p id="tr-file-error" class="hidden mt-2 font-mono-code text-xs text-red-700 font-semibold"></p>
+              <p id="tr-file-error" class="hidden font-mono-code text-xs text-red-700 font-semibold"></p>
+
+              <button type="button" id="tr-link-toggle" onclick="toggleDriveLink()"
+                class="font-mono-code text-[11px] text-muted hover:text-accent underline bg-transparent border-0 cursor-pointer p-0" data-i18n="mdp.tr.link.toggle">
+                + Pegar enlace Drive / OneDrive (opcional)
+              </button>
+              <div id="tr-link-wrap" class="hidden pt-1">
+                <input id="tr-link" type="url" placeholder="https://drive.google.com/..." class="editorial-input" />
+              </div>
             </div>
 
-            <div>
-              <label for="tr-link" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.link">
-                Enlace Alternativo Drive / OneDrive (Opcional)
-              </label>
-              <input id="tr-link" type="url" placeholder="https://..." class="editorial-input" />
-            </div>
-
-            <div class="pt-4 flex flex-wrap items-center justify-between gap-4">
-              <span class="font-mono-code text-[11px] text-subtle" data-i18n="mdp.tr.hint">
-                Copia simultánea a los 3 correos corporativos
-              </span>
+            <div class="pt-2 flex justify-end">
               <button id="tr-submit-btn" type="submit" class="btn-editorial">
                 <span data-i18n="mdp.tr.submit">Ingresar Documento</span>
                 <span aria-hidden="true">→</span>
@@ -310,92 +300,89 @@
           </form>
 
           <!-- ============================================================= -->
-          <!-- FORMULARIO 02: QUEJAS Y RECLAMOS                              -->
+          <!-- FORMULARIO 02: QUEJAS Y RECLAMOS (LEY N° 29571 — COMPACTO)    -->
           <!-- ============================================================= -->
-          <form id="form-reclamo" class="hidden step-fade formal-form space-y-8" onsubmit="submitReclamo(event)">
+          <form id="form-reclamo" class="hidden step-fade formal-form space-y-6" onsubmit="submitReclamo(event)">
             <input id="rc-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label for="rc-type" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.type">
-                  Naturaleza del Registro *
+                  Tipo *
                 </label>
                 <select id="rc-type" required class="editorial-input">
-                  <option value="Reclamo">Reclamo (Disconformidad con el servicio)</option>
-                  <option value="Queja">Queja (Malestar respecto a la atención)</option>
-                  <option value="Observación Ambiental">Observación Ambiental / Seguridad en Campo</option>
+                  <option value="Reclamo">Reclamo (sobre el servicio)</option>
+                  <option value="Queja">Queja (sobre la atención)</option>
+                  <option value="Observación Ambiental">Observación Ambiental</option>
                 </select>
               </div>
 
               <div>
                 <label for="rc-org" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.org">
-                  Nombre o Razón Social *
+                  Nombre / Empresa *
                 </label>
                 <input id="rc-org" type="text" required maxlength="180" placeholder="Persona natural o empresa" data-i18n-placeholder="mdp.rc.org.ph" class="editorial-input" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label for="rc-docid" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.docid">
-                  DNI o RUC *
+                  DNI / RUC *
                 </label>
                 <input id="rc-docid" type="text" required maxlength="20" placeholder="Número de documento" data-i18n-placeholder="mdp.rc.docid.ph" class="editorial-input" />
               </div>
 
               <div>
                 <label for="rc-phone" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.tr.phone">
-                  Teléfono / WhatsApp *
+                  Teléfono *
                 </label>
                 <input id="rc-phone" type="tel" required maxlength="40" placeholder="999 000 000" class="editorial-input" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label for="rc-email" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.email">
-                  Correo de Respuesta Formal *
+                  Correo *
                 </label>
                 <input id="rc-email" type="email" required maxlength="160" placeholder="correo@ejemplo.pe" data-i18n-placeholder="mdp.rc.email.ph" class="editorial-input" />
               </div>
 
               <div>
                 <label for="rc-ref" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.ref">
-                  Servicio, Orden o Lugar del Hecho *
+                  Servicio o lugar *
                 </label>
-                <input id="rc-ref" type="text" required maxlength="180" placeholder="Servicio o ubicación" data-i18n-placeholder="mdp.rc.ref.ph" class="editorial-input" />
+                <input id="rc-ref" type="text" required maxlength="180" placeholder="Servicio, orden o ubicación" data-i18n-placeholder="mdp.rc.ref.ph" class="editorial-input" />
               </div>
             </div>
 
             <div>
               <label for="rc-detail" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.detail">
-                Detalle de la Queja o Reclamo *
+                Qué ocurrió *
               </label>
-              <textarea id="rc-detail" required maxlength="1500" placeholder="Describe brevemente los hechos" data-i18n-placeholder="mdp.rc.detail.ph" class="editorial-input"></textarea>
+              <textarea id="rc-detail" required maxlength="1500" style="min-height: 70px;" placeholder="Describe brevemente los hechos" data-i18n-placeholder="mdp.rc.detail.ph" class="editorial-input"></textarea>
             </div>
 
             <div>
               <label for="rc-request" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="mdp.rc.request">
-                Pedido o Solución Solicitada *
+                Solución esperada *
               </label>
               <input id="rc-request" type="text" required maxlength="400" placeholder="Acción o respuesta esperada" data-i18n-placeholder="mdp.rc.request.ph" class="editorial-input" />
             </div>
 
-            <!-- Evidencia Adjunta hasta 25 MB -->
+            <!-- Evidencia Adjunta Compacta hasta 25 MB -->
             <div>
-              <span class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold mb-3" data-i18n="mdp.rc.file.lbl">
-                Adjuntar Evidencia o Sustento (Opcional · Hasta 25 MB)
-              </span>
-              <div id="rc-dropzone" class="dropzone-rail p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              <div id="rc-dropzone" class="dropzone-rail py-3.5 px-4 flex items-center justify-between gap-4"
                 onclick="document.getElementById('rc-file').click()">
                 <div class="min-w-0">
                   <span id="rc-file-name" class="block text-sm font-semibold text-ink truncate" data-i18n="mdp.rc.file.name">
-                    Seleccionar o arrastrar sustento aquí
+                    Adjuntar evidencia (opcional · máx. 25 MB)
                   </span>
-                  <span id="rc-file-meta" class="block font-mono-code text-[11px] text-subtle mt-1" data-i18n="mdp.rc.file.meta">
-                    PDF, fotografías JPG/PNG, DOCX o ZIP · Máximo 25 MB
+                  <span id="rc-file-meta" class="block font-mono-code text-[11px] text-subtle mt-0.5" data-i18n="mdp.rc.file.meta">
+                    PDF, JPG, PNG, DOCX o ZIP
                   </span>
                 </div>
-                <div class="flex items-center gap-4 shrink-0">
+                <div class="flex items-center gap-3 shrink-0">
                   <span class="font-mono-code text-[11px] font-bold uppercase tracking-[0.12em] text-accent underline" data-i18n="mdp.browse">
                     Examinar
                   </span>
@@ -410,10 +397,7 @@
               <p id="rc-file-error" class="hidden mt-2 font-mono-code text-xs text-red-700 font-semibold"></p>
             </div>
 
-            <div class="pt-4 flex flex-wrap items-center justify-between gap-4">
-              <span class="font-mono-code text-[11px] text-subtle" data-i18n="mdp.rc.hint">
-                Copia simultánea a los 3 correos corporativos
-              </span>
+            <div class="pt-2 flex justify-end">
               <button id="rc-submit-btn" type="submit" class="btn-editorial">
                 <span data-i18n="mdp.rc.submit">Registrar Queja / Reclamo</span>
                 <span aria-hidden="true">→</span>

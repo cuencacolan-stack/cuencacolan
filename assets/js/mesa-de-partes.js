@@ -162,10 +162,20 @@
     const input = document.getElementById(`${prefix}-file`);
     if (input) input.value = '';
     document.getElementById(`${prefix}-file-name`).textContent =
-      prefix === 'tr' ? 'Seleccionar o arrastrar archivo aquí' : 'Seleccionar o arrastrar sustento aquí';
+      prefix === 'tr' ? 'Adjuntar archivo (PDF, Office, imagen o ZIP · máx. 25 MB)' : 'Adjuntar evidencia (opcional · máx. 25 MB)';
     document.getElementById(`${prefix}-file-meta`).textContent =
-      prefix === 'tr' ? 'PDF, DOCX, XLSX, ZIP, JPG o PNG · Máximo 25 MB' : 'PDF, fotografías JPG/PNG, DOCX o ZIP · Máximo 25 MB';
+      prefix === 'tr' ? 'Opcional · Verificación SHA-256 automática' : 'PDF, JPG, PNG, DOCX o ZIP';
     document.getElementById(`${prefix}-file-clear`).classList.add('hidden');
+  };
+
+  window.toggleDriveLink = function () {
+    const wrap = document.getElementById('tr-link-wrap');
+    const input = document.getElementById('tr-link');
+    if (!wrap) return;
+    wrap.classList.toggle('hidden');
+    if (!wrap.classList.contains('hidden') && input) {
+      input.focus();
+    }
   };
 
   function setupDragDrop(prefix) {
