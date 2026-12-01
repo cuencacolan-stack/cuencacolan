@@ -124,43 +124,42 @@
 <body data-portal="empresas">
 
   <!-- ===================================================================== -->
-  <!-- HEADER LUMINOSO CON LOGO PROTAGONISTA                                 -->
+  <!-- HEADER LUMINOSO CON LOGO PROTAGONISTA (100% RESPONSIVE SIN SOLAPARSE) -->
   <!-- ===================================================================== -->
   <header id="site-header" class="site-header">
-    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-20 sm:h-24 flex items-center justify-between gap-4">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 md:h-24">
       <!-- Brand Logo Protagonista con Anillo Verde Abeto + Wordmark -->
-      <a href="#hero-stage" onclick="switchPortal('empresas'); return true;" class="flex items-center gap-4 sm:gap-5 min-w-0 group">
-        <span class="brand-logo-ring h-14 w-14 sm:h-[66px] sm:w-[66px] shrink-0 group-hover:scale-[1.03]">
+      <a href="#hero-stage" onclick="switchPortal('empresas'); return true;" class="order-1 flex items-center gap-3 sm:gap-4 py-2.5 md:py-0 shrink-0 group">
+        <span class="brand-logo-ring h-11 w-11 sm:h-14 sm:w-14 md:h-[66px] md:w-[66px] shrink-0 group-hover:scale-[1.03]">
           <img src="./assets/img/logo-encabezado.png" alt="Logo Cuenca Colán E.I.R.L."
             class="w-full h-full object-contain scale-[1.04]" />
         </span>
-        <div class="min-w-0 leading-tight">
-          <span class="block font-display font-black text-base sm:text-xl tracking-[-0.02em] uppercase text-ink whitespace-nowrap">
+        <div class="leading-tight">
+          <span class="block font-display font-black text-sm sm:text-lg md:text-xl tracking-[-0.02em] uppercase text-ink whitespace-nowrap">
             Cuenca Colán
           </span>
-          <span class="hidden sm:block font-mono-code text-[11px] font-semibold text-fir tracking-wider truncate mt-0.5">
+          <span class="block font-mono-code text-[9px] sm:text-[11px] font-semibold text-fir tracking-wider whitespace-nowrap mt-0.5">
             EO-RS-00208-2021-MINAM
           </span>
         </div>
       </a>
 
-      <!-- Right-Aligned Navigation: Empresas | Gobierno | ES/EN -->
-      <div class="flex items-center gap-5 sm:gap-7 ml-auto">
-        <nav class="flex items-center gap-5 sm:gap-7" role="tablist" aria-label="Navegación principal">
-          <button type="button" id="tab-empresas" onclick="switchPortal('empresas')" role="tab" aria-selected="true" class="portal-tab" data-i18n="nav.empresas">
-            Empresas
-          </button>
-          <button type="button" id="tab-gobierno" onclick="switchPortal('gobierno')" role="tab" aria-selected="false" class="portal-tab" data-i18n="nav.gobierno">
-            Gobierno
-          </button>
-        </nav>
-
-        <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="true" onclick="setLanguage('es')">ES</button>
-          <span class="text-[10px] opacity-35" aria-hidden="true">/</span>
-          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
-        </div>
+      <!-- Selector de Idioma: arriba a la derecha en móvil, extremo derecho en escritorio -->
+      <div class="order-2 md:order-3 lang-switch shrink-0" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="true" onclick="setLanguage('es')">ES</button>
+        <span class="text-[10px] opacity-35" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
       </div>
+
+      <!-- Pestañas Principales: fila limpia centrada en móvil, alineada a la derecha en escritorio -->
+      <nav class="order-3 md:order-2 w-full md:w-auto rule-t md:border-t-0 py-2 md:py-0 flex items-center justify-center md:justify-end gap-10 md:gap-7 md:ml-auto md:mr-3" role="tablist" aria-label="Navegación principal">
+        <button type="button" id="tab-empresas" onclick="switchPortal('empresas')" role="tab" aria-selected="true" class="portal-tab" data-i18n="nav.empresas">
+          Empresas
+        </button>
+        <button type="button" id="tab-gobierno" onclick="switchPortal('gobierno')" role="tab" aria-selected="false" class="portal-tab" data-i18n="nav.gobierno">
+          Gobierno
+        </button>
+      </nav>
     </div>
   </header>
 
@@ -202,7 +201,7 @@
     <div class="hero-grain" aria-hidden="true"></div>
 
     <!-- Top Metadata Rail inside Video Hero -->
-    <div class="relative z-10 pt-28 sm:pt-32">
+    <div class="relative z-10 pt-36 sm:pt-40 md:pt-32">
       <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="rule-dark-b pb-4 flex flex-wrap items-center justify-between gap-3 font-mono-code text-[11px] uppercase tracking-[0.12em] text-white/80">
           <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
@@ -363,10 +362,10 @@
               Integramos en una sola cadena autorizada el <strong class="text-ink font-semibold">Registro Autoritativo EO-RS del MINAM</strong>, logística operativa en el nororiente desde 2021, valorización siderúrgica en <strong class="text-ink font-semibold">Corporación Aceros Arequipa S.A.</strong> y facturación corporativa <strong class="text-ink font-semibold">100% deducible ante SUNAT</strong>.
             </p>
 
-            <!-- Sello Oficial Cinético EO-RS (Cero Tarjeta) -->
+            <!-- Sello Oficial EO-RS (Fijo, Sin Rotación — Cero Tarjeta) -->
             <div class="mt-10 pt-8 rule-t flex items-center gap-5">
               <img src="./assets/img/SELLOS-COLAN.png" alt="Sello oficial Cuenca Colán E.I.R.L. — Residuos Sólidos y Limpieza"
-                class="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0 seal-orbit select-none" />
+                class="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0 select-none" />
               <div class="space-y-1">
                 <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-accent" data-i18n="seal.badge">
                   Sello Oficial de Operación EO-RS
@@ -698,10 +697,10 @@
               Postor EO-RS habilitado por el MINAM que garantiza a las Oficinas de Control Patrimonial (OCP) y Abastecimiento abono bancario previo a la cuenta del Estado, desmantelamiento seguro con cuadrilla SCTR y expediente completo conforme a las directivas de la DGA–MEF.
             </p>
 
-            <!-- Sello Oficial Cinético EO-RS (Sector Público) -->
+            <!-- Sello Oficial EO-RS (Fijo, Sin Rotación — Sector Público) -->
             <div class="mt-10 pt-8 rule-t flex items-center gap-5">
               <img src="./assets/img/SELLOS-COLAN.png" alt="Sello oficial Cuenca Colán E.I.R.L. — Residuos Sólidos y Limpieza"
-                class="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0 seal-orbit select-none" />
+                class="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0 select-none" />
               <div class="space-y-1">
                 <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-accent" data-i18n="seal.badge">
                   Sello Oficial de Operación EO-RS

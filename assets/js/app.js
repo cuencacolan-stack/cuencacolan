@@ -871,8 +871,9 @@
     if (params.get('portal') === 'gobierno') {
       window.switchPortal('gobierno');
     }
-    // Sync dynamic JS strings whenever language switches (ES <-> EN)
-    window.addEventListener('colan:langchange', () => {
+
+    // Sincronizar textos dinámicos con el idioma inicial (ES / EN)
+    const syncDynamicLanguage = () => {
       updateHeroEyebrow();
       window.selectSectorTab(state.activeSector);
       window.selectGovTab(state.activeGovModality);
@@ -893,7 +894,9 @@
         document.getElementById('gob-step-counter').textContent = isEnglish() ? 'STEP 01 / 03' : 'PASO 01 / 03';
         gobLbl.textContent = isEnglish() ? 'ASSET CONTROL (OCP)' : 'CONTROL PATRIMONIAL (OCP)';
       }
-    });
+    };
+    syncDynamicLanguage();
+    window.addEventListener('colan:langchange', syncDynamicLanguage);
   }
 
   document.addEventListener('DOMContentLoaded', bootstrap);

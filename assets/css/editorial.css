@@ -85,8 +85,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding-left: 1rem;
-  border-left: 1px solid var(--hairline-strong);
+}
+
+@media (min-width: 768px) {
+  .lang-switch {
+    padding-left: 1rem;
+    border-left: 1px solid var(--hairline-strong);
+  }
 }
 .lang-btn {
   background: transparent;
@@ -789,29 +794,14 @@ input[type='range'].editorial-slider::-moz-range-thumb {
     transition: none;
   }
   .live-dot::after,
-  .seal-orbit,
   .seal-stamp-in {
     animation: none;
   }
 }
 
 /* ==========================================================================
-   OFFICIAL SEAL KINETIC MOTION & STAMP WATERMARK (SELLOS-COLAN.png)
+   OFFICIAL SEAL STAMP (SELLOS-COLAN.png — FIJO SIN ROTACIÓN)
    ========================================================================== */
-@keyframes sealOrbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.seal-orbit {
-  animation: sealOrbit 42s linear infinite;
-  transition: opacity 0.3s ease;
-  will-change: transform;
-}
-
-.seal-orbit:hover {
-  animation-play-state: paused;
-}
 
 @keyframes stampPress {
   0% {
