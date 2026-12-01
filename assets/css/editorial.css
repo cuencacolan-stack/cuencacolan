@@ -423,6 +423,79 @@ body {
   color: #ffffff;
 }
 
+/* Botón destacado Verde Abeto para "Cambiar servicio / modalidad" (alta visibilidad, cero tarjetas) */
+.btn-fir-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: var(--fir);
+  color: #ffffff;
+  border: 1px solid var(--fir);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-fir-action:hover {
+  background-color: var(--bg-dark);
+  border-color: var(--bg-dark);
+  gap: 0.75rem;
+}
+
+/* Barra rápida para alternar de servicio sin perder lo escrito (cero tarjetas) */
+.quick-service-tab {
+  position: relative;
+  padding: 0.45rem 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-service-tab:hover {
+  color: var(--ink);
+}
+
+.quick-service-tab[aria-pressed='true'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 700;
+}
+
+/* Paso interactivo en la columna lateral */
+.step-crumb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+}
+
+.step-crumb.is-clickable {
+  cursor: pointer;
+}
+
+.step-crumb.is-clickable:hover .step-crumb-label {
+  color: var(--accent);
+}
+
 .link-underline {
   display: inline-flex;
   align-items: center;
@@ -538,13 +611,15 @@ body {
 }
 
 .editorial-input::placeholder {
-  color: #82958b;
+  color: #6f847a;
   font-size: 0.92rem;
   font-weight: 400;
 }
 
 .editorial-input:focus {
   border-bottom-color: var(--accent);
+  background-color: rgba(22, 66, 50, 0.03);
+  padding-left: 0.45rem;
 }
 
 /* Tipografía Roboto unificada en toda la web y formularios */

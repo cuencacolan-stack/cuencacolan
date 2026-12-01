@@ -522,11 +522,41 @@
   function setStepBars(prefix, step) {
     for (let i = 1; i <= 3; i++) {
       const bar = document.getElementById(`${prefix}-bar-${i}`);
-      if (!bar) continue;
-      bar.className = i <= step
-        ? 'h-[2px] flex-1 bg-[#c93322] transition-colors'
-        : 'h-[2px] flex-1 bg-black/15 transition-colors';
+      if (bar) {
+        bar.className = i <= step
+          ? 'h-[3px] w-full bg-[#c93322] transition-colors'
+          : 'h-[3px] w-full bg-black/15 transition-colors';
+      }
+      const crumb = document.getElementById(`${prefix}-crumb-${i}`);
+      const lbl = crumb && crumb.querySelector('.step-crumb-label');
+      if (lbl) {
+        lbl.className = i === step
+          ? 'step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-bold text-accent transition-colors'
+          : i < step
+            ? 'step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-bold text-ink transition-colors'
+            : 'step-crumb-label font-mono-code text-[10px] uppercase tracking-[0.12em] font-semibold text-subtle transition-colors';
+      }
     }
+  }
+
+  function syncEmpSwitchTabs(codePrefix) {
+    document.querySelectorAll('[data-emp-switch]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-emp-switch') === codePrefix));
+    });
+  }
+
+  function detectGobKey(serviceName) {
+    const s = String(serviceName || '').toLowerCase();
+    if (s.includes('raee')) return 'raee';
+    if (s.includes('chatarra') && s.includes('ferrosa')) return 'chatarra';
+    if (s.includes('carpeta') || s.includes('padrón')) return 'carpeta';
+    return 'vehiculos';
+  }
+
+  function syncGobSwitchTabs(key) {
+    document.querySelectorAll('[data-gob-switch]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-gob-switch') === key));
+    });
   }
 
   window.quickSelectEmp = function (serviceName, codePrefix, detailPlaceholder) {
@@ -542,8 +572,9 @@
   };
 
   window.fillEmpDetail = function (text) {
-    document.getElementById('emp-detail').value = text;
-    document.getElementById('emp-phone').focus();
+    const detailInput = document.getElementById('emp-detail');
+    detailInput.value = text;
+    detailInput.focus();
   };
 
   function renderEmpQuickfills(prefix) {
@@ -558,26 +589,32 @@
   }
 
   // ---------------- FORMULARIO EMPRESAS ----------------
-  window.selectEmpService = function (serviceName, codePrefix, detailPlaceholder) {
+  window.switchEmpServiceInline = function (serviceName, codePrefix, detailPlaceholder) {
     state.empService = serviceName;
     state.empPrefix = codePrefix;
     document.getElementById('emp-selected-label').textContent = serviceName;
     document.getElementById('emp-detail').placeholder = detailPlaceholder;
     renderEmpQuickfills(codePrefix);
+    syncEmpSwitchTabs(codePrefix);
+  };
+
+  window.selectEmpService = function (serviceName, codePrefix, detailPlaceholder) {
+    window.switchEmpServiceInline(serviceName, codePrefix, detailPlaceholder);
     document.getElementById('emp-step-1').classList.add('hidden');
     document.getElementById('emp-step-2').classList.remove('hidden');
     document.getElementById('emp-step-3').classList.add('hidden');
-    document.getElementById('emp-step-counter').textContent = 'PASO 02 / 03';
-    document.getElementById('emp-step-label').textContent = 'DATOS DEL SOLICITANTE';
+    document.getElementById('emp-step-counter').textContent = isEnglish() ? 'STEP 02 / 03' : 'PASO 02 / 03';
+    document.getElementById('emp-step-label').textContent = isEnglish() ? 'APPLICANT DETAILS' : 'DATOS DEL SOLICITANTE';
     setStepBars('emp', 2);
     setTimeout(() => document.getElementById('emp-company').focus(), 120);
   };
 
   window.backToEmpStep1 = function () {
     document.getElementById('emp-step-2').classList.add('hidden');
+    document.getElementById('emp-step-3').classList.add('hidden');
     document.getElementById('emp-step-1').classList.remove('hidden');
-    document.getElementById('emp-step-counter').textContent = 'PASO 01 / 03';
-    document.getElementById('emp-step-label').textContent = 'SELECCIONA EL SERVICIO';
+    document.getElementById('emp-step-counter').textContent = isEnglish() ? 'STEP 01 / 03' : 'PASO 01 / 03';
+    document.getElementById('emp-step-label').textContent = isEnglish() ? 'SELECT SERVICE' : 'SELECCIONA EL SERVICIO';
     setStepBars('emp', 1);
   };
 
@@ -664,23 +701,29 @@
   };
 
   // ---------------- FORMULARIO GOBIERNO ----------------
-  window.selectGobService = function (serviceName) {
+  window.switchGobServiceInline = function (serviceName, key) {
     state.gobService = serviceName;
     document.getElementById('gob-selected-label').textContent = serviceName;
+    syncGobSwitchTabs(key || detectGobKey(serviceName));
+  };
+
+  window.selectGobService = function (serviceName) {
+    window.switchGobServiceInline(serviceName, detectGobKey(serviceName));
     document.getElementById('gob-step-1').classList.add('hidden');
     document.getElementById('gob-step-2').classList.remove('hidden');
     document.getElementById('gob-step-3').classList.add('hidden');
-    document.getElementById('gob-step-counter').textContent = 'PASO 02 / 03';
-    document.getElementById('gob-step-label').textContent = 'DATOS DE LA ENTIDAD';
+    document.getElementById('gob-step-counter').textContent = isEnglish() ? 'STEP 02 / 03' : 'PASO 02 / 03';
+    document.getElementById('gob-step-label').textContent = isEnglish() ? 'ENTITY DETAILS' : 'DATOS DE LA ENTIDAD';
     setStepBars('gob', 2);
     setTimeout(() => document.getElementById('gob-entity').focus(), 120);
   };
 
   window.backToGobStep1 = function () {
     document.getElementById('gob-step-2').classList.add('hidden');
+    document.getElementById('gob-step-3').classList.add('hidden');
     document.getElementById('gob-step-1').classList.remove('hidden');
-    document.getElementById('gob-step-counter').textContent = 'PASO 01 / 03';
-    document.getElementById('gob-step-label').textContent = 'CONTROL PATRIMONIAL (OCP)';
+    document.getElementById('gob-step-counter').textContent = isEnglish() ? 'STEP 01 / 03' : 'PASO 01 / 03';
+    document.getElementById('gob-step-label').textContent = isEnglish() ? 'ASSET CONTROL (OCP)' : 'CONTROL PATRIMONIAL (OCP)';
     setStepBars('gob', 1);
   };
 
