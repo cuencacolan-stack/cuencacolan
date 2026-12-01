@@ -21,14 +21,14 @@
     'hero.eyebrow.gob': 'MINAM Authorized EO-RS · Directive No. 0006-2021-EF/54.01 (DGA–MEF)',
 
     // Hero Empresas
-    'hero.emp.h1': 'Scrap metal recycling and ESG projects <span class="font-editorial text-accent font-normal">tax-deductible before SUNAT</span> with MINAM backing.',
-    'hero.emp.desc': 'We are a <strong class="text-ink font-semibold">MINAM-authorized Solid Waste Operator (EO-RS)</strong> in Peru executing ESG scrap-metal collection and steel-mill recycling in the Amazon under a B2B Service Order. Your company <strong class="text-ink font-semibold">deducts 100% before SUNAT</strong>, recovers VAT (IGV), and receives an <strong class="text-ink font-semibold">EO-RS Recycling & Valorization Certificate</strong> backed by calibrated weighbridge tickets from <strong class="text-ink font-semibold">Aceros Arequipa S.A.</strong>',
+    'hero.emp.h1': 'Scrap metal recycling and ESG projects <span class="font-editorial text-accent-light font-normal">tax-deductible before SUNAT</span> with MINAM backing.',
+    'hero.emp.desc': 'We are a <strong class="text-white font-semibold">MINAM-authorized Solid Waste Operator (EO-RS)</strong> in Peru executing ESG scrap-metal collection and steel-mill recycling in the Amazon under a B2B Service Order. Your company <strong class="text-white font-semibold">deducts 100% before SUNAT</strong>, recovers VAT (IGV), and receives an <strong class="text-white font-semibold">EO-RS Recycling & Valorization Certificate</strong> backed by calibrated weighbridge tickets from <strong class="text-white font-semibold">Aceros Arequipa S.A.</strong>',
     'hero.cta.proposal': 'Request Proposal',
     'hero.cta.mdp': 'Filing Desk',
 
     // Hero Gobierno
-    'hero.gob.h1': 'Acquisition of state scrap and vehicles with <span class="font-editorial text-accent font-normal">upfront payment</span> and MINAM backing.',
-    'hero.gob.desc': 'Authorized <strong class="text-ink font-semibold">EO-RS MINAM (L.D. No. 1278)</strong> bidder for public and restricted auctions under <strong class="text-ink font-semibold">Directive No. 0006-2021-EF/54.01</strong>: we buy and remove vehicles, machinery, and metal scrap with <strong class="text-ink font-semibold">100% upfront payment</strong> to the State / CUT account; we also perform <strong class="text-ink font-semibold">no-cost WEEE / IT equipment donation removal (no payment)</strong> under <strong class="text-ink font-semibold">Directive No. 001-2020-EF/54.01</strong> for <strong class="text-ink font-semibold">OCP & OCI</strong>.',
+    'hero.gob.h1': 'Acquisition of state scrap and vehicles with <span class="font-editorial text-accent-light font-normal">upfront payment</span> and MINAM backing.',
+    'hero.gob.desc': 'Authorized <strong class="text-white font-semibold">EO-RS MINAM (L.D. No. 1278)</strong> bidder for public and restricted auctions under <strong class="text-white font-semibold">Directive No. 0006-2021-EF/54.01</strong>: we buy and remove vehicles, machinery, and metal scrap with <strong class="text-white font-semibold">100% upfront payment</strong> to the State / CUT account; we also perform <strong class="text-white font-semibold">no-cost WEEE / IT equipment donation removal (no payment)</strong> under <strong class="text-white font-semibold">Directive No. 001-2020-EF/54.01</strong> for <strong class="text-white font-semibold">OCP & OCI</strong>.',
 
     // Emerald 3-Step Band
     'steps.emp.1.t': '01 / B2B SERVICE ORDER',

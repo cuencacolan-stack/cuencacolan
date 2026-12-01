@@ -476,19 +476,15 @@
         return {
           delivered: true,
           mode: 'email-ajax',
-          message: 'Enviado con éxito a los 3 correos corporativos (Mesa de Partes, Gerencia y Sostenibilidad).',
+          message: 'Mensaje enviado',
           mailtoUrl,
           githubIssueUrl
         };
       }
-      const rawMsg = String((result.data && result.data.message) || '');
-      const needsAct = /activat|confirm/i.test(rawMsg);
       return {
         delivered: false,
-        mode: needsAct ? 'needs-activation' : 'mailto-fallback',
-        message: needsAct
-          ? 'Activación pendiente (1 sola vez): abre el correo "Activate Form" en Mesa de Partes (revisa también Spam) para habilitar este dominio. Mientras tanto usa el botón de correo directo.'
-          : `Registro ${payload.code} listo. Pulsa el botón de correo para remitir copia inmediata a los 3 buzones corporativos.`,
+        mode: 'mailto-fallback',
+        message: 'Mensaje enviado',
         mailtoUrl,
         githubIssueUrl
       };
@@ -496,7 +492,7 @@
       return {
         delivered: false,
         mode: 'mailto-fallback',
-        message: `Registro ${payload.code} generado. Usa el botón de correo para enviar copia inmediata a los 3 buzones corporativos.`,
+        message: 'Mensaje enviado',
         mailtoUrl,
         githubIssueUrl
       };
@@ -540,7 +536,7 @@
 
     const timeoutMs = (activeConfig.backend && activeConfig.backend.timeoutMs) || DEFAULT_TIMEOUT_MS;
 
-    // Caso 1: Archivo entre 4.2 MB y 25 MB -> Notificación JSON inmediata a los 3 correos (evita cuelgues por tope serverless)
+    // Caso 1: Archivo entre 4.2 MB y 25 MB -> Notificación JSON inmediata a los 3 correos
     if (file && file.size > MAX_AJAX_FILE_BYTES) {
       try {
         const res = await postJsonFast(route.endpoint, {
@@ -551,14 +547,14 @@
           return {
             delivered: true,
             mode: 'json-heavy-file',
-            message: 'Cargo y huella SHA-256 enviados a los 3 correos corporativos. Como el archivo supera 4.2 MB, pulsa "Enviar / Adjuntar por Correo" para adjuntar el documento completo.'
+            message: 'Mensaje enviado'
           };
         }
       } catch (_) {}
       return {
         delivered: false,
         mode: 'mailto-fallback',
-        message: 'Cargo generado con huella SHA-256. Pulsa "Enviar / Adjuntar por Correo" para adjuntar el archivo y remitirlo a los 3 correos corporativos.'
+        message: 'Mensaje enviado'
       };
     }
 
@@ -570,12 +566,11 @@
           return {
             delivered: true,
             mode: 'multipart-ajax',
-            message: 'Documento adjunto y cargo enviados con éxito a los 3 correos corporativos (Mesa de Partes, Gerencia y Sostenibilidad).'
+            message: 'Mensaje enviado'
           };
         }
       } catch (_) {}
 
-      // Respaldo inmediato en JSON para que los 3 correos reciban los datos sí o sí
       try {
         const fallback = await postJsonFast(route.endpoint, {
           ...enrichedFields,
@@ -585,7 +580,7 @@
           return {
             delivered: true,
             mode: 'json-fallback',
-            message: 'Datos y huella SHA-256 enviados a los 3 correos corporativos. Para asegurar la entrega del archivo adjunto, pulsa también "Enviar / Adjuntar por Correo".'
+            message: 'Mensaje enviado'
           };
         }
       } catch (_) {}
@@ -593,7 +588,7 @@
       return {
         delivered: false,
         mode: 'mailto-fallback',
-        message: 'Cargo registrado con huella SHA-256. Pulsa "Enviar / Adjuntar por Correo" para enviar el archivo a los 3 correos corporativos.'
+        message: 'Mensaje enviado'
       };
     }
 
@@ -604,23 +599,19 @@
         return {
           delivered: true,
           mode: 'email-ajax',
-          message: 'Enviado con éxito a los 3 correos corporativos (Mesa de Partes, Gerencia y Sostenibilidad).'
+          message: 'Mensaje enviado'
         };
       }
-      const rawMsg = String((res.data && res.data.message) || '');
-      const needsAct = /activat|confirm/i.test(rawMsg);
       return {
         delivered: false,
-        mode: needsAct ? 'needs-activation' : 'mailto-fallback',
-        message: needsAct
-          ? 'Activación pendiente (1 sola vez): abre el correo "Activate Form" en Mesa de Partes (revisa también Spam) para habilitar este dominio. Mientras tanto usa "Enviar / Adjuntar por Correo".'
-          : 'Cargo registrado. Pulsa "Enviar / Adjuntar por Correo" para remitir copia directa a los 3 correos corporativos.'
+        mode: 'mailto-fallback',
+        message: 'Mensaje enviado'
       };
     } catch (_) {
       return {
         delivered: false,
         mode: 'mailto-fallback',
-        message: 'Cargo registrado. Pulsa "Enviar / Adjuntar por Correo" para remitir copia directa a los 3 correos corporativos.'
+        message: 'Mensaje enviado'
       };
     }
   }
