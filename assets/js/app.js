@@ -584,10 +584,11 @@
     if (honey && honey.value) return;
 
     const company = document.getElementById('emp-company').value.trim();
+    const senderName = document.getElementById('emp-sender').value.trim();
     const detail = document.getElementById('emp-detail').value.trim();
     const phone = document.getElementById('emp-phone').value.trim();
     const replyEmail = document.getElementById('emp-email').value.trim();
-    if (!company || !detail || !phone) return;
+    if (!company || !senderName || !detail || !phone) return;
 
     const submitBtn = document.getElementById('emp-submit-btn');
     submitBtn.disabled = true;
@@ -599,6 +600,7 @@
       portal: 'empresas',
       service: state.empService,
       organization: company,
+      senderName,
       detail,
       contact: phone.startsWith('+') ? phone : `+51 ${phone}`,
       replyEmail,
@@ -609,6 +611,7 @@
       `Código de solicitud: ${code}`,
       `Servicio: ${state.empService}`,
       `Organización: ${company}`,
+      `Responsable: ${senderName}`,
       `Alcance técnico: ${detail}`,
       `Contacto: ${payload.contact}`,
       replyEmail ? `Correo: ${replyEmail}` : null
@@ -683,9 +686,10 @@
     if (honey && honey.value) return;
 
     const entity = document.getElementById('gob-entity').value.trim();
+    const senderName = document.getElementById('gob-sender').value.trim();
     const detail = document.getElementById('gob-detail').value.trim();
     const contact = document.getElementById('gob-contact').value.trim();
-    if (!entity || !detail || !contact) return;
+    if (!entity || !senderName || !detail || !contact) return;
 
     const submitBtn = document.getElementById('gob-submit-btn');
     submitBtn.disabled = true;
@@ -698,6 +702,7 @@
       portal: 'gobierno',
       service: state.gobService,
       organization: entity,
+      senderName,
       detail,
       contact,
       replyEmail: isEmail ? contact : '',
@@ -708,6 +713,7 @@
       `Código OCP: ${code}`,
       `Modalidad: ${state.gobService}`,
       `Entidad: ${entity}`,
+      `Responsable: ${senderName}`,
       `Detalle: ${detail}`,
       `Contacto: ${contact}`
     ].join('\n');

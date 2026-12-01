@@ -1000,10 +1000,26 @@
               </div>
 
               <div>
+                <label for="emp-sender" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.lbl.sender">
+                  Responsable *
+                </label>
+                <input id="emp-sender" type="text" required maxlength="140" placeholder="Nombre y cargo" data-i18n-placeholder="int.ph.sender" class="editorial-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
                 <label for="emp-phone" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.lbl.phone">
                   WhatsApp o Teléfono (+51) *
                 </label>
                 <input id="emp-phone" type="tel" required maxlength="40" placeholder="999 000 000" class="editorial-input" />
+              </div>
+
+              <div>
+                <label for="emp-email" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.lbl.email">
+                  Correo Corporativo (Opcional)
+                </label>
+                <input id="emp-email" type="email" maxlength="160" placeholder="correo@empresa.pe" data-i18n-placeholder="int.ph.email" class="editorial-input" />
               </div>
             </div>
 
@@ -1015,13 +1031,6 @@
               <div id="emp-quickfills" class="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono-code text-[11px] text-muted">
                 <!-- Opciones dinámicas según el servicio seleccionado -->
               </div>
-            </div>
-
-            <div>
-              <label for="emp-email" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.lbl.email">
-                Correo Corporativo (Opcional)
-              </label>
-              <input id="emp-email" type="email" maxlength="160" placeholder="correo@empresa.pe" data-i18n-placeholder="int.ph.email" class="editorial-input" />
             </div>
 
             <div class="pt-4 flex flex-wrap items-center justify-between gap-4">
@@ -1191,18 +1200,27 @@
               </div>
 
               <div>
+                <label for="gob-sender" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.sender">
+                  Responsable *
+                </label>
+                <input id="gob-sender" type="text" required maxlength="140" placeholder="Nombre y cargo" data-i18n-placeholder="int.gob.ph.sender" class="editorial-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
                 <label for="gob-contact" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.contact">
                   Correo Institucional o Celular *
                 </label>
                 <input id="gob-contact" type="text" required maxlength="140" placeholder="Correo o teléfono" data-i18n-placeholder="int.gob.ph.contact" class="editorial-input" />
               </div>
-            </div>
 
-            <div>
-              <label for="gob-detail" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.detail">
-                Región, Resolución o Tonelaje *
-              </label>
-              <input id="gob-detail" type="text" required maxlength="260" placeholder="Región o tonelaje" data-i18n-placeholder="int.gob.ph.detail" class="editorial-input" />
+              <div>
+                <label for="gob-detail" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.detail">
+                  Región, Resolución o Tonelaje *
+                </label>
+                <input id="gob-detail" type="text" required maxlength="260" placeholder="Región o tonelaje" data-i18n-placeholder="int.gob.ph.detail" class="editorial-input" />
+              </div>
             </div>
 
             <div class="pt-4 flex flex-wrap items-center justify-between gap-4">

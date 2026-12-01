@@ -409,7 +409,7 @@
       Remitente_Organizacion: payload.organization,
       Responsable: payload.senderName || 'No especificado',
       Asunto_o_Alcance: payload.detail,
-      Enlace_Documento: payload.docLink || 'Sin enlace adjunto',
+      ...(payload.docLink ? { Enlace_Documento: payload.docLink } : {}),
       Telefono_Contacto: payload.contact || 'No especificado',
       Fecha_Hora_Lima: new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' })
     };
