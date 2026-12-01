@@ -114,29 +114,29 @@
       ]
     },
     raee: {
-      badge: 'Donación a Título Gratuito (Sin Pago) · D.S. N° 009-2019-MINAM',
-      code: 'Cuadro 05 MINAM · Dir. 001-2020-EF/54.01',
-      title: 'Retiro y Transporte Formal de Bienes RAEE (A Título Gratuito)',
-      desc: 'En el Perú no existe un mercado comercial consolidado de compra de RAEE y el marco normativo establece su transferencia gratuita para gestión ambiental formal. No realizamos pago por bienes RAEE: los recibimos en donación (sin contraprestación económica) para hospitales, universidades, UGEL y ministerios.',
+      badge: 'Donación sin pago · Dir. 001-2020-EF/54.01',
+      code: 'Sistema de Manejo RAEE + EO-RS Cuadro 05',
+      title: 'Retiro y Transporte Formal de Bienes RAEE (Donación sin Pago)',
+      desc: 'Conforme a la Directiva N° 001-2020-EF/54.01, la entidad pública transfiere los bienes RAEE en donación gratuita a favor de un Sistema de Manejo de RAEE; Cuenca Colán E.I.R.L. ejecuta la recolección, transporte y valorización como Operador EO-RS autorizado (Cuadro 05 MINAM) en coordinación con el Sistema de Manejo designado, sin contraprestación económica ni observaciones de asesoría jurídica u OCI.',
       ctaText: 'Solicitar Retiro Gratuito de RAEE',
       service: 'Donación / Retiro Gratuito de Bienes RAEE (Sin Pago · Dir. 001-2020-EF/54.01)',
       deliverables: [
-        '<strong>Transferencia a título gratuito (sin pago):</strong> los bienes RAEE no son objeto de compra comercial; se reciben en donación conforme a la Directiva N° 001-2020-EF/54.01.',
-        '<strong>Habilitación expresa Cuadro 05</strong> en nuestro Registro Autoritativo EO-RS MINAM y transporte autorizado hacia planta de valorización RAEE.',
-        '<strong>Acta de Entrega–Recepción RAEE y Constancia de Manejo EO-RS</strong> respaldadas para cierre patrimonial OCP y auditorías de OCI.'
+        '<strong>Blindaje normativo Dir. 001-2020-EF/54.01:</strong> donación gratuita a través de Sistema de Manejo de RAEE y ejecución operativa por nuestra EO-RS autorizada (sin compraventa comercial).',
+        '<strong>Habilitación expresa Cuadro 05 MINAM</strong> en nuestro Registro Autoritativo EO-RS-00208-2021-MINAM/VMGA/DGRS y flota inscrita.',
+        '<strong>Acta de Entrega–Recepción RAEE y Constancia de Manejo EO-RS</strong> listas para cierre patrimonial OCP y auditorías de OCI.'
       ]
     },
     desarme: {
-      badge: 'Seguridad en Campo · SCTR Salud y Pensión',
-      code: 'Desmantelamiento, Oxicorte y Estiba',
-      title: 'Desmantelamiento, Corte Técnico y Liberación de Depósitos Públicos',
-      desc: 'Para bienes voluminosos o estructuras metálicas ancladas que requieren corte técnico previo al retiro. Desplegamos cuadrilla propia asegurada con SCTR, EPP normado y supervisión de seguridad en obra.',
+      badge: 'Cuadrilla SCTR + Saneamiento SENASA',
+      code: 'Oxicorte, Estiba y Desinfección Post-Retiro',
+      title: 'Desmantelamiento, Corte Técnico y Liberación Sanitaria de Depósitos',
+      desc: 'Para bienes voluminosos, vehículos siniestrados o estructuras metálicas ancladas. Desplegamos cuadrilla propia cubierta con SCTR (Salud y Pensión) y sumamos la ventaja exclusiva de nuestro consorcio: servicio opcional de desinfección y control sanitario post-retiro autorizado por SENASA (Perú Sano SRL) tras vaciar almacenes antiguos.',
       ctaText: 'Solicitar Visita Técnica de Desmantelamiento',
       service: 'Acreditación y Carpeta Legal de Postor EO-RS para Padrón OCP',
       deliverables: [
-        '<strong>Cuadrilla cubierta con SCTR (Salud y Pensión)</strong> y protocolo de trabajo seguro.',
-        '<strong>Liberación y barrido final del depósito</strong> al culminar el retiro del lote.',
-        '<strong>Responsabilidad laboral y ambiental al 100%</strong> asumida por nuestra EO-RS.'
+        '<strong>Cuadrilla cubierta con SCTR (Salud y Pensión)</strong>, EPP normado y supervisión técnica de trabajo seguro en obra.',
+        '<strong>Saneamiento y desinfección opcional post-retiro (SENASA · Perú Sano SRL)</strong> para dejar depósitos antiguos libres de plagas y listos para reutilización.',
+        '<strong>Responsabilidad laboral y ambiental al 100%</strong> asumida por Cuenca Colán E.I.R.L. durante toda la intervención.'
       ]
     }
   };
@@ -239,29 +239,29 @@
       ]
     },
     raee: {
-      badge: 'No-Cost Donation (No Payment) · S.D. No. 009-2019-MINAM',
-      code: 'MINAM Schedule 05 · Dir. 001-2020-EF/54.01',
+      badge: 'No-Cost Donation · Dir. 001-2020-EF/54.01',
+      code: 'WEEE Management System + EO-RS Schedule 05',
       title: 'Formal Removal & Transport of WEEE / E-Waste (No-Cost Donation)',
-      desc: 'Peru does not have a consolidated commercial buying market for WEEE, and Peruvian law mandates free transfer for authorized environmental management. We do not pay for WEEE: we receive IT and electrical equipment strictly as a no-cost donation for hospitals, universities, school districts, and ministries.',
+      desc: 'Under Directive No. 001-2020-EF/54.01, public entities donate WEEE assets free of charge to an authorized WEEE Management System; Cuenca Colán E.I.R.L. executes collection, transport, and valorization as an authorized EO-RS operator (MINAM Schedule 05) in coordination with the designated Management System—zero payment and zero legal/OCI observations.',
       ctaText: 'Request No-Cost WEEE Removal',
       service: 'WEEE / E-Waste No-Cost Donation & Removal (Dir. 001-2020-EF/54.01)',
       deliverables: [
-        '<strong>No-cost donation (zero payment):</strong> WEEE assets are not commercially purchased; transferred free of charge under Directive No. 001-2020-EF/54.01.',
-        '<strong>Express Schedule 05 authorization</strong> in our MINAM EO-RS Registry and authorized transport.',
+        '<strong>Dir. 001-2020-EF/54.01 compliance:</strong> no-cost donation channeled via an authorized WEEE Management System with field execution by our EO-RS (never commercial purchase).',
+        '<strong>Express MINAM Schedule 05 authorization</strong> under EO-RS-00208-2021-MINAM/VMGA/DGRS and registered fleet.',
         '<strong>WEEE Handover Minutes & EO-RS Certificate</strong> ready for OCP closure and OCI audits.'
       ]
     },
     desarme: {
-      badge: 'Field Safety · Active SCTR (Health & Pension)',
-      code: 'Dismantling, Torch-Cutting & Rigging',
-      title: 'Technical Dismantling & Full Clearance of Public Yards',
-      desc: 'For oversized assets or anchored metal structures requiring technical cutting prior to removal. We deploy our own SCTR-insured crew with certified PPE and on-site safety supervision.',
+      badge: 'SCTR Crew + SENASA Sanitation',
+      code: 'Torch-Cutting, Rigging & Post-Clearance Disinfection',
+      title: 'Technical Dismantling & Sanitary Clearance of Public Yards',
+      desc: 'For oversized assets, wrecked vehicles, or anchored structures. We deploy our own SCTR-insured crew (Health & Pension) plus our consortium\'s unique edge: optional SENASA-authorized post-clearance disinfection and pest sanitation (Perú Sano SRL) after clearing aging state depots.',
       ctaText: 'Request Technical Inspection',
       service: 'EO-RS Legal Bidder Folder for OCP Registry',
       deliverables: [
-        '<strong>SCTR-insured crew (Health & Pension)</strong> and on-site safety protocol.',
-        '<strong>Clean and swept warehouse handover</strong> upon completing lot removal.',
-        '<strong>100% labor and environmental responsibility</strong> assumed by our EO-RS.'
+        '<strong>SCTR-insured crew (Health & Pension)</strong>, certified PPE, and on-site safety supervision.',
+        '<strong>Optional post-clearance disinfection & sanitation (SENASA · Perú Sano SRL)</strong> leaving cleared warehouses sanitary and ready for reuse.',
+        '<strong>100% labor and environmental responsibility</strong> assumed by Cuenca Colán E.I.R.L.'
       ]
     }
   };
@@ -433,17 +433,26 @@
   };
 
   function updateHeroEyebrow() {
-    const el = document.getElementById('hero-eyebrow');
-    if (!el) return;
     const isEmp = state.portal === 'empresas';
-    if (isEnglish()) {
-      el.textContent = isEmp
-        ? 'MINAM Authorized Waste Operator (EO-RS) · Environmental Management & Valorization'
-        : 'MINAM Authorized EO-RS · Directive No. 0006-2021-EF/54.01 (DGA–MEF)';
-    } else {
-      el.textContent = isEmp
-        ? 'Registro Autoritativo EO-RS MINAM · Gestión y Valorización de Residuos'
-        : 'EO-RS Habilitada MINAM · Directiva N° 0006-2021-EF/54.01 (DGA–MEF)';
+    const el = document.getElementById('hero-eyebrow');
+    if (el) {
+      if (isEnglish()) {
+        el.textContent = isEmp
+          ? 'MINAM Authorized Waste Operator (EO-RS) · Environmental Management & Valorization'
+          : 'MINAM Authorized EO-RS · Directive No. 0006-2021-EF/54.01 (DGA–MEF)';
+      } else {
+        el.textContent = isEmp
+          ? 'Registro Autoritativo EO-RS MINAM · Gestión y Valorización de Residuos'
+          : 'EO-RS Habilitada MINAM · Directiva N° 0006-2021-EF/54.01 (DGA–MEF)';
+      }
+    }
+    const ftCta = document.getElementById('footer-cta-link');
+    if (ftCta) {
+      if (isEnglish()) {
+        ftCta.textContent = isEmp ? 'Request Proposal ↓' : 'Request EO-RS Folder ↓';
+      } else {
+        ftCta.textContent = isEmp ? 'Solicitar Propuesta ↓' : 'Solicitar Carpeta EO-RS ↓';
+      }
     }
   }
 
@@ -456,8 +465,6 @@
 
     document.getElementById('hero-copy-empresas').classList.toggle('hidden', !isEmp);
     document.getElementById('hero-copy-gobierno').classList.toggle('hidden', isEmp);
-    const pasosBand = document.getElementById('pasos-operativos');
-    if (pasosBand) pasosBand.classList.toggle('hidden', isEmp);
 
     document.getElementById('portal-empresas').classList.toggle('hidden', !isEmp);
     document.getElementById('portal-gobierno').classList.toggle('hidden', isEmp);
@@ -589,8 +596,8 @@
       en: 'Ferrous scrap & metal structures disposal (Basel B1010/B1020) with upfront payment and certified weighing.'
     },
     raee: {
-      es: 'Transferencia en donación a título gratuito (sin pago) conforme a la Directiva N° 001-2020-EF/54.01 y Cuadro 05 MINAM.',
-      en: 'No-cost donation transfer (no commercial payment) under Directive No. 001-2020-EF/54.01 & MINAM Schedule 05.'
+      es: 'Donación gratuita vía Sistema de Manejo de RAEE con recolección y valorización por nuestra EO-RS autorizada (Cuadro 05 MINAM · Dir. 001-2020-EF/54.01).',
+      en: 'No-cost donation via an authorized WEEE Management System with collection & valorization by our EO-RS (MINAM Schedule 05 · Dir. 001-2020-EF/54.01).'
     },
     carpeta: {
       es: 'Envío de RUC, Registro Autoritativo EO-RS MINAM indeterminado y ficha técnica de postor para padrón OCP.',

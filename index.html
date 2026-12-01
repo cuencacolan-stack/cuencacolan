@@ -256,21 +256,21 @@
           </div>
         </div>
 
-        <!-- HERO COPY: GOBIERNO -->
+        <!-- 01 · HERO GOBIERNO (Directo, con CTA exacto para OCP) -->
         <div id="hero-copy-gobierno" class="hidden step-fade max-w-5xl">
           <h1 class="hero-headline text-white" data-i18n-html="hero.gob.h1">
             Compra de chatarra y vehículos del Estado con
-            <span class="font-editorial text-accent-light font-normal">pago previo</span>
+            <span class="font-editorial text-accent-light font-normal">abono previo</span>
             y respaldo MINAM.
           </h1>
 
           <div class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <p class="lg:col-span-7 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl" data-i18n-html="hero.gob.desc">
-              Postor autorizado <strong class="text-white font-semibold">EO-RS MINAM (D.L. N° 1278)</strong> para subastas públicas y restringidas bajo la <strong class="text-white font-semibold">Directiva N° 0006-2021-EF/54.01</strong>: compramos y retiramos vehículos, maquinaria y chatarra metálica con <strong class="text-white font-semibold">pago previo del 100%</strong> a la cuenta del Estado / CUT; además, realizamos el <strong class="text-white font-semibold">retiro gratuito de equipos de cómputo y bienes RAEE en donación (sin pago)</strong> conforme a la <strong class="text-white font-semibold">Directiva N° 001-2020-EF/54.01</strong> para <strong class="text-white font-semibold">Control Patrimonial (OCP) y OCI</strong>.
+            <p class="lg:col-span-7 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl" data-i18n="hero.gob.desc">
+              Postor habilitado EO-RS para subastas públicas y restringidas (pago previo 100% a la CUT) y retiro formal de bienes RAEE en donación, con expediente completo para Control Patrimonial (OCP) y OCI.
             </p>
             <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3.5">
               <a href="#solicitud" class="btn-editorial">
-                <span data-i18n="hero.cta.proposal">Solicitar Propuesta</span>
+                <span data-i18n="hero.cta.folder">Solicitar Carpeta EO-RS</span>
                 <span aria-hidden="true">↓</span>
               </a>
               <a href="./mesa-de-partes.html" target="_blank" rel="noopener noreferrer" class="btn-ghost-light">
@@ -281,41 +281,6 @@
           </div>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- BANDA DE 3 PASOS OPERATIVOS (SOLO GOBIERNO — EMPRESAS USA BLOQUE 02)  -->
-  <!-- ===================================================================== -->
-  <section id="pasos-operativos" class="hidden surface-alt py-11 sm:py-14 rule-b">
-    <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
-      <!-- Pasos Gobierno -->
-      <div id="hero-strip-gobierno" class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
-        <div class="md:pr-10">
-          <span class="font-mono-code text-xs font-bold text-accent tracking-[0.14em] uppercase" data-i18n="steps.gob.1.t">
-            01 / ACREDITACIÓN EO-RS EN 24 H
-          </span>
-          <p class="mt-2.5 text-sm sm:text-[15px] text-ink leading-relaxed" data-i18n="steps.gob.1.d">
-            Remitimos Registro Autoritativo MINAM vigente y carpeta legal de postor bajo normativa DGA–MEF.
-          </p>
-        </div>
-        <div class="pt-6 md:pt-0 border-t border-[#164232]/15 md:border-t-0 md:px-10 md:border-l md:border-[#164232]/15">
-          <span class="font-mono-code text-xs font-bold text-accent tracking-[0.14em] uppercase" data-i18n="steps.gob.2.t">
-            02 / ABONO PREVIO (CHATARRA) · DONACIÓN (RAEE)
-          </span>
-          <p class="mt-2.5 text-sm sm:text-[15px] text-ink leading-relaxed" data-i18n="steps.gob.2.d">
-            En subastas de vehículos y chatarra ferrosa abonamos el 100% previo a la CUT. Los bienes RAEE se reciben a título gratuito (sin pago), conforme a ley.
-          </p>
-        </div>
-        <div class="pt-6 md:pt-0 border-t border-[#164232]/15 md:border-t-0 md:pl-10 md:border-l md:border-[#164232]/15">
-          <span class="font-mono-code text-xs font-bold text-accent tracking-[0.14em] uppercase" data-i18n="steps.gob.3.t">
-            03 / CIERRE DOCUMENTAL OCI
-          </span>
-          <p class="mt-2.5 text-sm sm:text-[15px] text-ink leading-relaxed" data-i18n="steps.gob.3.d">
-            Desmantelamiento con SCTR, Guías de Remisión Electrónicas (GRE), Acta de Entrega–Recepción y Constancia EO-RS de Valorización o RAEE Cuadro 05.
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -746,138 +711,116 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- PORTAL GOBIERNO (CONTROL PATRIMONIAL OCP / OCI / DGA-MEF)             -->
+  <!-- PORTAL GOBIERNO (OCP / OCI) — ARQUITECTURA DE 7 BLOQUES (CERO TARJETAS) -->
   <!-- ===================================================================== -->
   <section id="portal-gobierno" class="hidden step-fade">
 
-    <!-- SECCIÓN 01 GOBIERNO: RESPALDO LEGAL Y FLUJO OCP -->
-    <div class="surface-page py-20 sm:py-28 rule-b">
+    <!-- BLOQUE 02 · PRUEBA SOCIAL / RESPALDO NORMATIVO (CONFIANZA EN 3 SEGUNDOS) -->
+    <div id="gob-prueba-social" class="surface-alt py-12 sm:py-16 rule-b">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
+          <!-- Sello Oficial EO-RS Fijo -->
+          <div class="flex items-center gap-4 shrink-0 lg:pr-8 lg:border-r lg:border-[#164232]/15">
+            <img src="./assets/img/SELLOS-COLAN.png" alt="Sello oficial Cuenca Colán E.I.R.L. — Operador EO-RS MINAM"
+              class="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0 select-none" />
+            <div class="leading-snug">
+              <span class="block font-mono-code text-[10px] font-bold uppercase tracking-[0.14em] text-accent" data-i18n="seal.badge">
+                Sello Oficial EO-RS
+              </span>
+              <span class="block text-xs font-semibold text-ink mt-1" data-i18n="gob.proof.since">
+                Habilitado DGA–MEF
+              </span>
+            </div>
+          </div>
+
+          <!-- 4 Sellos Legales en Barra Horizontal Limpia (Sin Números Repetidos) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-0 flex-1">
+            <div class="xl:pr-6">
+              <span class="block font-mono-code text-[10px] font-bold uppercase tracking-[0.13em] text-accent" data-i18n="gob.proof.1.k">
+                Registro Autoritativo MINAM
+              </span>
+              <p class="mt-1.5 text-xs sm:text-[13px] text-ink leading-relaxed" data-i18n-html="gob.proof.1.v">
+                <strong class="font-semibold">EO-RS-00208-2021-MINAM/VMGA/DGRS</strong> (vigencia indeterminada).
+              </p>
+            </div>
+            <div class="pt-4 sm:pt-0 border-t sm:border-t-0 border-[#164232]/12 xl:px-6 xl:border-l">
+              <span class="block font-mono-code text-[10px] font-bold uppercase tracking-[0.13em] text-accent" data-i18n="gob.proof.2.k">
+                Marco DGA–MEF
+              </span>
+              <p class="mt-1.5 text-xs sm:text-[13px] text-ink leading-relaxed" data-i18n-html="gob.proof.2.v">
+                Alineado a las Directivas <strong class="font-semibold">0006-2021-EF/54.01</strong> (Subasta) y <strong class="font-semibold">001-2020-EF/54.01</strong> (RAEE).
+              </p>
+            </div>
+            <div class="pt-4 xl:pt-0 border-t xl:border-t-0 border-[#164232]/12 xl:px-6 xl:border-l">
+              <span class="block font-mono-code text-[10px] font-bold uppercase tracking-[0.13em] text-accent" data-i18n="gob.proof.3.k">
+                Destino Siderúrgico Autorizado
+              </span>
+              <p class="mt-1.5 text-xs sm:text-[13px] text-ink leading-relaxed" data-i18n-html="gob.proof.3.v">
+                Balanza calibrada y valorización en <strong class="font-semibold">Corporación Aceros Arequipa S.A.</strong>
+              </p>
+            </div>
+            <div class="pt-4 xl:pt-0 border-t xl:border-t-0 border-[#164232]/12 xl:pl-6 xl:border-l">
+              <span class="block font-mono-code text-[10px] font-bold uppercase tracking-[0.13em] text-accent" data-i18n="gob.proof.4.k">
+                Seguridad y Saneamiento
+              </span>
+              <p class="mt-1.5 text-xs sm:text-[13px] text-ink leading-relaxed" data-i18n-html="gob.proof.4.v">
+                Cuadrilla con <strong class="font-semibold">SCTR (Salud y Pensión)</strong> + desinfección autorizada <strong class="font-semibold">SENASA (Perú Sano SRL)</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 03 · EL PROBLEMA (EL DOLOR REAL DEL FUNCIONARIO OCP) -->
+    <div id="gob-problema" class="reveal surface-page py-20 sm:py-28 rule-b">
       <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-5 lg:sticky lg:top-28">
-            <span class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold" data-i18n="gob.s1.eyebrow">
-              01 — Respaldo Técnico-Legal para el Sector Público
+            <span class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold" data-i18n="gob.prob.eyebrow">
+              El problema
             </span>
-            <h2 class="mt-4 font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="gob.s1.h2">
-              Actos de disposición patrimonial con <span class="font-editorial font-normal text-accent">abono previo</span> y cierre OCI.
+            <h2 class="mt-4 font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="gob.prob.h2">
+              Los bienes dados de baja no deberían paralizar tus almacenes ni exponerte a <span class="font-editorial font-normal text-accent">observaciones de OCI.</span>
             </h2>
-            <p class="mt-5 text-base text-muted leading-relaxed" data-i18n="gob.s1.desc">
-              Postor EO-RS habilitado por el MINAM que garantiza a las Oficinas de Control Patrimonial (OCP) y Abastecimiento abono bancario previo a la cuenta del Estado, desmantelamiento seguro con cuadrilla SCTR y expediente completo conforme a las directivas de la DGA–MEF.
-            </p>
-
-            <!-- Sello Oficial EO-RS (Fijo, Sin Rotación — Sector Público) -->
-            <div class="mt-10 pt-8 rule-t flex items-center gap-5">
-              <img src="./assets/img/SELLOS-COLAN.png" alt="Sello oficial Cuenca Colán E.I.R.L. — Residuos Sólidos y Limpieza"
-                class="w-24 h-24 sm:w-28 sm:h-28 object-contain shrink-0 select-none" />
-              <div class="space-y-1">
-                <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-accent" data-i18n="seal.badge">
-                  Sello Oficial de Operación EO-RS
-                </span>
-                <p class="text-xs text-muted leading-relaxed" data-i18n="seal.desc.gob">
-                  Postor habilitado EO-RS-00208-2021-MINAM conforme a Directivas DGA–MEF para OCP y OCI.
-                </p>
-              </div>
-            </div>
           </div>
 
-          <div class="lg:col-span-7">
-            <div class="rule-t">
-              <div class="py-6 rule-b grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline">
-                <span class="sm:col-span-1 font-mono-code text-xs text-subtle">01</span>
-                <span class="sm:col-span-6 font-display font-bold text-lg text-ink" data-i18n="gob.s1.c1.t">Bienes Muebles Patrimoniales (DGA–MEF)</span>
-                <span class="sm:col-span-5 sm:text-right font-mono-code text-xs font-semibold text-accent">Directiva 0006-2021-EF/54.01</span>
-              </div>
-              <div class="py-6 rule-b grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline">
-                <span class="sm:col-span-1 font-mono-code text-xs text-subtle">02</span>
-                <span class="sm:col-span-6 font-display font-bold text-lg text-ink" data-i18n="gob.s1.c2.t">Registro Autoritativo EO-RS MINAM</span>
-                <span class="sm:col-span-5 sm:text-right font-mono-code text-xs font-semibold text-accent">EO-RS-00208-2021-MINAM</span>
-              </div>
-              <div class="py-6 rule-b grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline">
-                <span class="sm:col-span-1 font-mono-code text-xs text-subtle">03</span>
-                <span class="sm:col-span-6 font-display font-bold text-lg text-ink" data-i18n="gob.s1.c3.t">Donación y Retiro de Bienes RAEE (Sin Pago)</span>
-                <span class="sm:col-span-5 sm:text-right font-mono-code text-xs font-semibold text-muted">Cuadro 05 · Dir. 001-2020-EF/54.01</span>
-              </div>
-              <div class="py-6 rule-b grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline">
-                <span class="sm:col-span-1 font-mono-code text-xs text-subtle">04</span>
-                <span class="sm:col-span-6 font-display font-bold text-lg text-ink" data-i18n="gob.s1.c4.t">Seguridad en Almacenes y Depósitos</span>
-                <span class="sm:col-span-5 sm:text-right font-mono-code text-xs font-semibold text-muted" data-i18n="gob.s1.c4.v">SCTR (Salud y Pensión) + EPP</span>
-              </div>
+          <div class="lg:col-span-7 rule-t divide-y divide-[#164232]/15">
+            <div class="py-7">
+              <h3 class="font-display font-bold text-xl text-ink" data-i18n="gob.prob.1.t">
+                Depósitos saturados y riesgo sanitario
+              </h3>
+              <p class="mt-2.5 text-base text-muted leading-relaxed" data-i18n="gob.prob.1.d">
+                Vehículos en desuso, maquinaria y chatarra acumulados por años ocupan espacio útil y generan costos de custodia y plagas.
+              </p>
             </div>
-
-            <div class="mt-14 pt-10 rule-t grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-0">
-              <div class="md:pr-10">
-                <span class="font-mono-code text-[11px] uppercase tracking-[0.14em] text-subtle" data-i18n="gob.s1.ent.eyebrow">
-                  Oficina OCP / Abastecimiento
-                </span>
-                <h3 class="mt-2 font-display font-bold text-xl text-ink" data-i18n="gob.s1.ent.h3">
-                  Lo que realiza tu entidad
-                </h3>
-                <ol class="mt-5 space-y-4 text-sm text-muted leading-relaxed">
-                  <li class="flex gap-3">
-                    <span class="font-mono-code text-xs text-accent font-bold pt-0.5">01</span>
-                    <span data-i18n="gob.s1.ent.l1">Nos invita o remite las bases de la subasta o resolución de baja patrimonial.</span>
-                  </li>
-                  <li class="flex gap-3">
-                    <span class="font-mono-code text-xs text-accent font-bold pt-0.5">02</span>
-                    <span data-i18n="gob.s1.ent.l2">En subastas de vehículos y chatarra, verifica el abono íntegro previo a la CUT (en bienes RAEE la transferencia es en donación sin pago).</span>
-                  </li>
-                  <li class="flex gap-3">
-                    <span class="font-mono-code text-xs text-accent font-bold pt-0.5">03</span>
-                    <span data-i18n="gob.s1.ent.l3">Incorpora nuestra Acta de Entrega–Recepción y Constancia EO-RS al expediente OCI.</span>
-                  </li>
-                </ol>
-              </div>
-
-              <div class="md:pl-10 md:border-l md:border-black/15">
-                <span class="font-mono-code text-[11px] uppercase tracking-[0.14em] text-accent font-semibold" data-i18n="gob.s1.ops.eyebrow">
-                  Cuenca Colán · Postor EO-RS
-                </span>
-                <h3 class="mt-2 font-display font-bold text-xl text-ink" data-i18n="gob.s1.ops.h3">
-                  Lo que ejecutamos en campo
-                </h3>
-                <ul class="mt-5 space-y-4 text-sm text-ink leading-relaxed">
-                  <li class="flex gap-3">
-                    <span class="font-mono-code text-xs text-accent font-bold pt-0.5">—</span>
-                    <span data-i18n="gob.s1.ops.l1">Remisión de carpeta legal de postor EO-RS completa en menos de 24 horas.</span>
-                  </li>
-                  <li class="flex gap-3">
-                    <span class="font-mono-code text-xs text-accent font-bold pt-0.5">—</span>
-                    <span data-i18n="gob.s1.ops.l2">Desmantelamiento, oxicorte, estiba y carga con cuadrilla cubierta por SCTR.</span>
-                  </li>
-                  <li class="flex gap-3">
-                    <span class="font-mono-code text-xs text-accent font-bold pt-0.5">—</span>
-                    <span data-i18n="gob.s1.ops.l3">Transporte en unidades inscritas EO-RS con Guías de Remisión Electrónicas (GRE) y Constancias de Valorización / Manejo RAEE.</span>
-                  </li>
-                </ul>
-              </div>
+            <div class="py-7">
+              <h3 class="font-display font-bold text-xl text-ink" data-i18n="gob.prob.2.t">
+                Postores informales sin respaldo
+              </h3>
+              <p class="mt-2.5 text-base text-muted leading-relaxed" data-i18n="gob.prob.2.d">
+                Chatarreros sin registro MINAM ni seguro SCTR ponen en riesgo al funcionario ante accidentes en almacén o desvíos sin trazabilidad.
+              </p>
+            </div>
+            <div class="py-7">
+              <h3 class="font-display font-bold text-xl text-ink" data-i18n="gob.prob.3.t">
+                Expedientes incompletos para OCI
+              </h3>
+              <p class="mt-2.5 text-base text-muted leading-relaxed" data-i18n="gob.prob.3.d">
+                Faltan guías electrónicas, actas ordenadas o constancias de valorización que cierren definitivamente el acto de disposición.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- BANDA DE RESPALDO SIDERÚRGICO (GOBIERNO — VERDE ABETO 30%, CERO TARJETAS) -->
-    <div class="surface-fir py-10 sm:py-12">
-      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div class="space-y-1">
-          <span class="block font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent-light font-semibold" data-i18n="aaq.band.eyebrow">
-            Destino Siderúrgico Autorizado
-          </span>
-          <p class="text-sm text-white/85" data-i18n="aaq.band.desc">
-            Trazabilidad completa de chatarra ferrosa y vehículos dados de baja en planta y balanza calibrada.
-          </p>
-        </div>
-        <img src="./assets/img/logo-blancoAr.svg" alt="Corporación Aceros Arequipa S.A."
-          class="h-8 sm:h-9 w-auto object-contain opacity-95 shrink-0" />
-      </div>
-    </div>
-
-    <!-- SECCIÓN 02 GOBIERNO: MODALIDADES DE ENAJENACIÓN Y BAJA (ÍNDICE SIN TARJETAS) -->
-    <div class="surface-alt py-20 sm:py-28 rule-b">
+    <!-- BLOQUE 04 · SOLUCIONES / MODALIDADES DE DISPOSICIÓN FINAL (CON ETIQUETAS CLARAS) -->
+    <div id="gob-modalidades" class="reveal surface-alt py-20 sm:py-28 rule-b">
       <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-3xl mb-14">
           <span class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold" data-i18n="gob.s2.eyebrow">
-            02 — Modalidades de Disposición Final Patrimonial
+            Modalidades de Disposición Final Patrimonial
           </span>
           <h2 class="mt-4 font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="gob.s2.h2">
             Selecciona el tipo de bien dado de <span class="font-editorial font-normal text-accent">baja</span> en tu entidad.
@@ -887,36 +830,36 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-5 rule-t" role="tablist" aria-label="Modalidades estatales">
             <button type="button" onclick="selectGovTab('vehiculos')" id="gov-tab-vehiculos" role="tab" aria-selected="true" class="index-row">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono-code text-xs opacity-60">01</span>
+              <div class="flex flex-col items-start gap-2 text-left">
+                <span class="mod-tag mod-tag-subasta" data-i18n="gob.tag.subasta">Subasta · Abono previo 100% CUT</span>
                 <span class="font-display font-bold text-lg sm:text-xl" data-i18n="gob.t1">Vehículos y Maquinaria Pesada</span>
               </div>
-              <span class="font-mono-code text-sm" aria-hidden="true">→</span>
+              <span class="font-mono-code text-sm shrink-0" aria-hidden="true">→</span>
             </button>
             <button type="button" onclick="selectGovTab('chatarra')" id="gov-tab-chatarra" role="tab" aria-selected="false" class="index-row">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono-code text-xs opacity-60">02</span>
+              <div class="flex flex-col items-start gap-2 text-left">
+                <span class="mod-tag mod-tag-subasta" data-i18n="gob.tag.subasta">Subasta · Abono previo 100% CUT</span>
                 <span class="font-display font-bold text-lg sm:text-xl" data-i18n="gob.t2">Chatarra Ferrosa y Estructuras</span>
               </div>
-              <span class="font-mono-code text-sm" aria-hidden="true">→</span>
+              <span class="font-mono-code text-sm shrink-0" aria-hidden="true">→</span>
             </button>
             <button type="button" onclick="selectGovTab('raee')" id="gov-tab-raee" role="tab" aria-selected="false" class="index-row">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono-code text-xs opacity-60">03</span>
+              <div class="flex flex-col items-start gap-2 text-left">
+                <span class="mod-tag mod-tag-raee" data-i18n="gob.tag.raee">Donación sin pago · Dir. 001-2020-EF/54.01</span>
                 <span class="font-display font-bold text-lg sm:text-xl" data-i18n="gob.t3">Bienes RAEE (Donación sin Pago)</span>
               </div>
-              <span class="font-mono-code text-sm" aria-hidden="true">→</span>
+              <span class="font-mono-code text-sm shrink-0" aria-hidden="true">→</span>
             </button>
             <button type="button" onclick="selectGovTab('desarme')" id="gov-tab-desarme" role="tab" aria-selected="false" class="index-row">
-              <div class="flex items-baseline gap-4">
-                <span class="font-mono-code text-xs opacity-60">04</span>
+              <div class="flex flex-col items-start gap-2 text-left">
+                <span class="mod-tag mod-tag-ops" data-i18n="gob.tag.ops">Cuadrilla SCTR + Saneamiento SENASA</span>
                 <span class="font-display font-bold text-lg sm:text-xl" data-i18n="gob.t4">Desmantelamiento y Liberación de Depósitos</span>
               </div>
-              <span class="font-mono-code text-sm" aria-hidden="true">→</span>
+              <span class="font-mono-code text-sm shrink-0" aria-hidden="true">→</span>
             </button>
           </div>
 
-          <div id="gov-spotlight" class="lg:col-span-7 lg:pl-12 lg:border-l lg:border-black/15 step-fade">
+          <div id="gov-spotlight" class="lg:col-span-7 lg:pl-12 lg:border-l lg:border-[#164232]/15 step-fade">
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono-code text-[11px] uppercase tracking-[0.12em]">
               <span id="gov-m-badge" class="text-accent font-semibold">Subasta Pública o Restringida · DGA–MEF</span>
               <span class="opacity-30">/</span>
@@ -935,7 +878,7 @@
               <span class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-subtle mb-4" data-i18n="gob.deliv.label">
                 Garantías documentales para tu expediente OCP / OCI
               </span>
-              <ul id="gov-m-deliverables" class="divide-y divide-black/10 text-sm text-ink">
+              <ul id="gov-m-deliverables" class="divide-y divide-[#164232]/12 text-sm text-ink">
                 <li class="py-3.5 flex items-baseline gap-4">
                   <span class="font-mono-code text-xs text-accent font-bold">✓</span>
                   <span><strong>Constancia de abono previo</strong> a la Cuenta Única del Tesoro (CUT) o cuenta institucional.</span>
@@ -959,6 +902,141 @@
                 <span aria-hidden="true">→</span>
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANDA DE RESPALDO SIDERÚRGICO (VERDE ABETO 30% — LOGO + RAZÓN SOCIAL EN TEXTO PLANO) -->
+    <div class="surface-fir py-10 sm:py-12">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1">
+          <span class="block font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent-light font-semibold" data-i18n="aaq.band.eyebrow">
+            Destino Siderúrgico Autorizado
+          </span>
+          <p class="text-sm text-white/85" data-i18n="aaq.band.desc">
+            Trazabilidad completa de chatarra ferrosa y vehículos dados de baja en planta y balanza calibrada.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <img src="./assets/img/logo-blancoAr.svg" alt="Corporación Aceros Arequipa S.A."
+            class="h-7 sm:h-8 w-auto object-contain opacity-95 shrink-0" />
+          <span class="font-mono-code text-xs font-semibold text-white/95 border-l border-white/25 pl-4">
+            Corporación Aceros Arequipa S.A.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 05 · CÓMO FUNCIONA ("TRES PASOS, CERO CARGA PARA TU OFICINA" — ÚNICA SECUENCIA 01-02-03) -->
+    <div id="gob-como-funciona" class="reveal surface-page py-20 sm:py-28 rule-b">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-14">
+          <span class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold" data-i18n="gob.how.eyebrow">
+            Cómo funciona
+          </span>
+          <h2 class="mt-3 font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="gob.how.h2">
+            Tres pasos, <span class="font-editorial font-normal text-accent">cero carga</span> para tu oficina OCP.
+          </h2>
+        </div>
+
+        <div class="rule-y-strong py-12 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0">
+          <div class="md:pr-10">
+            <span class="block font-display font-black text-4xl sm:text-5xl text-accent tracking-[-0.04em]">01</span>
+            <h3 class="mt-4 font-display font-bold text-xl text-ink" data-i18n="gob.how.1.t">
+              Recibes nuestra Carpeta EO-RS (en &lt; 24 h)
+            </h3>
+            <p class="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="gob.how.1.d">
+              Nos remites la invitación, bases de subasta o resolución de baja y te enviamos RUC, Registro MINAM vigente y acreditación de postor.
+            </p>
+          </div>
+
+          <div class="pt-8 md:pt-0 border-t md:border-t-0 border-[#164232]/15 md:px-10 md:border-l">
+            <span class="block font-display font-black text-4xl sm:text-5xl text-ink tracking-[-0.04em]">02</span>
+            <h3 class="mt-4 font-display font-bold text-xl text-ink" data-i18n="gob.how.2.t">
+              Abono previo y retiro seguro en campo
+            </h3>
+            <p class="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="gob.how.2.d">
+              En subastas realizamos el abono íntegro del 100% a la CUT antes de retirar (en RAEE, recepción gratuita vía Sistema de Manejo). Ejecutamos oxicorte, estiba y carga con cuadrilla asegurada (SCTR) y unidades EO-RS.
+            </p>
+          </div>
+
+          <div class="pt-8 md:pt-0 border-t md:border-t-0 border-[#164232]/15 md:pl-10 md:border-l">
+            <span class="block font-display font-black text-4xl sm:text-5xl text-accent tracking-[-0.04em]">03</span>
+            <h3 class="mt-4 font-display font-bold text-xl text-ink" data-i18n="gob.how.3.t">
+              Cierre documental listo para OCI
+            </h3>
+            <p class="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="gob.how.3.d">
+              Te entregamos constancia de abono, Guías de Remisión Electrónicas (GRE), Acta de Entrega–Recepción y Constancia EO-RS de Valorización o manejo RAEE (Cuadro 05).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 06 · PREGUNTAS FRECUENTES / FAQ OCP (ACORDEÓN PLANO, CERO TARJETAS) -->
+    <div id="gob-faq" class="reveal surface-alt py-20 sm:py-24 rule-b">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-28">
+            <span class="font-mono-code text-[11px] uppercase tracking-[0.16em] text-accent font-semibold" data-i18n="gob.faq.eyebrow">
+              Preguntas frecuentes · OCP
+            </span>
+            <h2 class="mt-3 font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.06] text-ink" data-i18n-html="gob.faq.h2">
+              Respuestas normativas para <span class="font-editorial font-normal text-accent">Control Patrimonial</span> y OCI.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 rule-t">
+            <details class="faq-item" open>
+              <summary class="faq-summary">
+                <span data-i18n="gob.faq.1.q">¿El pago por vehículos o chatarra se realiza antes de retirar los bienes?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer" data-i18n="gob.faq.1.a">
+                Sí. En toda subasta pública o restringida (Directiva N° 0006-2021-EF/54.01) realizamos el abono previo del 100% a la Cuenta Única del Tesoro (CUT) o cuenta institucional antes del retiro.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span data-i18n="gob.faq.2.q">¿Por qué el retiro de equipos de cómputo y bienes RAEE no tiene pago?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer" data-i18n="gob.faq.2.a">
+                Porque la Directiva N° 001-2020-EF/54.01 establece que los bienes muebles calificados como RAEE se disponen exclusivamente mediante donación a título gratuito a favor de un Sistema de Manejo de RAEE, que designa al operador EO-RS autorizado (Cuadro 05 MINAM) para su recolección y valorización, no por compraventa.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span data-i18n="gob.faq.3.q">¿Qué documentos incluye la Carpeta de Postor EO-RS que envían en 24 horas?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer" data-i18n="gob.faq.3.a">
+                Ficha RUC activa y habida, Registro Autoritativo EO-RS-00208-2021-MINAM/VMGA/DGRS de vigencia indeterminada, vigencia de poder, relación de unidades habilitadas y póliza SCTR de la cuadrilla.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span data-i18n="gob.faq.4.q">¿Atienden entidades en provincias alejadas de Amazonas, el nororiente o a nivel nacional?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer" data-i18n="gob.faq.4.a">
+                Sí. Operamos con flota propia y cuadrilla de oxicorte en toda la región Amazonas, eje Fernando Belaúnde Terry y cobertura nacional según volumen del lote.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span data-i18n="gob.faq.5.q">¿Quién asume el riesgo de accidentes durante el desmantelamiento dentro del almacén estatal?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-answer" data-i18n="gob.faq.5.a">
+                Cuenca Colán E.I.R.L. Todo el personal ingresa con SCTR (Salud y Pensión) vigente, EPP completo y supervisión técnica para proteger a la entidad ante cualquier contingencia laboral.
+              </p>
+            </details>
           </div>
         </div>
       </div>
@@ -1131,9 +1209,14 @@
             Remitimos RUC, Registro MINAM vigente y ficha de postor a tu oficina OCP en menos de 24 h.
           </p>
 
-          <div class="mt-8 pt-6 rule-t space-y-2 font-mono-code text-[11px] text-subtle">
-            <div><span data-i18n="int.gob.meta1">MESA OCP:</span> <span class="text-ink font-semibold" data-mail-text="mesadepartes">Canal institucional</span></div>
+          <div class="mt-8 pt-6 rule-t space-y-2.5 font-mono-code text-[11px] text-subtle">
+            <div><span data-i18n="int.gob.meta1">OFICIOS Y BASES:</span> <a href="#solicitud" data-mail-link="mesadepartes" class="text-accent font-semibold hover:underline">Canal Mesa de Partes</a></div>
             <div><span data-i18n="int.gob.meta2">GERENCIA:</span> <span class="text-ink font-semibold" data-mail-text="gerencia">Canal institucional</span></div>
+            <div class="pt-2">
+              <a href="./mesa-de-partes.html" target="_blank" rel="noopener noreferrer" class="link-underline text-[11px] text-ink font-semibold" data-i18n="int.gob.mdp">
+                Adjuntar oficios o resoluciones de baja (hasta 25 MB) ↗
+              </a>
+            </div>
           </div>
         </div>
 
@@ -1162,14 +1245,14 @@
                 <label for="gob-entity" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.entity">
                   Entidad pública *
                 </label>
-                <input id="gob-entity" type="text" required maxlength="180" placeholder="Nombre y oficina OCP" data-i18n-placeholder="int.gob.ph.entity" class="editorial-input" />
+                <input id="gob-entity" type="text" required maxlength="180" placeholder="Ej. DRTC Amazonas / Municipalidad Provincial" data-i18n-placeholder="int.gob.ph.entity" class="editorial-input" />
               </div>
 
               <div>
                 <label for="gob-sender" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.sender">
                   Responsable *
                 </label>
-                <input id="gob-sender" type="text" required maxlength="140" placeholder="Nombre y cargo" data-i18n-placeholder="int.gob.ph.sender" class="editorial-input" />
+                <input id="gob-sender" type="text" required maxlength="140" placeholder="Nombre y área (OCP / Abastecimiento)" data-i18n-placeholder="int.gob.ph.sender" class="editorial-input" />
               </div>
             </div>
 
@@ -1178,14 +1261,14 @@
                 <label for="gob-contact" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.contact">
                   Correo o celular *
                 </label>
-                <input id="gob-contact" type="text" required maxlength="140" placeholder="Correo institucional o teléfono" data-i18n-placeholder="int.gob.ph.contact" class="editorial-input" />
+                <input id="gob-contact" type="text" required maxlength="140" placeholder="correo@entidad.gob.pe o WhatsApp" data-i18n-placeholder="int.gob.ph.contact" class="editorial-input" />
               </div>
 
               <div>
                 <label for="gob-detail" class="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-ink font-semibold" data-i18n="int.gob.lbl.detail">
                   Detalle (opcional)
                 </label>
-                <input id="gob-detail" type="text" maxlength="260" placeholder="Región, resolución o toneladas" data-i18n-placeholder="int.gob.ph.detail" class="editorial-input" />
+                <input id="gob-detail" type="text" maxlength="260" placeholder="Ej. N° de Resolución de Baja, cantidad de vehículos o toneladas estimadas" data-i18n-placeholder="int.gob.ph.detail" class="editorial-input" />
               </div>
             </div>
 
@@ -1300,7 +1383,7 @@
           <button type="button" onclick="switchPortal('gobierno')" class="text-white/75 hover:text-white bg-transparent border-0 cursor-pointer p-0" data-i18n="ft.l2">Portal Gobierno (OCP)</button>
           <a href="./mesa-de-partes.html" target="_blank" rel="noopener noreferrer" class="text-white/75 hover:text-white" data-i18n="ft.l3">Mesa de Partes ↗</a>
           <a href="./mesa-de-partes.html?canal=reclamos" target="_blank" rel="noopener noreferrer" class="text-white/75 hover:text-white" data-i18n="ft.l4">Quejas y Reclamos ↗</a>
-          <a href="#solicitud" class="text-white/75 hover:text-white" data-i18n="ft.l5">Solicitar Propuesta</a>
+          <a id="footer-cta-link" href="#solicitud" class="text-white/75 hover:text-white">Solicitar Propuesta ↓</a>
         </div>
       </div>
 
