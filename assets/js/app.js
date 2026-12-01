@@ -429,6 +429,9 @@
     document.getElementById('tab-gobierno').setAttribute('aria-selected', String(!isEmp));
 
     syncHeroVideos();
+    if (window.ColanBackend && window.ColanBackend.trackEvent) {
+      window.ColanBackend.trackEvent('switch_portal', { portal: state.portal });
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -634,6 +637,7 @@
     dispatchText.textContent = 'Enviando copia simultánea a los 3 correos corporativos...';
 
     try {
+      window.ColanBackend.trackEvent('generate_lead', { portal: 'empresas', service: state.empService });
       const result = await window.ColanBackend.dispatchLead(payload);
       dispatchText.textContent = result.message;
       document.getElementById('emp-mailto').href = result.mailtoUrl;
@@ -735,6 +739,7 @@
     dispatchText.textContent = 'Enviando copia simultánea a los 3 correos corporativos...';
 
     try {
+      window.ColanBackend.trackEvent('generate_lead', { portal: 'gobierno', service: state.gobService });
       const result = await window.ColanBackend.dispatchLead(payload);
       dispatchText.textContent = result.message;
       document.getElementById('gob-mailto').href = result.mailtoUrl;

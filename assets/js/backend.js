@@ -60,6 +60,9 @@
       maxAjaxAttachmentMB: 4.2,
       timeoutMs: DEFAULT_TIMEOUT_MS
     }),
+    analytics: Object.freeze({
+      ga4MeasurementId: ''
+    }),
     simulator: Object.freeze({
       minBudget: 4500,
       maxBudget: 45000,
@@ -108,6 +111,41 @@
     } catch (_) {
       return '';
     }
+  }
+
+  let ga4Active = false;
+
+  function isValidGa4Id(id) {
+    return typeof id === 'string' && /^G-[A-Z0-9]{6,14}$/.test(id.trim());
+  }
+
+  function initAnalytics(measurementId) {
+    if (ga4Active || window.location.protocol === 'file:') return;
+    const id = (measurementId || '').trim().toUpperCase();
+    if (!isValidGa4Id(id)) return;
+
+    ga4Active = true;
+    global.dataLayer = global.dataLayer || [];
+    global.gtag = function gtag() {
+      global.dataLayer.push(arguments);
+    };
+    global.gtag('js', new Date());
+    global.gtag('config', id, {
+      anonymize_ip: true,
+      cookie_flags: 'SameSite=None;Secure'
+    });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(script);
+  }
+
+  function trackEvent(eventName, params) {
+    if (!ga4Active || typeof global.gtag !== 'function') return;
+    try {
+      global.gtag('event', sanitizeText(eventName, 40), params || {});
+    } catch (_) {}
   }
 
   function isValidFormSubmitHash(hash) {
@@ -182,15 +220,24 @@
         if (mergedBackend.formSubmitHash && !isValidFormSubmitHash(mergedBackend.formSubmitHash)) {
           mergedBackend.formSubmitHash = '';
         }
+        const mergedAnalytics = {
+          ...FALLBACK_CONFIG.analytics,
+          ...(cfg.analytics || {})
+        };
+        if (mergedAnalytics.ga4MeasurementId && !isValidGa4Id(mergedAnalytics.ga4MeasurementId)) {
+          mergedAnalytics.ga4MeasurementId = '';
+        }
         activeConfig = Object.freeze({
           company: Object.freeze({ ...FALLBACK_CONFIG.company, ...cfg.company }),
           backend: Object.freeze(mergedBackend),
+          analytics: Object.freeze(mergedAnalytics),
           simulator: Object.freeze({ ...FALLBACK_CONFIG.simulator, ...(cfg.simulator || {}) })
         });
       }
     } catch (_) {
       activeConfig = FALLBACK_CONFIG;
     }
+    initAnalytics(activeConfig.analytics && activeConfig.analytics.ga4MeasurementId);
     return { config: activeConfig };
   }
 
@@ -587,6 +634,7 @@
     getRouting,
     resolveEmail,
     hydrateProtectedEmails,
+    trackEvent,
     dispatchLead,
     dispatchMesaPartes,
     buildMailtoUrl,

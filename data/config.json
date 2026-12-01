@@ -18,6 +18,9 @@
     "maxAjaxAttachmentMB": 4.2,
     "timeoutMs": 6500
   },
+  "analytics": {
+    "ga4MeasurementId": ""
+  },
   "simulator": {
     "minBudget": 4500,
     "maxBudget": 45000,

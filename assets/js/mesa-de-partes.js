@@ -308,6 +308,7 @@
         Fecha_Hora_Lima: timestamp
       };
 
+      window.ColanBackend.trackEvent('submit_mesa_partes', { channel: 'tramite', doc_type: docType, has_file: Boolean(file) });
       const res = await window.ColanBackend.dispatchMesaPartes('mdp-tramite', fields, file);
       document.getElementById('cargo-dispatch-text').textContent = res.message;
     } catch (_) {
@@ -400,6 +401,7 @@
         Fecha_Hora_Lima: timestamp
       };
 
+      window.ColanBackend.trackEvent('submit_mesa_partes', { channel: 'reclamo', kind, has_file: Boolean(file) });
       const res = await window.ColanBackend.dispatchMesaPartes('mdp-reclamo', fields, file);
       document.getElementById('cargo-dispatch-text').textContent = res.message;
     } catch (_) {
