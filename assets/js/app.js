@@ -65,7 +65,7 @@
       placeholder: 'Campaña o huella MINAM',
       deliverables: [
         '<strong>Registro audiovisual y fotográfico GPS</strong> documentando la intervención ambiental en campo.',
-        '<strong>Constancia de Valorización EO-RS</strong> respaldada por ticket de planta Aceros Arequipa S.A.',
+        '<strong>Constancia de Valorización EO-RS</strong> respaldada por ticket de planta Corporación Aceros Arequipa S.A.',
         '<strong>Deducibilidad tributaria integral</strong> bajo Orden de Servicio ambiental formal.'
       ]
     },
@@ -190,7 +190,7 @@
       placeholder: 'ESG campaign or MINAM footprint',
       deliverables: [
         '<strong>Geo-tagged video and photo documentation</strong> of the environmental field operation.',
-        '<strong>EO-RS Valorization Certificate</strong> backed by Aceros Arequipa S.A. weighbridge tickets.',
+        '<strong>EO-RS Valorization Certificate</strong> backed by Corporación Aceros Arequipa S.A. weighbridge tickets.',
         '<strong>Full tax deductibility</strong> under a formal B2B environmental Service Order.'
       ]
     },
@@ -456,8 +456,8 @@
 
     document.getElementById('hero-copy-empresas').classList.toggle('hidden', !isEmp);
     document.getElementById('hero-copy-gobierno').classList.toggle('hidden', isEmp);
-    document.getElementById('hero-strip-empresas').classList.toggle('hidden', !isEmp);
-    document.getElementById('hero-strip-gobierno').classList.toggle('hidden', isEmp);
+    const pasosBand = document.getElementById('pasos-operativos');
+    if (pasosBand) pasosBand.classList.toggle('hidden', isEmp);
 
     document.getElementById('portal-empresas').classList.toggle('hidden', !isEmp);
     document.getElementById('portal-gobierno').classList.toggle('hidden', isEmp);
@@ -562,20 +562,20 @@
 
   const EMP_NOTES = {
     ESG: {
-      es: 'Campaña ESG deducible ante SUNAT + balanza Aceros Arequipa + Constancia EO-RS.',
-      en: 'SUNAT tax-deductible ESG campaign + Aceros Arequipa weighbridge + EO-RS Certificate.'
+      es: 'Entregable: factura deducible del IR (Art. 37 LIR), ticket de balanza Corporación Aceros Arequipa S.A., evidencia GPS y Constancia EO-RS con cálculo de t CO₂e.',
+      en: 'Deliverable: income-tax deductible invoice (Art. 37 LIR), Corporación Aceros Arequipa S.A. weighbridge ticket, GPS proof & EO-RS Certificate with t CO₂e.'
     },
     SAL: {
-      es: 'Respuesta vial 24/7 en el eje IIRSA Norte + limpieza Anexo 01 MINAM + desinfección SENASA.',
-      en: '24/7 road response along IIRSA North + MINAM Annex 01 cleanup + SENASA disinfection.'
+      es: 'Entregable: atención vial 24/7 en el eje Belaúnde Terry, limpieza Anexo 01 MINAM, desinfección SENASA, Guías GRE e informe fotográfico en 24 h.',
+      en: 'Deliverable: 24/7 road response along Belaúnde Terry corridor, MINAM Annex 01 cleanup, SENASA disinfection, GRE waybills & 24h photo report.'
     },
     LOD: {
-      es: 'Evacuación de lodos no peligrosos PTAP/PTAR y biodigestores en relleno sanitario autorizado (Cuadro 06).',
-      en: 'Authorized removal & sanitary landfill disposal of non-hazardous PTAP/PTAR sludge (Schedule 06).'
+      es: 'Entregable: evacuación de lodos PTAP/PTAR y biodigestores (Cuadro 06), Guías GRE y Certificado de Disposición Final en relleno sanitario autorizado para SIGERSOL.',
+      en: 'Deliverable: PTAP/PTAR & biodigester sludge removal (Schedule 06), GRE waybills & authorized sanitary landfill Disposal Certificate for SIGERSOL.'
     },
     ACE: {
-      es: 'Recolección selectiva y valorización formal de aceite vegetal usado (AVU) con constancia EO-RS.',
-      en: 'Selective collection and formal valorization of used cooking oil (UCO) with EO-RS certificate.'
+      es: 'Entregable: recolección programada de aceite vegetal usado (AVU) en comedores, hoteles o agroempresas, Guías GRE y Constancia de Valorización EO-RS.',
+      en: 'Deliverable: scheduled used cooking oil (UCO) collection for catering, hotels & agribusiness, GRE waybills & EO-RS Valorization Certificate.'
     }
   };
 
@@ -663,13 +663,14 @@
     const detail = rawDetail || 'Solicitud de propuesta técnico-económica';
     const phone = document.getElementById('emp-phone').value.trim();
     const replyEmail = document.getElementById('emp-email').value.trim();
-    if (!company || !senderName || !phone) return;
+    if (!company || !senderName || !replyEmail) return;
 
     const submitBtn = document.getElementById('emp-submit-btn');
     submitBtn.disabled = true;
     submitBtn.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
 
     const code = generateCode(state.empPrefix || 'ESG');
+    const formattedPhone = phone ? (phone.startsWith('+') ? phone : `+51 ${phone}`) : '';
     const payload = {
       code,
       portal: 'empresas',
@@ -677,7 +678,7 @@
       organization: company,
       senderName,
       detail,
-      contact: phone.startsWith('+') ? phone : `+51 ${phone}`,
+      contact: formattedPhone || replyEmail,
       replyEmail,
       honeypot: honey ? honey.value : ''
     };
@@ -687,9 +688,9 @@
       `Servicio: ${state.empService}`,
       `Organización: ${company}`,
       `Responsable: ${senderName}`,
-      rawDetail ? `Mensaje: ${rawDetail}` : null,
-      `Contacto: ${payload.contact}`,
-      replyEmail ? `Correo: ${replyEmail}` : null
+      `Correo: ${replyEmail}`,
+      formattedPhone ? `Teléfono: ${formattedPhone}` : null,
+      rawDetail ? `Mensaje: ${rawDetail}` : null
     ].filter(Boolean).join('\n');
 
     document.getElementById('emp-res-code').textContent = code;

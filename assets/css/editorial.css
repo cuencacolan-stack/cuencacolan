@@ -484,6 +484,81 @@ body {
   font-weight: 700;
 }
 
+/* Pestañas horizontales compactas de Enfoque por Sector (cero tarjetas) */
+.sector-pill {
+  position: relative;
+  padding: 0.65rem 0.1rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-subtle);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  text-align: left;
+}
+
+.sector-pill:hover {
+  color: var(--ink);
+}
+
+.sector-pill[aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+/* Acordeón plano FAQ (cero tarjetas, solo hairlines) */
+.faq-item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary:hover {
+  color: var(--accent);
+}
+
+.faq-icon {
+  font-size: 1.35rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  margin: 0;
+  padding: 0 2rem 1.4rem 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
 /* Paso interactivo en la columna lateral */
 .step-crumb {
   display: flex;

@@ -20,9 +20,9 @@
     'hero.eyebrow.emp': 'MINAM Authorized Waste Operator (EO-RS) · Environmental Management & Valorization',
     'hero.eyebrow.gob': 'MINAM Authorized EO-RS · Directive No. 0006-2021-EF/54.01 (DGA–MEF)',
 
-    // Hero Empresas
-    'hero.emp.h1': 'Scrap metal recycling and ESG projects <span class="font-editorial text-accent-light font-normal">tax-deductible before SUNAT</span> with MINAM backing.',
-    'hero.emp.desc': 'We are a <strong class="text-white font-semibold">MINAM-authorized Solid Waste Operator (EO-RS)</strong> in Peru executing ESG scrap-metal collection and steel-mill recycling in the Amazon under a B2B Service Order. Your company <strong class="text-white font-semibold">deducts 100% before SUNAT</strong>, recovers VAT (IGV), and receives an <strong class="text-white font-semibold">EO-RS Recycling & Valorization Certificate</strong> backed by calibrated weighbridge tickets from <strong class="text-white font-semibold">Aceros Arequipa S.A.</strong>',
+    // Hero Empresas (Block 01)
+    'hero.emp.h1': 'Scrap metal recycling and ESG projects <span class="font-editorial text-accent-light font-normal">deductible from Corporate Income Tax</span> with MINAM backing.',
+    'hero.emp.desc': 'We execute turnkey environmental campaigns in the Amazon via Service Order: we handle all field operations and your company receives audit-ready tax and environmental documentation.',
     'hero.cta.proposal': 'Request Proposal',
     'hero.cta.mdp': 'Filing Desk',
 
@@ -30,14 +30,7 @@
     'hero.gob.h1': 'Acquisition of state scrap and vehicles with <span class="font-editorial text-accent-light font-normal">upfront payment</span> and MINAM backing.',
     'hero.gob.desc': 'Authorized <strong class="text-white font-semibold">EO-RS MINAM (L.D. No. 1278)</strong> bidder for public and restricted auctions under <strong class="text-white font-semibold">Directive No. 0006-2021-EF/54.01</strong>: we buy and remove vehicles, machinery, and metal scrap with <strong class="text-white font-semibold">100% upfront payment</strong> to the State / CUT account; we also perform <strong class="text-white font-semibold">no-cost WEEE / IT equipment donation removal (no payment)</strong> under <strong class="text-white font-semibold">Directive No. 001-2020-EF/54.01</strong> for <strong class="text-white font-semibold">OCP & OCI</strong>.',
 
-    // Emerald 3-Step Band
-    'steps.emp.1.t': '01 / B2B SERVICE ORDER',
-    'steps.emp.1.d': 'You hire a formal environmental service, recover VAT (IGV) credit, and deduct 100% of Income Tax before SUNAT.',
-    'steps.emp.2.t': '02 / AMAZON VALORIZATION',
-    'steps.emp.2.d': 'We execute selective scrap collection with SCTR-insured crews, electronic waybills (GRE), and calibrated Aceros Arequipa S.A. weighbridge weighing.',
-    'steps.emp.3.t': '03 / AUDITABLE CO₂e TRACEABILITY',
-    'steps.emp.3.d': 'We deliver an EO-RS Valorization Certificate, calibrated mill scale ticket, GPS photographic evidence, and avoided CO₂e calculation.',
-
+    // Gobierno 3-Step Band
     'steps.gob.1.t': '01 / EO-RS ACCREDITATION IN 24 H',
     'steps.gob.1.d': 'We deliver our active MINAM EO-RS Registry and complete legal bidder dossier aligned with DGA–MEF regulations.',
     'steps.gob.2.t': '02 / UPFRONT PAYMENT (SCRAP) · DONATION (WEEE)',
@@ -45,40 +38,48 @@
     'steps.gob.3.t': '03 / OCI-READY DOCUMENTARY CLOSURE',
     'steps.gob.3.d': 'Dismantling with SCTR-insured personnel, EO-RS waybills, Handover Minutes, and Valorization / WEEE Schedule 05 Certificate.',
 
-    // Section 01 Empresas
-    'emp.s1.eyebrow': '01 — Authorized Solid Waste Operator (EO-RS)',
-    'emp.s1.h2': 'Integrated Amazon operations with <span class="font-editorial font-normal text-accent">turnkey</span> execution.',
-    'emp.s1.desc': 'We integrate into one authorized chain our <strong class="text-ink font-semibold">MINAM EO-RS Registry</strong>, field logistics across northern Peru since 2021, steel-mill recycling at <strong class="text-ink font-semibold">Corporación Aceros Arequipa S.A.</strong>, and <strong class="text-ink font-semibold">100% tax-deductible B2B invoicing before SUNAT</strong>.',
-    'emp.s1.c1.t': 'Indefinite MINAM EO-RS Registry',
-    'emp.s1.c2.t': 'Direct Steel-Mill Valorization Partner',
-    'emp.s1.c3.t': 'Vehicle Sanitation & Biosecurity',
-    'emp.s1.c4.t': 'Road Contingency Response',
-    'emp.s1.c4.v': 'F. Belaúnde Terry Corridor (24/7)',
-    'emp.s1.client.eyebrow': 'Your company · 15 minutes',
-    'emp.s1.client.h3': 'Zero operational friction',
-    'emp.s1.client.l1': 'Approve the environmental Service Order and share your corporate brand guidelines.',
-    'emp.s1.client.l2': 'Book our invoice as a deductible expense (Art. 37 Income Tax Law) and recover VAT (IGV) credit.',
-    'emp.s1.client.l3': 'Include the EO-RS Valorization Certificate and audiovisual report in your SMV Annual Sustainability Report.',
-    'emp.s1.ops.eyebrow': 'Cuenca Colán EO-RS · 100% field',
-    'emp.s1.ops.h3': 'We handle the entire technical operation',
-    'emp.s1.ops.l1': 'Municipal coordination, SCTR-insured crew (Health & Pension), and selective collection in the basin.',
-    'emp.s1.ops.l2': 'Transport in MINAM-registered EO-RS fleet with electronic waybills (GRE) and calibrated steel-mill weighbridge weighing.',
-    'emp.s1.ops.l3': 'GPS photographic technical report, avoided GHG emissions calculation (t CO₂e), and EO-RS Valorization Certificate signed by a licensed Environmental Engineer.',
-
-    // Official Seal
-    'seal.badge': 'Official EO-RS Operation Seal',
-    'seal.desc': 'Audited traceability under L.D. No. 1278 and S.D. No. 014-2017-MINAM with complete documentary backing.',
+    // Block 02 Social Proof
+    'seal.badge': 'Official EO-RS Seal',
     'seal.desc.gob': 'MINAM-authorized bidder EO-RS-00208-2021-MINAM compliant with DGA–MEF Directives for OCP & OCI.',
+    'proof.since': 'Operating since 2021',
+    'proof.1.k': 'Indefinite MINAM Registry',
+    'proof.1.v': '<strong class="font-semibold">EO-RS-00208-2021-MINAM/VMGA/DGRS</strong> · Operating in Amazonas since 2021.',
+    'proof.2.k': 'Steel-Mill Valorization',
+    'proof.2.v': 'Calibrated weighbridge tickets from <strong class="font-semibold">Corporación Aceros Arequipa S.A.</strong>',
+    'proof.3.k': 'Biosecurity & Sanitation',
+    'proof.3.v': 'Authorized vehicle disinfection via <strong class="font-semibold">SENASA · Perú Sano SRL</strong>.',
+    'proof.4.k': '24/7 Northern Peru Coverage',
+    'proof.4.v': 'Operations along the Fernando Belaúnde Terry corridor and nationwide reach.',
 
-    // Section 02 ESG Simulator
-    'sim.eyebrow': '02 — ESG Impact & SUNAT Tax Shield Simulator',
+    // Block 03 The Problem
+    'prob.eyebrow': 'The problem',
+    'prob.h2': 'Meeting ESG goals in the Amazon should not be an <span class="font-editorial font-normal text-accent">administrative or tax headache.</span>',
+    'prob.1.t': 'Reports that are hard to audit',
+    'prob.1.d': 'Many environmental programs deliver nice photos, but lack verifiable weighbridge tickets or backing for your SMV Annual Report or Peru Carbon Footprint.',
+    'prob.2.t': 'Fear of SUNAT tax disallowances',
+    'prob.2.d': 'Donations carry legal caps and long paperwork; companies need a clean commercial expense that is 100% deductible from Corporate Income Tax.',
+    'prob.3.t': 'Zero formal field operators',
+    'prob.3.d': 'Coordinating collection, SCTR-insured crews, electronic waybills, and steel-mill recycling in Amazonas consumes hours your team does not have.',
+
+    // Block 04A Benefits
+    'ben.eyebrow': 'The solution',
+    'ben.h2': 'Verifiable <span class="font-editorial font-normal text-accent">benefits</span> for Finance, Legal, and Sustainability.',
+    'ben.1.k': 'Deductible from Corporate Income Tax',
+    'ben.1.v': 'Formal environmental service invoice (Art. 37 LIR) and full VAT (IGV) credit recovery, without donation caps.',
+    'ben.2.k': '100% Traceable for OEFA & SIGERSOL',
+    'ben.2.v': 'Electronic Waybills (GRE), GPS photo evidence, avoided t CO₂e calculation, and official Corporación Aceros Arequipa S.A. weighbridge ticket.',
+    'ben.3.k': 'Signed by an Environmental Engineer',
+    'ben.3.v': 'EO-RS Valorization Certificate or authorized sanitary landfill Disposal Certificate ready for SMV, SBS, and IFRS S1–S2 audits.',
+
+    // Block 04B ESG Simulator
+    'sim.eyebrow': 'ESG Impact & SUNAT Tax Shield Simulator',
     'sim.h2': 'Project your impact and <span class="font-editorial font-normal text-accent-light">tax savings</span> in real time.',
     'sim.label': 'ESG Campaign Investment (Service Order)',
     'sim.min': 'S/ 4,500 · Pilot',
     'sim.mid': 'S/ 24,000 · Quarterly',
     'sim.max': 'S/ 45,000 · Annual Corporate',
     'sim.m1.t': 'Valorized Metal Waste',
-    'sim.m1.d': 'Backed by calibrated weighbridge tickets from Aceros Arequipa S.A.',
+    'sim.m1.d': 'Backed by calibrated weighbridge tickets from Corporación Aceros Arequipa S.A.',
     'sim.m2.t': 'Avoided GHG Emissions',
     'sim.m2.d': 'Estimated using steel-recycling factor aligned with Peru Carbon Footprint (MINAM).',
     'sim.m3.t': 'SUNAT Tax Shield (29.5%)',
@@ -86,27 +87,39 @@
     'sim.note': 'Technical estimate based on Peru\'s standard 29.5% Third-Category Corporate Income Tax rate under a formal EO-RS Service Order.',
     'sim.cta': 'Request Proposal for this Scope',
 
-    // Section 03 Sectors
-    'sec.eyebrow': '03 — Industry Solutions',
+    // Block 04C Industry Focus
+    'sec.eyebrow': 'Industry Focus',
     'sec.h2': 'Programs engineered for your industry\'s <span class="font-editorial font-normal text-accent">regulatory</span> framework.',
     'sec.t1': 'Banks, Credit Unions & Finance',
     'sec.t2': 'Insurers & Loss Adjusters',
     'sec.t3': 'Retail, Telecom & B Corps',
     'sec.t4': 'Contractors, Sludge & Catering',
     'sec.deliv.label': 'Technical documentation included in the Service Order',
-
-    // Section 04 Audit Deliverables (Zero-Friction 4 Pillars)
-    'tbl.eyebrow': '04 — Zero Observations Before SUNAT & OEFA',
-    'tbl.h2': 'What you receive <span class="font-editorial font-normal text-accent">audit-ready.</span>',
     'tbl.cta': 'Request Proposal',
-    'tbl.r1.k': 'Tax-Deductible before SUNAT',
-    'tbl.r1.v': 'Environmental service invoice (Art. 37 LIR) + VAT (IGV) credit.',
-    'tbl.r2.k': 'Zero OEFA Fine Risk',
-    'tbl.r2.v': 'Authorized <strong class="text-ink font-semibold">EO-RS-00208-2021-MINAM</strong> operation ready for SIGERSOL.',
-    'tbl.r3.k': 'Certified Mill Weighing',
-    'tbl.r3.v': 'Electronic waybills (GRE), Aceros Arequipa S.A. scale ticket & GPS.',
-    'tbl.r4.k': 'Signed Certificate',
-    'tbl.r4.v': 'EO-RS Valorization or Disposal Certificate signed by an Environmental Engineer + CO₂e.',
+
+    // Block 05 How It Works
+    'how.eyebrow': 'How it works',
+    'how.h2': 'Three steps and <span class="font-editorial font-normal text-accent">we handle</span> the rest.',
+    'how.1.t': 'Approve the scope (15 min)',
+    'how.1.d': 'Choose your package in the simulator or send your request, issue the Service Order, and share your brand guidelines.',
+    'how.2.t': 'We execute 100% in the field',
+    'how.2.d': 'We coordinate in Amazonas with SCTR-insured crews, SENASA disinfection, MINAM EO-RS fleet with electronic waybills (GRE), and calibrated weighing at Corporación Aceros Arequipa S.A.',
+    'how.3.t': 'Receive your audit-ready dossier',
+    'how.3.d': 'We deliver your deductible commercial invoice, EO-RS Valorization Certificate signed by an Environmental Engineer, weighbridge tickets, and audiovisual report with t CO₂e calculation.',
+
+    // Block 06 FAQ
+    'faq.eyebrow': 'Frequently asked questions',
+    'faq.h2': 'Direct answers for <span class="font-editorial font-normal text-accent">Finance, Legal</span> & Procurement.',
+    'faq.1.q': 'Why is it 100% deductible before SUNAT without donation caps?',
+    'faq.1.a': 'Because you contract a formal environmental management and valorization service through a Service Order and commercial invoice (Art. 37 of Peru\'s Income Tax Law), allowing full expense deduction and VAT (IGV) credit recovery.',
+    'faq.2.q': 'How do we verify that the scrap metal actually reached industrial recycling?',
+    'faq.2.a': 'Every campaign includes Electronic Waybills (GRE), GPS-tagged photographic evidence, and the official calibrated weighbridge ticket from Corporación Aceros Arequipa S.A.',
+    'faq.3.q': 'What is the minimum budget to start a pilot project?',
+    'faq.3.a': 'You can start with a S/ 4,500 pilot to validate the process, documentation, and reporting before scaling to a quarterly or annual plan.',
+    'faq.4.q': 'Are deliverables valid for SMV, SBS, IFRS S1–S2, or Peru Carbon Footprint reports?',
+    'faq.4.a': 'Yes; the EO-RS Valorization Certificate signed by a licensed Environmental Engineer includes avoided GHG emissions (t CO₂e) calculated with a steel-recycling factor compatible with ESG audits.',
+    'faq.5.q': 'Do you also handle other waste streams or emergencies in Amazonas?',
+    'faq.5.a': 'Yes—besides scrap-metal ESG campaigns, we handle 24/7 highway salvage along the Belaúnde Terry corridor, used cooking oil (UCO) collection, non-hazardous sludge, and public asset auctions (Government tab).',
 
     // Gobierno Section 01
     'gob.s1.eyebrow': '01 — Technical-Legal Backing for Public Entities',
@@ -153,10 +166,10 @@
     'int.ph.company': 'Company name',
     'int.lbl.sender': 'Responsible Person *',
     'int.ph.sender': 'Full name and role',
-    'int.lbl.phone': 'Phone / WhatsApp *',
+    'int.lbl.phone': 'Phone / WhatsApp (optional)',
     'int.lbl.detail': 'Message (optional)',
     'int.ph.detail': 'E.g. city, volume, or target date',
-    'int.lbl.email': 'Email',
+    'int.lbl.email': 'Corporate Email *',
     'int.ph.email': 'email@company.com',
     'int.emp.submit': 'Request Proposal',
     'int.emp.s3.eyebrow': 'Request Registered',
