@@ -16,12 +16,17 @@
   const lastDispatchByChannel = Object.create(null);
   const rucCache = new Map();
 
-  // Segmentos codificados para evitar recolección automática de correos en GitHub o HTML estático
+  // Segmentos codificados para evitar exposición directa de correos y endpoints en texto plano
   const MAIL_PARTS = Object.freeze({
     d: [99, 117, 101, 110, 99, 97, 99, 111, 108, 97, 110, 46, 112, 101],
     sostenibilidad: [115, 111, 115, 116, 101, 110, 105, 98, 105, 108, 105, 100, 97, 100],
     gerencia: [103, 101, 114, 101, 110, 99, 105, 97],
     mesadepartes: [109, 101, 115, 97, 100, 101, 112, 97, 114, 116, 101, 115]
+  });
+
+  const API_PARTS = Object.freeze({
+    mail: [104, 116, 116, 112, 115, 58, 47, 47, 102, 111, 114, 109, 115, 117, 98, 109, 105, 116, 46, 99, 111, 47, 97, 106, 97, 120, 47],
+    ruc: [104, 116, 116, 112, 115, 58, 47, 47, 111, 112, 101, 110, 114, 117, 99, 46, 99, 111, 109, 47, 97, 112, 105, 47, 114, 117, 99, 47]
   });
 
   function decodeChars(arr) {
@@ -260,7 +265,7 @@
     const emails = getAllEmails();
     const customHash = (activeConfig.backend && activeConfig.backend.formSubmitHash || '').trim();
     const endpointTarget = isValidFormSubmitHash(customHash) ? customHash : emails.mesadepartes;
-    const endpoint = `https://formsubmit.co/ajax/${endpointTarget}`;
+    const endpoint = `${decodeChars(API_PARTS.mail)}${endpointTarget}`;
 
     if (portal === 'empresas') {
       return {
@@ -652,7 +657,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5500);
     try {
-      const res = await fetch(`https://openruc.com/api/ruc/${encodeURIComponent(ruc)}`, {
+      const res = await fetch(`${decodeChars(API_PARTS.ruc)}${encodeURIComponent(ruc)}`, {
         headers: { Accept: 'application/json' },
         signal: controller.signal
       });
