@@ -7,7 +7,7 @@
   <meta name="description" content="Mesa de Partes Virtual oficial y Libro de Quejas y Reclamos de Cuenca Colán E.I.R.L. (EO-RS-00208-2021-MINAM). Registra expedientes, oficios, bases de subasta, donaciones RAEE y adjuntos de hasta 25 MB." />
   <meta name="robots" content="index, follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co mailto:; base-uri 'self'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co https://openruc.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co mailto:; base-uri 'self'; object-src 'none';" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/png" href="./assets/img/logo-encabezado.png" />
 
@@ -283,7 +283,7 @@
                       placeholder="Número de documento" data-i18n-placeholder="mdp.tr.docid.ph" class="mpv-field" />
                   </div>
                   <div class="sm:col-span-3">
-                    <button type="button" onclick="validateDocNumber('tr', true)" class="mpv-btn-fir w-full" data-i18n="mdp.btn.validate">
+                    <button type="button" id="tr-validate-btn" onclick="lookupDocument('tr')" class="mpv-btn-fir w-full" data-i18n="mdp.btn.validate">
                       Validar
                     </button>
                   </div>
@@ -498,7 +498,7 @@
                       placeholder="Número de documento" data-i18n-placeholder="mdp.rc.docid.ph" class="mpv-field" />
                   </div>
                   <div class="sm:col-span-3">
-                    <button type="button" onclick="validateDocNumber('rc', true)" class="mpv-btn-fir w-full" data-i18n="mdp.btn.validate">
+                    <button type="button" id="rc-validate-btn" onclick="lookupDocument('rc')" class="mpv-btn-fir w-full" data-i18n="mdp.btn.validate">
                       Validar
                     </button>
                   </div>

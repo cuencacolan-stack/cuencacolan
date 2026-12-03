@@ -77,40 +77,120 @@
     out.textContent = String(Math.max(0, max - input.value.length));
   };
 
+  function setDocStatus(prefix, msg, tone) {
+    const statusEl = document.getElementById(`${prefix}-doc-status`);
+    if (!statusEl) return;
+    const toneClass = tone === 'ok' ? 'font-semibold text-fir' : tone === 'error' ? 'font-semibold text-accent' : 'text-subtle';
+    statusEl.className = `font-mono-code text-[11px] ${toneClass}`;
+    statusEl.textContent = msg;
+  }
+
   window.validateDocNumber = function (prefix, notify) {
     const typeEl = document.getElementById(`${prefix}-doc-type`);
     const inputEl = document.getElementById(`${prefix}-docid`);
-    const statusEl = document.getElementById(`${prefix}-doc-status`);
-    if (!typeEl || !inputEl || !statusEl) return true;
+    if (!typeEl || !inputEl) return true;
 
     const type = typeEl.value;
     const val = inputEl.value.trim();
 
     if (!val) {
-      statusEl.className = 'font-mono-code text-[11px] text-subtle';
-      statusEl.textContent = prefix === 'tr'
-        ? (isEnglish() ? 'For companies or public entities, enter your 11-digit RUC.' : 'Si actúa en representación de una entidad pública o empresa, ingrese su RUC (11 dígitos).')
-        : '';
+      setDocStatus(
+        prefix,
+        prefix === 'tr'
+          ? (isEnglish() ? 'For companies or public entities, enter your 11-digit RUC.' : 'Si actúa en representación de una entidad pública o empresa, ingrese su RUC (11 dígitos).')
+          : '',
+        'muted'
+      );
       return false;
     }
 
     let ok = false;
     let msg = '';
     if (type === 'RUC') {
-      ok = /^(10|15|17|20)\d{9}$/.test(val);
-      msg = ok ? '✓ RUC válido (11 dígitos).' : 'El RUC debe tener 11 dígitos numéricos (ej. 20607829749).';
+      ok = window.ColanBackend.isValidRucChecksum(val);
+      msg = ok
+        ? (isEnglish() ? '✓ Valid RUC format (Mod-11). Click Validate to query SUNAT.' : '✓ RUC con dígito verificador válido. Pulse Validar para consultar en SUNAT.')
+        : (isEnglish() ? 'Invalid RUC (must be 11 digits with valid SUNAT check digit).' : 'RUC inválido (debe tener 11 dígitos con dígito verificador SUNAT válido).');
     } else if (type === 'DNI') {
       ok = /^\d{8}$/.test(val);
-      msg = ok ? '✓ DNI válido (8 dígitos).' : 'El DNI debe tener exactamente 8 dígitos numéricos.';
+      msg = ok
+        ? (isEnglish() ? '✓ Valid DNI (8 digits).' : '✓ DNI válido (8 dígitos).')
+        : (isEnglish() ? 'DNI must have exactly 8 digits.' : 'El DNI debe tener exactamente 8 dígitos numéricos.');
     } else {
       ok = /^[A-Za-z0-9]{8,12}$/.test(val);
-      msg = ok ? '✓ Carné de Extranjería válido.' : 'El Carné de Extranjería debe tener entre 8 y 12 caracteres.';
+      msg = ok
+        ? (isEnglish() ? '✓ Valid Foreign ID.' : '✓ Carné de Extranjería válido.')
+        : (isEnglish() ? 'Foreign ID must be 8–12 alphanumeric characters.' : 'El Carné de Extranjería debe tener entre 8 y 12 caracteres.');
     }
 
-    statusEl.className = `font-mono-code text-[11px] font-semibold ${ok ? 'text-fir' : 'text-accent'}`;
-    statusEl.textContent = msg;
+    setDocStatus(prefix, msg, ok ? 'ok' : 'error');
     if (notify) window.ColanBackend.showToast(msg);
     return ok;
+  };
+
+  // Consulta unificada SUNAT (DRY para Trámite y Quejas/Reclamos)
+  window.lookupDocument = async function (prefix) {
+    const typeEl = document.getElementById(`${prefix}-doc-type`);
+    const inputEl = document.getElementById(`${prefix}-docid`);
+    if (!typeEl || !inputEl) return;
+
+    if (!window.validateDocNumber(prefix, false)) {
+      inputEl.focus();
+      window.ColanBackend.showToast(document.getElementById(`${prefix}-doc-status`).textContent);
+      return;
+    }
+
+    if (typeEl.value !== 'RUC') {
+      window.validateDocNumber(prefix, true);
+      return;
+    }
+
+    const btn = document.getElementById(`${prefix}-validate-btn`);
+    const originalLabel = btn ? btn.textContent : 'Validar';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = isEnglish() ? 'Checking...' : 'Validando...';
+    }
+    setDocStatus(prefix, isEnglish() ? 'Querying SUNAT registry...' : 'Consultando razón social en SUNAT...', 'muted');
+
+    try {
+      const res = await window.ColanBackend.lookupRuc(inputEl.value);
+      if (res.found) {
+        const orgInput = document.getElementById(`${prefix}-org`);
+        const addrInput = document.getElementById(`${prefix}-address`);
+        if (orgInput) orgInput.value = res.razonSocial;
+        if (addrInput && res.direccion && (!addrInput.value.trim() || addrInput.dataset.autofilled === '1')) {
+          addrInput.value = res.direccion;
+          addrInput.dataset.autofilled = '1';
+        }
+        const meta = [res.estado, res.condicion].filter(Boolean).join(' · ');
+        const isActive = !res.estado || res.estado.toUpperCase() === 'ACTIVO';
+        const statusMsg = `✓ SUNAT: ${res.razonSocial}${meta ? ` (${meta})` : ''}`;
+        setDocStatus(prefix, statusMsg, isActive ? 'ok' : 'error');
+        window.ColanBackend.showToast(isActive ? `RUC validado: ${res.razonSocial}` : `Atención: ${res.razonSocial} (${meta})`);
+      } else if (res.reason === 'not_found') {
+        const msg = isEnglish() ? '✗ RUC not found in SUNAT registry.' : '✗ RUC no registrado en SUNAT. Verifica el número ingresado.';
+        setDocStatus(prefix, msg, 'error');
+        window.ColanBackend.showToast(msg);
+      } else if (res.reason === 'natural_person') {
+        const msg = isEnglish()
+          ? '✓ Valid individual RUC (SUNAT Mod-11). Enter full name manually.'
+          : '✓ RUC válido (persona natural · SUNAT Mód. 11). Ingrese el nombre manualmente.';
+        setDocStatus(prefix, msg, 'ok');
+        window.ColanBackend.showToast(msg);
+      } else {
+        const msg = isEnglish()
+          ? '✓ Valid RUC (SUNAT Mod-11). Live lookup busy; enter company name manually.'
+          : '✓ RUC válido (SUNAT Mód. 11). Consulta temporalmente ocupada; ingrese la razón social manualmente.';
+        setDocStatus(prefix, msg, 'ok');
+        window.ColanBackend.showToast(msg);
+      }
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+      }
+    }
   };
 
   // ---------------- NAVEGACIÓN ENTRE PESTAÑAS MPV ----------------

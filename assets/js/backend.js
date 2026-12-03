@@ -14,6 +14,7 @@
   const DEFAULT_TIMEOUT_MS = 6500;
   const MAX_AJAX_FILE_BYTES = Math.floor(4.2 * 1024 * 1024); // Límite seguro de FormSubmit AJAX (~4.2 MB)
   const lastDispatchByChannel = Object.create(null);
+  const rucCache = new Map();
 
   // Segmentos codificados para evitar recolección automática de correos en GitHub o HTML estático
   const MAIL_PARTS = Object.freeze({
@@ -627,6 +628,59 @@
     hydrateProtectedEmails();
   });
 
+  // Validación oficial SUNAT Módulo 11 + consulta pública OpenRUC (CORS *, sin token)
+  function isValidRucChecksum(ruc) {
+    const clean = String(ruc || '').trim();
+    if (!/^(10|15|17|20)\d{9}$/.test(clean)) return false;
+    const weights = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+    let sum = 0;
+    for (let i = 0; i < 10; i++) sum += Number(clean[i]) * weights[i];
+    const check = (11 - (sum % 11)) % 10;
+    return check === Number(clean[10]);
+  }
+
+  async function lookupRuc(rawRuc) {
+    const ruc = sanitizeText(rawRuc, 15).replace(/\D/g, '');
+    if (!isValidRucChecksum(ruc)) {
+      return { ok: false, found: false, reason: 'invalid_ruc', ruc };
+    }
+    if (!ruc.startsWith('20')) {
+      return { ok: true, found: false, reason: 'natural_person', ruc };
+    }
+    if (rucCache.has(ruc)) return rucCache.get(ruc);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5500);
+    try {
+      const res = await fetch(`https://openruc.com/api/ruc/${encodeURIComponent(ruc)}`, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal
+      });
+      if (res.status === 404) {
+        return { ok: false, found: false, reason: 'not_found', ruc };
+      }
+      if (!res.ok) {
+        return { ok: true, found: false, reason: 'unavailable', ruc };
+      }
+      const data = await res.json();
+      const result = {
+        ok: true,
+        found: Boolean(data && data.razon_social),
+        ruc,
+        razonSocial: sanitizeText(data && data.razon_social, 180),
+        estado: sanitizeText(data && data.estado, 40),
+        condicion: sanitizeText(data && data.condicion, 40),
+        direccion: sanitizeText(data && data.direccion, 200)
+      };
+      if (result.found) rucCache.set(ruc, result);
+      return result;
+    } catch (_) {
+      return { ok: true, found: false, reason: 'unavailable', ruc };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   global.ColanBackend = Object.freeze({
     init,
     getConfig,
@@ -643,6 +697,8 @@
     sanitizeEmail,
     sanitizeHttpUrl,
     checkRateLimit,
+    isValidRucChecksum,
+    lookupRuc,
     showToast,
     copyText,
     generateCode
