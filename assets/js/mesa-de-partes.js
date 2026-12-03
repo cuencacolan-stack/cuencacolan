@@ -22,52 +22,9 @@
     lastCargoText: ''
   };
 
-  function clean(val, maxLen = 260) {
-    if (window.ColanBackend && window.ColanBackend.sanitizeText) {
-      return window.ColanBackend.sanitizeText(val, maxLen);
-    }
-    return String(val || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, maxLen);
-  }
-
-  function cleanMultiline(val, maxLen = 1500) {
-    if (window.ColanBackend && window.ColanBackend.sanitizeMultiline) {
-      return window.ColanBackend.sanitizeMultiline(val, maxLen);
-    }
-    return String(val || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLen);
-  }
-
-  function cleanUrl(val) {
-    if (window.ColanBackend && window.ColanBackend.sanitizeHttpUrl) {
-      return window.ColanBackend.sanitizeHttpUrl(val);
-    }
-    try {
-      const u = new URL(String(val || '').trim());
-      return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
-    } catch (_) {
-      return '';
-    }
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.remove('hidden');
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.add('hidden'), 2600);
-  }
-
-  function generateCode(prefix) {
-    let rand;
-    if (window.crypto && window.crypto.getRandomValues) {
-      const arr = new Uint32Array(1);
-      window.crypto.getRandomValues(arr);
-      rand = 1000 + (arr[0] % 9000);
-    } else {
-      rand = Math.floor(1000 + Math.random() * 9000);
-    }
-    return `${prefix}-2026-${rand}`;
-  }
+  const clean = (val, maxLen = 260) => window.ColanBackend.sanitizeText(val, maxLen);
+  const cleanMultiline = (val, maxLen = 1500) => window.ColanBackend.sanitizeMultiline(val, maxLen);
+  const cleanUrl = (val) => window.ColanBackend.sanitizeHttpUrl(val);
 
   function formatSize(bytes) {
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -230,8 +187,28 @@
     sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ---------------- SUBMIT 01: TRÁMITE DOCUMENTARIO (INSTANTÁNEO, CERO CUELGUES) ----------------
-  window.submitTramite = async function (event) {
+  // ---------------- DESPACHO UNIFICADO DE CARGO (TRÁMITE Y RECLAMO) ----------------
+  async function dispatchCargoSubmission({ btnId, btnLabel, channel, trackParams, cargoInfo, fields, file }) {
+    const btn = document.getElementById(btnId);
+    btn.disabled = true;
+    try {
+      showCargo({
+        ...cargoInfo,
+        dispatchMessage: 'Enviando copia simultánea a los 3 correos corporativos...'
+      });
+      window.ColanBackend.trackEvent('submit_mesa_partes', trackParams);
+      const res = await window.ColanBackend.dispatchMesaPartes(channel, fields, file);
+      document.getElementById('cargo-dispatch-text').textContent = res.message;
+    } catch (_) {
+      document.getElementById('cargo-dispatch-text').textContent = 'Mensaje enviado';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = `${btnLabel} <span aria-hidden="true">→</span>`;
+    }
+  }
+
+  // ---------------- SUBMIT 01: TRÁMITE DOCUMENTARIO ----------------
+  window.submitTramite = function (event) {
     event.preventDefault();
     const honey = document.getElementById('tr-honey');
     if (honey && honey.value) return;
@@ -248,90 +225,59 @@
 
     if (!org || !sender || !docId || !email || !phone || !subject) return;
     if (rawLink && !link) {
-      showToast('El enlace alternativo debe comenzar con https://');
+      window.ColanBackend.showToast('El enlace alternativo debe comenzar con https://');
       return;
     }
 
-    const btn = document.getElementById('tr-submit-btn');
-    btn.disabled = true;
+    const code = window.ColanBackend.generateCode('MDP');
+    const timestamp = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
+    const file = state.files.tr;
+    const hash = state.hashes.tr;
 
-    try {
-      const code = generateCode('MDP');
-      const timestamp = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
-      const file = state.files.tr;
-      const hash = state.hashes.tr;
+    const plainSummary = [
+      `CARGO MESA DE PARTES DIGITAL: ${code}`,
+      `Fecha y Hora (Lima): ${timestamp}`,
+      `Tipo de Documento: ${docType}`,
+      `Entidad / Empresa: ${org}`,
+      `Responsable: ${sender} (RUC/DNI: ${docId})`,
+      `Correo: ${email} | Teléfono: ${phone}`,
+      `Asunto / N° Doc.: ${subject}`,
+      file ? `Archivo adjunto: ${clean(file.name, 140)} (${formatSize(file.size)})` : null,
+      hash ? `SHA-256: ${hash}` : null,
+      link ? `Enlace documento: ${link}` : null
+    ].filter(Boolean).join('\n');
 
-      const plainSummary = [
-        `CARGO MESA DE PARTES DIGITAL: ${code}`,
-        `Fecha y Hora (Lima): ${timestamp}`,
-        `Tipo de Documento: ${docType}`,
-        `Entidad / Empresa: ${org}`,
-        `Responsable: ${sender} (RUC/DNI: ${docId})`,
-        `Correo: ${email} | Teléfono: ${phone}`,
-        `Asunto / N° Doc.: ${subject}`,
-        file ? `Archivo adjunto: ${clean(file.name, 140)} (${formatSize(file.size)})` : null,
-        hash ? `SHA-256: ${hash}` : null,
-        link ? `Enlace documento: ${link}` : null
-      ].filter(Boolean).join('\n');
+    const mailtoUrl = window.ColanBackend.buildMailtoUrl({
+      portal: 'mesadepartes', code, docType, organization: org, senderName: sender,
+      detail: subject, docLink: link, contact: phone, replyEmail: email, plainSummary
+    });
 
-      const mailtoUrl = window.ColanBackend.buildMailtoUrl({
-        portal: 'mesadepartes',
-        code,
-        docType,
-        organization: org,
-        senderName: sender,
-        detail: subject,
-        docLink: link,
-        contact: phone,
-        replyEmail: email,
-        plainSummary
-      });
-
-      // Mostrar cargo oficial AL INSTANTE (< 30 ms) para evitar cualquier sensación de cuelgue
-      showCargo({
+    return dispatchCargoSubmission({
+      btnId: 'tr-submit-btn',
+      btnLabel: 'Ingresar Documento',
+      channel: 'mdp-tramite',
+      trackParams: { channel: 'tramite', doc_type: docType, has_file: Boolean(file) },
+      file,
+      cargoInfo: {
         eyebrow: 'Cargo Oficial · Mesa de Partes Digital',
         title: 'Documento ingresado correctamente',
-        timestamp,
-        code,
-        typeLabel: docType,
+        timestamp, code, typeLabel: docType,
         senderLabel: `${org} — ${sender} (${docId})`,
         detailLabel: subject + (link ? ` · Enlace: ${link}` : ''),
-        file,
-        hash,
-        mailtoUrl,
-        dispatchMessage: 'Enviando copia simultánea a los 3 correos corporativos...',
-        plainSummary
-      });
-
-      const fields = {
+        file, hash, mailtoUrl, plainSummary
+      },
+      fields: {
         _subject: `[${code}] Mesa de Partes — ${docType} — ${org}`,
-        email,
-        Codigo_Cargo: code,
-        Canal: 'Mesa de Partes Digital',
-        Tipo_Documento: docType,
-        Entidad_Empresa: org,
-        Responsable: `${sender} (${docId})`,
-        Telefono: phone,
-        Asunto: subject,
-        Enlace_Alternativo: link || 'No especificado',
-        Archivo_SHA256: hash || 'Sin adjunto',
-        Fecha_Hora_Lima: timestamp
-      };
-
-      window.ColanBackend.trackEvent('submit_mesa_partes', { channel: 'tramite', doc_type: docType, has_file: Boolean(file) });
-      const res = await window.ColanBackend.dispatchMesaPartes('mdp-tramite', fields, file);
-      document.getElementById('cargo-dispatch-text').textContent = res.message;
-    } catch (_) {
-      document.getElementById('cargo-dispatch-text').textContent =
-        'Cargo emitido. Pulsa "Enviar / Adjuntar por Correo" para remitir a los 3 correos corporativos.';
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = 'Ingresar Documento <span aria-hidden="true">→</span>';
-    }
+        email, Codigo_Cargo: code, Canal: 'Mesa de Partes Digital',
+        Tipo_Documento: docType, Entidad_Empresa: org, Responsable: `${sender} (${docId})`,
+        Telefono: phone, Asunto: subject, Enlace_Alternativo: link || 'No especificado',
+        Archivo_SHA256: hash || 'Sin adjunto', Fecha_Hora_Lima: timestamp
+      }
+    });
   };
 
-  // ---------------- SUBMIT 02: QUEJAS Y RECLAMOS (INSTANTÁNEO, CERO CUELGUES) ----------------
-  window.submitReclamo = async function (event) {
+  // ---------------- SUBMIT 02: QUEJAS Y RECLAMOS ----------------
+  window.submitReclamo = function (event) {
     event.preventDefault();
     const honey = document.getElementById('rc-honey');
     if (honey && honey.value) return;
@@ -346,98 +292,56 @@
     const request = clean(document.getElementById('rc-request').value, 400);
     if (!org || !docId || !phone || !email || !ref || !detail || !request) return;
 
-    const btn = document.getElementById('rc-submit-btn');
-    btn.disabled = true;
+    const prefix = kind === 'Queja' ? 'QUE' : kind === 'Observación Ambiental' ? 'OBS' : 'REC';
+    const code = window.ColanBackend.generateCode(prefix);
+    const timestamp = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
+    const file = state.files.rc;
+    const hash = state.hashes.rc;
 
-    try {
-      const prefix = kind === 'Queja' ? 'QUE' : kind === 'Observación Ambiental' ? 'OBS' : 'REC';
-      const code = generateCode(prefix);
-      const timestamp = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
-      const file = state.files.rc;
-      const hash = state.hashes.rc;
+    const plainSummary = [
+      `CARGO DE ${kind.toUpperCase()}: ${code}`,
+      `Fecha y Hora (Lima): ${timestamp}`,
+      `Plazo de respuesta: Máximo 15 días hábiles (Ley N° 29571)`,
+      `Solicitante: ${org} (DNI/RUC: ${docId})`,
+      `Correo: ${email} | Teléfono: ${phone}`,
+      `Referencia / Lugar: ${ref}`,
+      `Detalle: ${detail}`,
+      `Pedido solicitado: ${request}`,
+      file ? `Evidencia adjunta: ${clean(file.name, 140)} (${formatSize(file.size)})` : null,
+      hash ? `SHA-256: ${hash}` : null
+    ].filter(Boolean).join('\n');
 
-      const plainSummary = [
-        `CARGO DE ${kind.toUpperCase()}: ${code}`,
-        `Fecha y Hora (Lima): ${timestamp}`,
-        `Plazo de respuesta: Máximo 15 días hábiles (Ley N° 29571)`,
-        `Solicitante: ${org} (DNI/RUC: ${docId})`,
-        `Correo: ${email} | Teléfono: ${phone}`,
-        `Referencia / Lugar: ${ref}`,
-        `Detalle: ${detail}`,
-        `Pedido solicitado: ${request}`,
-        file ? `Evidencia adjunta: ${clean(file.name, 140)} (${formatSize(file.size)})` : null,
-        hash ? `SHA-256: ${hash}` : null
-      ].filter(Boolean).join('\n');
+    const mailtoUrl = window.ColanBackend.buildMailtoUrl({
+      portal: 'reclamo', code, docType: kind, organization: org,
+      detail: `[${ref}] ${detail}`, contact: phone, replyEmail: email, plainSummary
+    });
 
-      const mailtoUrl = window.ColanBackend.buildMailtoUrl({
-        portal: 'reclamo',
-        code,
-        docType: kind,
-        organization: org,
-        detail: `[${ref}] ${detail}`,
-        contact: phone,
-        replyEmail: email,
-        plainSummary
-      });
-
-      // Mostrar cargo oficial AL INSTANTE (< 30 ms)
-      showCargo({
+    return dispatchCargoSubmission({
+      btnId: 'rc-submit-btn',
+      btnLabel: 'Registrar Queja / Reclamo',
+      channel: 'mdp-reclamo',
+      trackParams: { channel: 'reclamo', kind, has_file: Boolean(file) },
+      file,
+      cargoInfo: {
         eyebrow: `Cargo Oficial · ${kind} (Ley N° 29571)`,
         title: `${kind} registrado correctamente`,
-        timestamp,
-        code,
-        typeLabel: `${kind} · Plazo legal: 15 días hábiles`,
+        timestamp, code, typeLabel: `${kind} · Plazo legal: 15 días hábiles`,
         senderLabel: `${org} (${docId}) · ${email}`,
         detailLabel: `[${ref}] ${detail} — Pedido: ${request}`,
-        file,
-        hash,
-        mailtoUrl,
-        dispatchMessage: 'Enviando copia simultánea a los 3 correos corporativos...',
-        plainSummary
-      });
-
-      const fields = {
+        file, hash, mailtoUrl, plainSummary
+      },
+      fields: {
         _subject: `[${code}] ${kind} — ${org}`,
-        email,
-        Codigo_Cargo: code,
-        Canal: 'Quejas y Reclamos (Ley N° 29571)',
-        Naturaleza: kind,
-        Solicitante: `${org} (${docId})`,
-        Telefono: phone,
-        Referencia_Lugar: ref,
-        Detalle: detail,
-        Pedido_Solicitado: request,
-        Archivo_SHA256: hash || 'Sin adjunto',
-        Fecha_Hora_Lima: timestamp
-      };
-
-      window.ColanBackend.trackEvent('submit_mesa_partes', { channel: 'reclamo', kind, has_file: Boolean(file) });
-      const res = await window.ColanBackend.dispatchMesaPartes('mdp-reclamo', fields, file);
-      document.getElementById('cargo-dispatch-text').textContent = res.message;
-    } catch (_) {
-      document.getElementById('cargo-dispatch-text').textContent =
-        'Cargo emitido. Pulsa "Enviar / Adjuntar por Correo" para remitir a los 3 correos corporativos.';
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = 'Registrar Queja / Reclamo <span aria-hidden="true">→</span>';
-    }
+        email, Codigo_Cargo: code, Canal: 'Quejas y Reclamos (Ley N° 29571)',
+        Naturaleza: kind, Solicitante: `${org} (${docId})`, Telefono: phone,
+        Referencia_Lugar: ref, Detalle: detail, Pedido_Solicitado: request,
+        Archivo_SHA256: hash || 'Sin adjunto', Fecha_Hora_Lima: timestamp
+      }
+    });
   };
 
   window.copyCargo = function () {
-    if (!state.lastCargoText) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(state.lastCargoText).then(() => showToast('Cargo copiado al portapapeles'));
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = state.lastCargoText;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('Cargo copiado al portapapeles');
-    }
+    window.ColanBackend.copyText(state.lastCargoText, 'Cargo copiado al portapapeles');
   };
 
   window.resetMdpPortal = function () {

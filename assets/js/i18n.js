@@ -13,12 +13,7 @@
     // Header & Global
     'nav.empresas': 'Corporate',
     'nav.gobierno': 'Government',
-    'nav.mesapartes': 'Filing Desk',
     'hero.location': 'Amazonas, Peru · Nationwide Coverage',
-    'hero.video.pause': '[ Pause video ]',
-    'hero.video.play': '[ Play video ]',
-    'hero.eyebrow.emp': 'MINAM Authorized Waste Operator (EO-RS) · Environmental Management & Valorization',
-    'hero.eyebrow.gob': 'MINAM Authorized EO-RS · Directive No. 0006-2021-EF/54.01 (DGA–MEF)',
 
     // Hero Empresas (Block 01)
     'hero.emp.h1': 'Scrap metal recycling and ESG projects <span class="font-editorial text-accent-light font-normal">deductible from Corporate Income Tax</span> with MINAM backing.',
@@ -33,7 +28,6 @@
 
     // Block 02 Social Proof
     'seal.badge': 'Official EO-RS Seal',
-    'seal.desc.gob': 'MINAM-authorized bidder EO-RS-00208-2021-MINAM compliant with DGA–MEF Directives for OCP & OCI.',
     'proof.since': 'Operating since 2021',
     'proof.1.k': 'Indefinite MINAM Registry',
     'proof.1.v': '<strong class="font-semibold">EO-RS-00208-2021-MINAM/VMGA/DGRS</strong> · Operating in Amazonas since 2021.',
@@ -241,7 +235,6 @@
     'ft.l2': 'Government Portal (OCP)',
     'ft.l3': 'Filing Desk ↗',
     'ft.l4': 'Complaints & Claims ↗',
-    'ft.l5': 'Request Proposal',
     'ft.copy': '© 2026 Cuenca Colán E.I.R.L. All rights reserved.',
     'ft.arch': 'Circular Economy & Integrated Solid Waste Management · L.D. No. 1278',
 

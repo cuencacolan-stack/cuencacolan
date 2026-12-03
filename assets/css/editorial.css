@@ -1,25 +1,15 @@
 /* ==========================================================================
-   CUENCA COLÁN E.I.R.L. — International Architectural Editorial System
-   Zero-Card Principle: No floating boxes, no drop-shadow tiles, no card grids.
-   Structure is defined purely by typography, negative space, 1px hairlines,
-   and full-bleed surface shifts.
+   CUENCA COLÁN E.I.R.L. — Sistema Editorial Arquitectónico (Cero Tarjetas)
+   Paleta 60-30-10: 60% Blanco · 30% Verde Abeto · 10% Rojo Tomate
    ========================================================================== */
 
 :root {
-  --font-display: 'Roboto', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Roboto', system-ui, -apple-system, sans-serif;
   --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Roboto', system-ui, -apple-system, sans-serif;
-  --font-form: 'Roboto', system-ui, -apple-system, sans-serif;
-
-  /* Regla 60-30-10 Cuenca Colán: 60% Blanco · 30% Verde Abeto · 10% Rojo Tomate */
   --bg-page: #ffffff;
   --bg-alt: #f4f7f5;
   --bg-white: #ffffff;
   --bg-fir: #164232;
-  --bg-mint: #164232;
   --bg-dark: #103226;
-  --bg-dark-elevated: #1c4f3c;
   --fir: #164232;
   --ink: #103226;
   --ink-muted: #3a5449;
@@ -30,7 +20,6 @@
   --hairline: rgba(22, 66, 50, 0.14);
   --hairline-strong: rgba(22, 66, 50, 0.28);
   --hairline-dark: rgba(255, 255, 255, 0.20);
-  --hairline-dark-strong: rgba(255, 255, 255, 0.38);
   --selection-bg: #f5cfc8;
 }
 
@@ -48,7 +37,6 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
   color: var(--ink);
   background-color: var(--bg-page);
   -webkit-font-smoothing: antialiased;
@@ -57,30 +45,36 @@ body {
   transition: background-color 0.45s ease, color 0.35s ease;
 }
 
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
 ::selection {
   background: var(--selection-bg);
   color: var(--ink);
 }
 
-/* Typography utilities — Roboto Universal System */
+/* Tipografía Roboto unificada */
 .font-display {
-  font-family: var(--font-display);
-}
-.font-editorial {
   font-family: var(--font-sans);
+}
+
+.font-editorial {
   font-style: italic;
   font-weight: 300;
   letter-spacing: -0.015em;
 }
-.font-mono-code {
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
+
+.font-mono-code,
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Language Switcher (ES | EN) */
+/* Selector de idioma (ES | EN) */
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -93,11 +87,11 @@ body {
     border-left: 1px solid var(--hairline-strong);
   }
 }
+
 .lang-btn {
   background: transparent;
   border: 0;
   padding: 0.25rem 0.2rem;
-  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -107,9 +101,11 @@ body {
   cursor: pointer;
   transition: opacity 0.2s ease, color 0.2s ease;
 }
+
 .lang-btn:hover {
   opacity: 0.85;
 }
+
 .lang-btn[aria-pressed='true'] {
   opacity: 1;
   color: var(--accent);
@@ -117,90 +113,82 @@ body {
   text-underline-offset: 4px;
 }
 
-/* Surface helpers (60% Blanco · 30% Verde Abeto · 10% Rojo Tomate) */
-.surface-page {
-  background-color: var(--bg-page);
+/* Superficies 60-30-10 */
+.surface-page,
+.surface-white {
+  background-color: var(--bg-white);
   color: var(--ink);
 }
+
 .surface-alt {
   background-color: var(--bg-alt);
   color: var(--ink);
 }
-.surface-cream {
-  background-color: #f6f1e7;
-  color: var(--ink);
-}
+
 .surface-fir {
   background-color: var(--bg-fir);
   color: #ffffff;
 }
-.surface-mint {
-  background-color: var(--bg-fir);
-  color: #ffffff;
-}
+
 .surface-dark {
   background-color: var(--bg-dark);
   color: #ffffff;
 }
-.surface-emerald {
-  background-color: var(--bg-fir);
-  color: #ffffff;
-}
 
-/* Tinte Verde Abeto para el SVG blanco de Aceros Arequipa si se usa sobre crema */
-.logo-teal-filter {
-  filter: brightness(0) saturate(100%) invert(18%) sepia(34%) saturate(956%) hue-rotate(115deg) brightness(91%) contrast(93%);
-}
-
-/* Hairlines */
+/* Líneas divisorias */
 .rule-t {
   border-top: 1px solid var(--hairline);
 }
+
 .rule-b {
   border-bottom: 1px solid var(--hairline);
 }
-.rule-l {
-  border-left: 1px solid var(--hairline);
-}
+
 .rule-y {
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
 }
+
 .rule-y-strong {
   border-top: 1px solid var(--hairline-strong);
   border-bottom: 1px solid var(--hairline-strong);
 }
+
 .rule-dark-t {
   border-top: 1px solid var(--hairline-dark);
 }
+
 .rule-dark-b {
   border-bottom: 1px solid var(--hairline-dark);
 }
-.rule-dark-l {
-  border-left: 1px solid var(--hairline-dark);
-}
 
+/* Colores de texto */
 .text-ink {
   color: var(--ink);
 }
+
 .text-fir {
   color: var(--fir);
 }
+
 .text-muted {
   color: var(--ink-muted);
 }
+
 .text-subtle {
   color: var(--ink-subtle);
 }
+
 .text-accent {
   color: var(--accent);
 }
+
 .text-accent-light {
   color: var(--accent-light);
 }
 
 /* ==========================================================================
-   HEADER — Blanco Puro Luminoso + Filete Verde Abeto + Logo Protagonista
+   HEADER Y NAVEGACIÓN
    ========================================================================== */
 .site-header {
   position: fixed;
@@ -208,13 +196,13 @@ body {
   left: 0;
   right: 0;
   z-index: 60;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
   color: var(--ink);
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 3px solid var(--fir);
   border-bottom: 1px solid var(--hairline);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .site-header.is-scrolled {
@@ -222,7 +210,6 @@ body {
   border-bottom-color: var(--hairline-strong);
 }
 
-/* Anillo arquitectónico Verde Abeto + halo sutil Rojo Tomate para el logo */
 .brand-logo-ring {
   display: inline-flex;
   align-items: center;
@@ -233,7 +220,7 @@ body {
   border: 2.5px solid var(--fir);
   outline: 1px solid rgba(201, 51, 34, 0.42);
   outline-offset: 2.5px;
-  transition: transform 0.3s ease, outline-color 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.3s ease, outline-color 0.25s ease;
 }
 
 .group:hover .brand-logo-ring,
@@ -249,11 +236,11 @@ body {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   opacity: 0.55;
-  transition: opacity 0.25s ease, color 0.25s ease;
   cursor: pointer;
   background: transparent;
-  border: none;
+  border: 0;
   color: var(--ink);
+  transition: opacity 0.25s ease, color 0.25s ease;
 }
 
 .portal-tab:hover {
@@ -276,7 +263,7 @@ body {
 }
 
 /* ==========================================================================
-   FULL-BLEED CINEMATIC VIDEO HERO (VIDEO A TODO COLOR SIN VELO BLANCO)
+   VIDEO HERO A TODO COLOR
    ========================================================================== */
 .hero-stage {
   position: relative;
@@ -296,14 +283,15 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   transform: scale(1.03);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .hero-video-layer.is-active {
   opacity: 1;
 }
+
 .hero-video-layer.is-inactive {
   opacity: 0;
   pointer-events: none;
@@ -318,7 +306,6 @@ body {
     linear-gradient(180deg, rgba(16, 50, 38, 0.30) 0%, rgba(16, 50, 38, 0.05) 45%, rgba(16, 50, 38, 0.58) 100%);
 }
 
-/* Subtle daylight architectural texture */
 .hero-grain {
   position: absolute;
   inset: 0;
@@ -330,7 +317,6 @@ body {
 }
 
 .hero-headline {
-  font-family: var(--font-display);
   font-size: clamp(2.45rem, 5.6vw, 5.2rem);
   line-height: 0.99;
   letter-spacing: -0.032em;
@@ -338,24 +324,29 @@ body {
 }
 
 /* ==========================================================================
-   BUTTONS & LINKS — Sharp Architectural Precision (No Pill Bloat)
+   BOTONES, PESTAÑAS Y ENLACES
    ========================================================================== */
-.btn-editorial {
+.btn-editorial,
+.btn-ghost-light,
+.btn-ghost-ink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 0.95rem 1.75rem;
+  gap: 0.65rem;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-editorial {
+  padding: 0.95rem 1.75rem;
   background-color: var(--accent);
   color: #ffffff;
   border: 1px solid var(--accent);
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-  cursor: pointer;
-  text-decoration: none;
 }
 
 .btn-editorial:hover {
@@ -363,44 +354,12 @@ body {
   border-color: var(--accent-hover);
 }
 
-.btn-editorial-light {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0.95rem 1.75rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background-color: #ffffff;
-  color: var(--ink);
-  border: 1px solid #ffffff;
-  transition: background-color 0.25s ease, color 0.25s ease;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.btn-editorial-light:hover {
-  background-color: var(--bg-page);
-}
-
 .btn-ghost-light {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
   padding: 0.95rem 1.45rem;
-  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   background-color: transparent;
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.36);
-  transition: border-color 0.25s ease, background-color 0.25s ease;
-  cursor: pointer;
-  text-decoration: none;
 }
 
 .btn-ghost-light:hover {
@@ -409,21 +368,11 @@ body {
 }
 
 .btn-ghost-ink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
   padding: 0.85rem 1.35rem;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   background-color: transparent;
   color: var(--ink);
   border: 1px solid var(--hairline-strong);
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-  cursor: pointer;
-  text-decoration: none;
 }
 
 .btn-ghost-ink:hover {
@@ -432,49 +381,34 @@ body {
   color: #ffffff;
 }
 
-/* Botón destacado Verde Abeto para "Cambiar servicio / modalidad" (alta visibilidad, cero tarjetas) */
-.btn-fir-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  padding: 0.65rem 1.15rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background-color: var(--fir);
-  color: #ffffff;
-  border: 1px solid var(--fir);
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.btn-fir-action:hover {
-  background-color: var(--bg-dark);
-  border-color: var(--bg-dark);
-  gap: 0.75rem;
-}
-
-/* Barra rápida para alternar de servicio sin perder lo escrito (cero tarjetas) */
-.quick-service-tab {
+.quick-service-tab,
+.sector-pill {
   position: relative;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-subtle);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-service-tab {
   padding: 0.45rem 0.15rem;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-subtle);
-  background: transparent;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.quick-service-tab:hover {
+.sector-pill {
+  padding: 0.65rem 0.1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.quick-service-tab:hover,
+.sector-pill:hover {
   color: var(--ink);
 }
 
@@ -484,33 +418,36 @@ body {
   font-weight: 700;
 }
 
-/* Pestañas horizontales compactas de Enfoque por Sector (cero tarjetas) */
-.sector-pill {
-  position: relative;
-  padding: 0.65rem 0.1rem;
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink-subtle);
-  background: transparent;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-  text-align: left;
-}
-
-.sector-pill:hover {
-  color: var(--ink);
-}
-
 .sector-pill[aria-selected='true'] {
   color: var(--ink);
-  font-weight: 700;
   border-bottom-color: var(--accent);
+  font-weight: 700;
 }
 
-/* Acordeón plano FAQ (cero tarjetas, solo hairlines) */
+.link-underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+  padding-bottom: 0.25rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease, gap 0.2s ease;
+}
+
+.link-underline:hover {
+  opacity: 0.75;
+  gap: 0.75rem;
+}
+
+/* Acordeón plano FAQ */
 .faq-item {
   border-bottom: 1px solid var(--hairline);
 }
@@ -522,7 +459,6 @@ body {
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1.35rem 0;
-  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--ink);
@@ -559,55 +495,7 @@ body {
   color: var(--ink-muted);
 }
 
-/* Paso interactivo en la columna lateral */
-.step-crumb {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  flex: 1;
-  text-align: left;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  font-family: var(--font-sans);
-}
-
-.step-crumb.is-clickable {
-  cursor: pointer;
-}
-
-.step-crumb.is-clickable:hover .step-crumb-label {
-  color: var(--accent);
-}
-
-.link-underline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: inherit;
-  text-decoration: none;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid currentColor;
-  transition: opacity 0.2s ease, gap 0.2s ease;
-  cursor: pointer;
-  background: transparent;
-  border-top: 0;
-  border-left: 0;
-  border-right: 0;
-}
-
-.link-underline:hover {
-  opacity: 0.75;
-  gap: 0.75rem;
-}
-
-/* ==========================================================================
-   INTERACTIVE INDEX ROWS (Replaces Cards Completely)
-   ========================================================================== */
+/* Filas interactivas de modalidades (Gobierno) */
 .index-row {
   position: relative;
   display: flex;
@@ -646,39 +534,39 @@ body {
   background-color: var(--accent);
 }
 
-/* Light-mode intake interactive rows (Step 1 — Zero Cards, High Legibility) */
-.intake-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.55rem 0.35rem;
-  text-align: left;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--hairline);
-  color: var(--ink);
-  cursor: pointer;
-  transition: padding-left 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+/* Etiquetas planas de modalidad (Gobierno OCP) */
+.mod-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
 }
 
-.intake-row:hover {
-  padding-left: 0.9rem;
-  border-bottom-color: var(--accent);
-  background-color: rgba(201, 51, 34, 0.04);
+.mod-tag-subasta {
+  color: var(--fir);
+  background-color: rgba(22, 66, 50, 0.08);
+  border-color: rgba(22, 66, 50, 0.28);
 }
 
-.intake-row .row-arrow {
-  transition: transform 0.25s ease, color 0.25s ease;
+.mod-tag-raee {
+  color: #465b53;
+  background-color: rgba(22, 66, 50, 0.03);
+  border-color: rgba(22, 66, 50, 0.22);
 }
 
-.intake-row:hover .row-arrow {
-  transform: translateX(6px);
-  color: var(--accent);
+.mod-tag-ops {
+  color: #b52d1d;
+  background-color: rgba(201, 51, 34, 0.07);
+  border-color: rgba(201, 51, 34, 0.28);
 }
 
-/* Minimalist Architectural Underline Inputs — Crisp Light Surface */
+/* ==========================================================================
+   FORMULARIOS Y DESLIZADOR ESG
+   ========================================================================== */
 .editorial-input {
   width: 100%;
   padding: 0.9rem 0;
@@ -688,7 +576,6 @@ body {
   color: var(--ink);
   font-size: 1rem;
   font-weight: 500;
-  font-family: var(--font-sans);
   outline: none;
   border-radius: 0;
   transition: border-color 0.25s ease, background-color 0.2s ease;
@@ -706,15 +593,6 @@ body {
   padding-left: 0.45rem;
 }
 
-/* Tipografía Roboto unificada en toda la web y formularios */
-body,
-button,
-input,
-select,
-textarea {
-  font-family: var(--font-sans);
-}
-
 .formal-form label {
   letter-spacing: 0.04em;
   font-weight: 500;
@@ -727,7 +605,6 @@ textarea {
 }
 
 .formal-form .editorial-input::placeholder {
-  font-family: var(--font-form);
   font-size: 0.9rem;
 }
 
@@ -735,7 +612,8 @@ select.editorial-input {
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
     linear-gradient(135deg, var(--ink) 50%, transparent 50%);
   background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%;
   background-size: 5px 5px, 5px 5px;
@@ -743,38 +621,6 @@ select.editorial-input {
   padding-right: 1.75rem;
 }
 
-.surface-white {
-  background-color: var(--bg-white);
-  color: var(--ink);
-}
-
-.surface-white .live-dot,
-.surface-white .live-dot::after,
-.surface-alt .live-dot,
-.surface-alt .live-dot::after {
-  background-color: var(--accent);
-}
-
-.editorial-input-light {
-  width: 100%;
-  padding: 0.65rem 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--hairline-strong);
-  color: var(--ink);
-  font-size: 0.875rem;
-  outline: none;
-  border-radius: 0;
-  transition: border-color 0.25s ease;
-}
-
-.editorial-input-light:focus {
-  border-bottom-color: var(--accent);
-}
-
-/* ==========================================================================
-   ARCHITECTURAL ESG RANGE SLIDER (VERDE ABETO + BLANCO + ROJO TOMATE)
-   ========================================================================== */
 input[type='range'].editorial-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -799,13 +645,13 @@ input[type='range'].editorial-slider::-webkit-slider-thumb {
 }
 
 input[type='range'].editorial-slider::-webkit-slider-thumb:hover {
-  transform: rotate(45deg) scale(1.18);
-  background: #eb4e3c;
+  transform: rotate(45deg) scale(1.14);
+  background: var(--accent-hover);
 }
 
 input[type='range'].editorial-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   background: #d83d2c;
   border: 2px solid #ffffff;
   border-radius: 0;
@@ -814,12 +660,18 @@ input[type='range'].editorial-slider::-moz-range-thumb {
 }
 
 /* ==========================================================================
-   PULSE TELEMETRY DOT & MOTION
+   ANIMACIONES Y ESTADO EN VIVO
    ========================================================================== */
 @keyframes livePulse {
-  0% { transform: scale(0.95); opacity: 0.75; }
-  70% { transform: scale(2.1); opacity: 0; }
-  100% { transform: scale(2.1); opacity: 0; }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.55);
+  }
 }
 
 .live-dot {
@@ -840,10 +692,6 @@ input[type='range'].editorial-slider::-moz-range-thumb {
   animation: livePulse 2.4s infinite;
 }
 
-.step-fade {
-  animation: stepFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 @keyframes stepFadeIn {
   from {
     opacity: 0;
@@ -853,6 +701,10 @@ input[type='range'].editorial-slider::-moz-range-thumb {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.step-fade {
+  animation: stepFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal {
@@ -872,72 +724,12 @@ input[type='range'].editorial-slider::-moz-range-thumb {
     transform: none;
     transition: none;
   }
-  .live-dot::after,
-  .seal-stamp-in {
+  .live-dot::after {
     animation: none;
   }
 }
 
-/* ==========================================================================
-   MODALITY TAGS (GOBIERNO OCP — ZERO-CARD FLAT ARCHITECTURAL TAGS)
-   ========================================================================== */
-.mod-tag {
-  display: inline-block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.5rem;
-  line-height: 1.2;
-  border: 1px solid transparent;
-}
-
-.mod-tag-subasta {
-  color: #164232;
-  background-color: rgba(22, 66, 50, 0.08);
-  border-color: rgba(22, 66, 50, 0.28);
-}
-
-.mod-tag-raee {
-  color: #465b53;
-  background-color: rgba(22, 66, 50, 0.03);
-  border-color: rgba(22, 66, 50, 0.22);
-}
-
-.mod-tag-ops {
-  color: #b52d1d;
-  background-color: rgba(201, 51, 34, 0.07);
-  border-color: rgba(201, 51, 34, 0.28);
-}
-
-/* ==========================================================================
-   OFFICIAL SEAL STAMP (SELLOS-COLAN.png — FIJO SIN ROTACIÓN)
-   ========================================================================== */
-
-@keyframes stampPress {
-  0% {
-    opacity: 0;
-    transform: scale(1.45) rotate(-18deg);
-  }
-  70% {
-    opacity: 0.95;
-    transform: scale(0.96) rotate(-9deg);
-  }
-  100% {
-    opacity: 0.9;
-    transform: scale(1) rotate(-10deg);
-  }
-}
-
-.seal-stamp-in {
-  transform: rotate(-10deg);
-  opacity: 0.9;
-  animation: stampPress 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* ==========================================================================
-   PRINT MODE — Clean Official A4 Certificate Export (Zero Chrome)
-   ========================================================================== */
+/* Modo impresión limpio para cargos oficiales */
 @media print {
   header,
   #hero-stage,
@@ -948,9 +740,7 @@ input[type='range'].editorial-slider::-moz-range-thumb {
   .no-print {
     display: none !important;
   }
-
-  body,
-  #certificado-modelo {
+  body {
     background: #ffffff !important;
     color: #000000 !important;
     padding: 0 !important;

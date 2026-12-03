@@ -280,30 +280,72 @@
     };
   }
 
-  function buildMailtoUrl(rawPayload) {
-    const payload = {
-      portal: sanitizeText(rawPayload.portal, 30),
-      code: sanitizeText(rawPayload.code, 40),
-      service: sanitizeText(rawPayload.service, 160),
-      docType: sanitizeText(rawPayload.docType, 120),
-      organization: sanitizeText(rawPayload.organization, 180),
-      senderName: sanitizeText(rawPayload.senderName, 140),
-      detail: sanitizeMultiline(rawPayload.detail, 1200),
-      docLink: sanitizeHttpUrl(rawPayload.docLink),
-      contact: sanitizeText(rawPayload.contact, 120),
-      replyEmail: sanitizeEmail(rawPayload.replyEmail),
-      plainSummary: rawPayload.plainSummary ? sanitizeMultiline(rawPayload.plainSummary, 1600) : ''
+  function normalizeLeadPayload(raw) {
+    const r = raw || {};
+    return {
+      portal: sanitizeText(r.portal, 30),
+      code: sanitizeText(r.code, 40),
+      service: sanitizeText(r.service, 160),
+      docType: sanitizeText(r.docType, 120),
+      organization: sanitizeText(r.organization, 180),
+      senderName: sanitizeText(r.senderName, 140),
+      detail: sanitizeMultiline(r.detail, 1200),
+      docLink: sanitizeHttpUrl(r.docLink),
+      contact: sanitizeText(r.contact, 120),
+      replyEmail: sanitizeEmail(r.replyEmail),
+      plainSummary: r.plainSummary ? sanitizeMultiline(r.plainSummary, 1600) : ''
     };
+  }
 
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.remove('hidden');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
+  }
+
+  function copyText(text, successMsg) {
+    if (!text) return;
+    const msg = successMsg || 'Copiado al portapapeles';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(msg);
+  }
+
+  function generateCode(prefix) {
+    let rand;
+    if (global.crypto && global.crypto.getRandomValues) {
+      const arr = new Uint32Array(1);
+      global.crypto.getRandomValues(arr);
+      rand = 1000 + (arr[0] % 9000);
+    } else {
+      rand = Math.floor(1000 + Math.random() * 9000);
+    }
+    return `${prefix}-2026-${rand}`;
+  }
+
+  function buildMailtoUrl(rawPayload) {
+    const payload = normalizeLeadPayload(rawPayload);
     const route = getRouting(payload.portal);
-    const portalLabel =
-      payload.portal === 'mesadepartes'
-        ? 'Mesa de Partes Digital'
-        : payload.portal === 'reclamo'
-          ? 'Quejas y Reclamos (Ley N° 29571)'
-          : payload.portal === 'gobierno'
-            ? 'Gobierno / Control Patrimonial (OCP)'
-            : 'Empresas / Gestión Ambiental EO-RS';
+    const PORTAL_LABELS = {
+      mesadepartes: 'Mesa de Partes Digital',
+      reclamo: 'Quejas y Reclamos (Ley N° 29571)',
+      gobierno: 'Gobierno / Control Patrimonial (OCP)',
+      empresas: 'Empresas / Gestión Ambiental EO-RS'
+    };
+    const portalLabel = PORTAL_LABELS[payload.portal] || PORTAL_LABELS.empresas;
 
     const subject =
       payload.portal === 'mesadepartes' || payload.portal === 'reclamo'
@@ -354,50 +396,36 @@
     return `https://github.com/${repo}/issues/new?template=${encodeURIComponent(template)}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
   }
 
-  async function postJsonFast(endpoint, payloadObj, timeoutMs) {
+  async function postFormSubmit(endpoint, options, timeoutMs) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs || DEFAULT_TIMEOUT_MS);
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify(payloadObj),
-        signal: controller.signal
-      });
+      const res = await fetch(endpoint, { method: 'POST', ...options, signal: controller.signal });
       const data = await res.json().catch(() => ({}));
-      const isSuccess = res.ok && (data.success === 'true' || data.success === true);
-      return { ok: isSuccess, data, status: res.status };
+      const ok = res.ok && (data.success === 'true' || data.success === true);
+      return { ok, data, status: res.status };
     } finally {
       clearTimeout(timer);
     }
   }
 
-  async function postMultipartFast(endpoint, fieldsObj, file, timeoutMs) {
+  function postJsonFast(endpoint, payloadObj, timeoutMs) {
+    return postFormSubmit(endpoint, {
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payloadObj)
+    }, timeoutMs);
+  }
+
+  function postMultipartFast(endpoint, fieldsObj, file, timeoutMs) {
     const formData = new FormData();
     Object.entries(fieldsObj).forEach(([k, v]) => {
       if (v !== undefined && v !== null && v !== '') formData.append(k, String(v));
     });
-    if (file) {
-      formData.append('attachment', file, sanitizeText(file.name, 140));
-    }
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs || 9500);
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: formData,
-        signal: controller.signal
-      });
-      const data = await res.json().catch(() => ({}));
-      const isSuccess = res.ok && (data.success === 'true' || data.success === true);
-      return { ok: isSuccess, data, status: res.status };
-    } finally {
-      clearTimeout(timer);
-    }
+    if (file) formData.append('attachment', file, sanitizeText(file.name, 140));
+    return postFormSubmit(endpoint, {
+      headers: { Accept: 'application/json' },
+      body: formData
+    }, timeoutMs || 9500);
   }
 
   async function dispatchLead(rawPayload) {
@@ -411,19 +439,7 @@
       };
     }
 
-    const payload = {
-      portal: sanitizeText(rawPayload.portal, 30),
-      code: sanitizeText(rawPayload.code, 40),
-      service: sanitizeText(rawPayload.service, 160),
-      docType: sanitizeText(rawPayload.docType, 120),
-      organization: sanitizeText(rawPayload.organization, 180),
-      senderName: sanitizeText(rawPayload.senderName, 140),
-      detail: sanitizeMultiline(rawPayload.detail, 1200),
-      docLink: sanitizeHttpUrl(rawPayload.docLink),
-      contact: sanitizeText(rawPayload.contact, 120),
-      replyEmail: sanitizeEmail(rawPayload.replyEmail)
-    };
-
+    const payload = normalizeLeadPayload(rawPayload);
     const route = getRouting(payload.portal);
     const mailtoUrl = buildMailtoUrl(payload);
     const githubIssueUrl = buildGithubIssueUrl(payload);
@@ -461,29 +477,17 @@
       Responsable: payload.senderName || 'No especificado',
       Asunto_o_Alcance: payload.detail,
       ...(payload.docLink ? { Enlace_Documento: payload.docLink } : {}),
+      ...(payload.replyEmail ? { email: payload.replyEmail } : {}),
       Telefono_Contacto: payload.contact || 'No especificado',
       Fecha_Hora_Lima: new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' })
     };
 
-    if (payload.replyEmail) {
-      body.email = payload.replyEmail;
-    }
-
     try {
       const timeoutMs = (activeConfig.backend && activeConfig.backend.timeoutMs) || DEFAULT_TIMEOUT_MS;
       const result = await postJsonFast(route.endpoint, body, timeoutMs);
-      if (result.ok) {
-        return {
-          delivered: true,
-          mode: 'email-ajax',
-          message: 'Mensaje enviado',
-          mailtoUrl,
-          githubIssueUrl
-        };
-      }
       return {
-        delivered: false,
-        mode: 'mailto-fallback',
+        delivered: result.ok,
+        mode: result.ok ? 'email-ajax' : 'mailto-fallback',
         message: 'Mensaje enviado',
         mailtoUrl,
         githubIssueUrl
@@ -638,6 +642,9 @@
     sanitizeMultiline,
     sanitizeEmail,
     sanitizeHttpUrl,
-    checkRateLimit
+    checkRateLimit,
+    showToast,
+    copyText,
+    generateCode
   });
 })(window);

@@ -141,13 +141,6 @@
     }
   };
 
-  const SERVICE_QUICKFILLS = {
-    ESG: ['Piloto ESG Amazonas', 'Reporte SMV / NIIF', 'Huella de Carbono MINAM'],
-    SAL: ['Emergencia en ruta', 'Homologación 24/7', 'Desinfección SENASA'],
-    LOD: ['Lodos PTAP / PTAR', 'Limpieza biodigestores', 'Declaración SIGERSOL'],
-    ACE: ['Comedor industrial', 'Hotel / catering', 'Recolección mensual']
-  };
-
   const SECTOR_DATA_EN = {
     banca: {
       badge: 'SBS / SMV Regulation · IFRS S1–S2',
@@ -265,27 +258,6 @@
       ]
     }
   };
-
-  const SERVICE_QUICKFILLS_EN = {
-    ESG: ['Amazon ESG Pilot', 'SMV / IFRS Report', 'MINAM Carbon Footprint'],
-    SAL: ['Highway emergency', '24/7 vendor approval', 'SENASA disinfection'],
-    LOD: ['WTP / WWTP sludge', 'Biodigester cleaning', 'SIGERSOL filing'],
-    ACE: ['Industrial canteen', 'Hotel / catering', 'Monthly pickup']
-  };
-
-  function showToast(message) {
-    const toast = document.getElementById('toast');
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.remove('hidden');
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
-  }
-
-  function generateCode(prefix) {
-    const rand = Math.floor(1000 + Math.random() * 9000);
-    return `${prefix}-2026-${rand}`;
-  }
 
   function replayAnimation(el) {
     if (!el) return;
@@ -515,62 +487,56 @@
     document.getElementById('solicitud').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  // ---------------- SELECTOR DE SECTORES (EMPRESAS) ----------------
+  // ---------------- SELECTORES DE SECTORES Y MODALIDADES (DRY) ----------------
+  function renderSpotlight({ keys, activeKey, tabPrefix, spotlightId, ids, data, onCta }) {
+    keys.forEach((k) => {
+      const btn = document.getElementById(`${tabPrefix}${k}`);
+      if (btn) btn.setAttribute('aria-selected', String(k === activeKey));
+    });
+
+    replayAnimation(document.getElementById(spotlightId));
+    document.getElementById(ids.badge).textContent = data.badge;
+    document.getElementById(ids.code).textContent = data.code;
+    document.getElementById(ids.title).textContent = data.title;
+    document.getElementById(ids.desc).textContent = data.desc;
+
+    const cta = document.getElementById(ids.cta);
+    cta.innerHTML = `${data.ctaText} <span aria-hidden="true">→</span>`;
+    cta.onclick = onCta;
+
+    document.getElementById(ids.deliverables).innerHTML = data.deliverables
+      .map((item) => `<li class="py-3.5 flex items-baseline gap-4"><span class="font-mono-code text-xs text-accent font-bold">✓</span><span>${item}</span></li>`)
+      .join('');
+  }
+
   window.selectSectorTab = function (key) {
-    const dict = isEnglish() ? SECTOR_DATA_EN : SECTOR_DATA;
-    const data = dict[key];
+    const data = (isEnglish() ? SECTOR_DATA_EN : SECTOR_DATA)[key];
     if (!data) return;
     state.activeSector = key;
-
-    ['banca', 'seguros', 'retail', 'operaciones'].forEach((k) => {
-      const btn = document.getElementById(`sec-tab-${k}`);
-      if (btn) btn.setAttribute('aria-selected', String(k === key));
+    renderSpotlight({
+      keys: ['banca', 'seguros', 'retail', 'operaciones'],
+      activeKey: key,
+      tabPrefix: 'sec-tab-',
+      spotlightId: 'sector-spotlight',
+      ids: { badge: 'sec-badge', code: 'sec-code', title: 'sec-title', desc: 'sec-desc', cta: 'sec-cta', deliverables: 'sec-deliverables' },
+      data,
+      onCta: () => window.quickSelectEmp(data.service, data.prefix, data.placeholder)
     });
-
-    const spotlight = document.getElementById('sector-spotlight');
-    replayAnimation(spotlight);
-
-    document.getElementById('sec-badge').textContent = data.badge;
-    document.getElementById('sec-code').textContent = data.code;
-    document.getElementById('sec-title').textContent = data.title;
-    document.getElementById('sec-desc').textContent = data.desc;
-
-    const cta = document.getElementById('sec-cta');
-    cta.innerHTML = `${data.ctaText} <span aria-hidden="true">→</span>`;
-    cta.onclick = () => window.quickSelectEmp(data.service, data.prefix, data.placeholder);
-
-    document.getElementById('sec-deliverables').innerHTML = data.deliverables
-      .map((item) => `<li class="py-3.5 flex items-baseline gap-4"><span class="font-mono-code text-xs text-accent font-bold">✓</span><span>${item}</span></li>`)
-      .join('');
   };
 
-  // ---------------- SELECTOR DE MODALIDADES (GOBIERNO) ----------------
   window.selectGovTab = function (key) {
-    const dict = isEnglish() ? GOV_MODALITIES_EN : GOV_MODALITIES;
-    const data = dict[key];
+    const data = (isEnglish() ? GOV_MODALITIES_EN : GOV_MODALITIES)[key];
     if (!data) return;
     state.activeGovModality = key;
-
-    ['vehiculos', 'chatarra', 'raee', 'desarme'].forEach((k) => {
-      const btn = document.getElementById(`gov-tab-${k}`);
-      if (btn) btn.setAttribute('aria-selected', String(k === key));
+    renderSpotlight({
+      keys: ['vehiculos', 'chatarra', 'raee', 'desarme'],
+      activeKey: key,
+      tabPrefix: 'gov-tab-',
+      spotlightId: 'gov-spotlight',
+      ids: { badge: 'gov-m-badge', code: 'gov-m-code', title: 'gov-m-title', desc: 'gov-m-desc', cta: 'gov-m-cta', deliverables: 'gov-m-deliverables' },
+      data,
+      onCta: () => window.quickSelectGob(data.service)
     });
-
-    const spotlight = document.getElementById('gov-spotlight');
-    replayAnimation(spotlight);
-
-    document.getElementById('gov-m-badge').textContent = data.badge;
-    document.getElementById('gov-m-code').textContent = data.code;
-    document.getElementById('gov-m-title').textContent = data.title;
-    document.getElementById('gov-m-desc').textContent = data.desc;
-
-    const cta = document.getElementById('gov-m-cta');
-    cta.innerHTML = `${data.ctaText} <span aria-hidden="true">→</span>`;
-    cta.onclick = () => window.quickSelectGob(data.service);
-
-    document.getElementById('gov-m-deliverables').innerHTML = data.deliverables
-      .map((item) => `<li class="py-3.5 flex items-baseline gap-4"><span class="font-mono-code text-xs text-accent font-bold">✓</span><span>${item}</span></li>`)
-      .join('');
   };
 
   const EMP_NOTES = {
@@ -665,7 +631,41 @@
     setTimeout(() => document.getElementById('emp-company').focus(), 120);
   };
 
-  window.submitEmpForm = async function (event) {
+  // ---------------- DESPACHO UNIFICADO DE FORMULARIOS (EMPRESAS Y GOBIERNO) ----------------
+  async function runIntakeSubmit({ prefix, payload, orgLabel, submitLabelEs, submitLabelEn }) {
+    const submitBtn = document.getElementById(`${prefix}-submit-btn`);
+    submitBtn.disabled = true;
+    submitBtn.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
+
+    document.getElementById(`${prefix}-res-code`).textContent = payload.code;
+    document.getElementById(`${prefix}-res-service`).textContent = payload.service;
+    document.getElementById(prefix === 'emp' ? 'emp-res-company' : 'gob-res-entity').textContent = orgLabel;
+    document.getElementById(`${prefix}-mailto`).href = window.ColanBackend.buildMailtoUrl(payload);
+
+    document.getElementById(`${prefix}-step-2`).classList.add('hidden');
+    document.getElementById(`${prefix}-step-3`).classList.remove('hidden');
+
+    const dispatchText = document.getElementById(`${prefix}-dispatch-text`);
+    dispatchText.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
+
+    try {
+      window.ColanBackend.trackEvent('generate_lead', { portal: payload.portal, service: payload.service });
+      const result = await window.ColanBackend.dispatchLead(payload);
+      dispatchText.textContent = result.message;
+      document.getElementById(`${prefix}-mailto`).href = result.mailtoUrl;
+
+      const ghBtn = document.getElementById(`${prefix}-gh-issue`);
+      ghBtn.classList.toggle('hidden', !result.githubIssueUrl);
+      if (result.githubIssueUrl) ghBtn.href = result.githubIssueUrl;
+    } catch (_) {
+      dispatchText.textContent = 'Mensaje enviado';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `${isEnglish() ? submitLabelEn : submitLabelEs} <span aria-hidden="true">→</span>`;
+    }
+  }
+
+  window.submitEmpForm = function (event) {
     event.preventDefault();
     const honey = document.getElementById('emp-honey');
     if (honey && honey.value) return;
@@ -673,28 +673,12 @@
     const company = document.getElementById('emp-company').value.trim();
     const senderName = document.getElementById('emp-sender').value.trim();
     const rawDetail = document.getElementById('emp-detail').value.trim();
-    const detail = rawDetail || 'Solicitud de propuesta técnico-económica';
     const phone = document.getElementById('emp-phone').value.trim();
     const replyEmail = document.getElementById('emp-email').value.trim();
     if (!company || !senderName || !replyEmail) return;
 
-    const submitBtn = document.getElementById('emp-submit-btn');
-    submitBtn.disabled = true;
-    submitBtn.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
-
-    const code = generateCode(state.empPrefix || 'ESG');
+    const code = window.ColanBackend.generateCode(state.empPrefix || 'ESG');
     const formattedPhone = phone ? (phone.startsWith('+') ? phone : `+51 ${phone}`) : '';
-    const payload = {
-      code,
-      portal: 'empresas',
-      service: state.empService,
-      organization: company,
-      senderName,
-      detail,
-      contact: formattedPhone || replyEmail,
-      replyEmail,
-      honeypot: honey ? honey.value : ''
-    };
 
     state.empLastSummary = [
       `Código de solicitud: ${code}`,
@@ -706,37 +690,23 @@
       rawDetail ? `Mensaje: ${rawDetail}` : null
     ].filter(Boolean).join('\n');
 
-    document.getElementById('emp-res-code').textContent = code;
-    document.getElementById('emp-res-service').textContent = state.empService;
-    document.getElementById('emp-res-company').textContent = rawDetail ? `${company} — ${senderName} (${rawDetail})` : `${company} — ${senderName}`;
-
-    document.getElementById('emp-mailto').href = window.ColanBackend.buildMailtoUrl(payload);
-
-    document.getElementById('emp-step-2').classList.add('hidden');
-    document.getElementById('emp-step-3').classList.remove('hidden');
-
-    const dispatchText = document.getElementById('emp-dispatch-text');
-    dispatchText.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
-
-    try {
-      window.ColanBackend.trackEvent('generate_lead', { portal: 'empresas', service: state.empService });
-      const result = await window.ColanBackend.dispatchLead(payload);
-      dispatchText.textContent = result.message;
-      document.getElementById('emp-mailto').href = result.mailtoUrl;
-
-      const ghBtn = document.getElementById('emp-gh-issue');
-      if (result.githubIssueUrl) {
-        ghBtn.href = result.githubIssueUrl;
-        ghBtn.classList.remove('hidden');
-      } else {
-        ghBtn.classList.add('hidden');
-      }
-    } catch (_) {
-      dispatchText.textContent = 'Mensaje enviado';
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = `${isEnglish() ? 'Request Proposal' : 'Solicitar Propuesta'} <span aria-hidden="true">→</span>`;
-    }
+    return runIntakeSubmit({
+      prefix: 'emp',
+      payload: {
+        code,
+        portal: 'empresas',
+        service: state.empService,
+        organization: company,
+        senderName,
+        detail: rawDetail || 'Solicitud de propuesta técnico-económica',
+        contact: formattedPhone || replyEmail,
+        replyEmail,
+        honeypot: ''
+      },
+      orgLabel: rawDetail ? `${company} — ${senderName} (${rawDetail})` : `${company} — ${senderName}`,
+      submitLabelEs: 'Solicitar Propuesta',
+      submitLabelEn: 'Request Proposal'
+    });
   };
 
   window.resetEmpForm = function () {
@@ -760,7 +730,7 @@
     setTimeout(() => document.getElementById('gob-entity').focus(), 120);
   };
 
-  window.submitGobForm = async function (event) {
+  window.submitGobForm = function (event) {
     event.preventDefault();
     const honey = document.getElementById('gob-honey');
     if (honey && honey.value) return;
@@ -768,27 +738,10 @@
     const entity = document.getElementById('gob-entity').value.trim();
     const senderName = document.getElementById('gob-sender').value.trim();
     const rawDetail = document.getElementById('gob-detail').value.trim();
-    const detail = rawDetail || 'Solicitud de carpeta legal EO-RS';
     const contact = document.getElementById('gob-contact').value.trim();
     if (!entity || !senderName || !contact) return;
 
-    const submitBtn = document.getElementById('gob-submit-btn');
-    submitBtn.disabled = true;
-    submitBtn.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
-
-    const code = generateCode('OCP');
-    const isEmail = contact.includes('@');
-    const payload = {
-      code,
-      portal: 'gobierno',
-      service: state.gobService,
-      organization: entity,
-      senderName,
-      detail,
-      contact,
-      replyEmail: isEmail ? contact : '',
-      honeypot: honey ? honey.value : ''
-    };
+    const code = window.ColanBackend.generateCode('OCP');
 
     state.gobLastSummary = [
       `Código OCP: ${code}`,
@@ -799,37 +752,23 @@
       `Contacto: ${contact}`
     ].filter(Boolean).join('\n');
 
-    document.getElementById('gob-res-code').textContent = code;
-    document.getElementById('gob-res-service').textContent = state.gobService;
-    document.getElementById('gob-res-entity').textContent = rawDetail ? `${entity} — ${senderName} (${rawDetail})` : `${entity} — ${senderName}`;
-
-    document.getElementById('gob-mailto').href = window.ColanBackend.buildMailtoUrl(payload);
-
-    document.getElementById('gob-step-2').classList.add('hidden');
-    document.getElementById('gob-step-3').classList.remove('hidden');
-
-    const dispatchText = document.getElementById('gob-dispatch-text');
-    dispatchText.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
-
-    try {
-      window.ColanBackend.trackEvent('generate_lead', { portal: 'gobierno', service: state.gobService });
-      const result = await window.ColanBackend.dispatchLead(payload);
-      dispatchText.textContent = result.message;
-      document.getElementById('gob-mailto').href = result.mailtoUrl;
-
-      const ghBtn = document.getElementById('gob-gh-issue');
-      if (result.githubIssueUrl) {
-        ghBtn.href = result.githubIssueUrl;
-        ghBtn.classList.remove('hidden');
-      } else {
-        ghBtn.classList.add('hidden');
-      }
-    } catch (_) {
-      dispatchText.textContent = 'Mensaje enviado';
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = `${isEnglish() ? 'Request EO-RS Folder' : 'Solicitar Carpeta EO-RS'} <span aria-hidden="true">→</span>`;
-    }
+    return runIntakeSubmit({
+      prefix: 'gob',
+      payload: {
+        code,
+        portal: 'gobierno',
+        service: state.gobService,
+        organization: entity,
+        senderName,
+        detail: rawDetail || 'Solicitud de carpeta legal EO-RS',
+        contact,
+        replyEmail: contact.includes('@') ? contact : '',
+        honeypot: ''
+      },
+      orgLabel: rawDetail ? `${entity} — ${senderName} (${rawDetail})` : `${entity} — ${senderName}`,
+      submitLabelEs: 'Solicitar Carpeta EO-RS',
+      submitLabelEn: 'Request EO-RS Folder'
+    });
   };
 
   window.resetGobForm = function () {
@@ -840,21 +779,7 @@
   };
 
   window.copyOrderSummary = function (type) {
-    const text = type === 'emp' ? state.empLastSummary : state.gobLastSummary;
-    if (!text) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast('Copiado al portapapeles'));
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('Copiado al portapapeles');
-    }
+    window.ColanBackend.copyText(type === 'emp' ? state.empLastSummary : state.gobLastSummary);
   };
 
   // ---------------- REVEAL ON SCROLL ----------------
