@@ -4,12 +4,23 @@
     "shortName": "Cuenca Colán",
     "ruc": "20607829749",
     "minamRegistry": "EO-RS-00208-2021-MINAM",
+    "minamRegistryFull": "EO-RS-00208-2021-MINAM/VMGA/DGRS",
     "minamLaw": "D.L. N° 1278",
     "location": "Amazonas — Perú",
-    "coordinates": "05°38'18\"S 78°31'52\"W",
     "sinceYear": 2021,
     "steelPartner": "Corporación Aceros Arequipa S.A.",
     "sanitationPartner": "SENASA (Perú Sano SRL)"
+  },
+  "security": {
+    "rateLimitMs": 10000,
+    "minHumanMs": 1500,
+    "maxSubmissionsPerSession": 6,
+    "maxFiles": 10,
+    "maxFileMB": 25,
+    "maxAjaxAttachmentMB": 4.2,
+    "timeoutMs": 6500,
+    "rucLookupTimeoutMs": 5500,
+    "allowedExtensions": [".pdf", ".doc", ".docx", ".xls", ".xlsx", ".jpg", ".jpeg", ".png", ".zip", ".rar"]
   },
   "backend": {
     "formSubmitHash": "",

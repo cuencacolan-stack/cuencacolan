@@ -1,30 +1,29 @@
 /**
  * Controlador Mesa de Partes Virtual (MPV) y Quejas / Reclamos — Cuenca Colán E.I.R.L.
- * Simple, sin duplicación (KISS/DRY):
- * - Validación de documento (RUC / DNI / CE) y contadores de caracteres en vivo.
- * - Tabla de adjuntos múltiples (hasta 10 archivos · máx. 25 MB c/u · SHA-256).
- * - Cargo digital oficial instantáneo y envío paralelo a los 3 correos corporativos.
+ * Alta Seguridad, KISS, DRY y Cero Hardcoding:
+ * - Límites y extensiones cargados desde data/config.json vía ColanBackend.getConfig().
+ * - Sanitización estricta anti-XSS/script/SQLi/CSV-formula en todos los campos.
+ * - Validación de Magic Bytes (firmas binarias reales) + SHA-256 en archivos adjuntos.
+ * - Cero correos expuestos en el DOM y limpieza automática de formularios sin historial.
  */
 (function () {
   'use strict';
 
-  const MAX_FILES = 10;
-  const MAX_FILE_BYTES = 25 * 1024 * 1024;
-  const ALLOWED_EXTENSIONS = new Set([
-    '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.jpg', '.jpeg', '.png', '.zip', '.rar'
-  ]);
   const BLOCKED_EXECUTABLE_RE = /\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|mjs|ps1|sh|php|html|htm|svg|hta|dll|jar)(\.|$)/i;
 
   const state = {
     activeTab: 'tramite',
     staged: { tr: null, rc: null },
-    attachments: { tr: [], rc: [] }, // [{ file, desc, hash }]
-    lastCargoText: ''
+    attachments: { tr: [], rc: [] },
+    lastCargoText: '',
+    lastCargoPayload: null
   };
 
-  const clean = (val, maxLen = 260) => window.ColanBackend.sanitizeText(val, maxLen);
-  const cleanMultiline = (val, maxLen = 1500) => window.ColanBackend.sanitizeMultiline(val, maxLen);
-  const cleanUrl = (val) => window.ColanBackend.sanitizeHttpUrl(val);
+  const b = () => window.ColanBackend;
+  const sec = () => b().getConfig().security;
+  const clean = (val, maxLen = 260) => b().sanitizeText(val, maxLen);
+  const cleanMultiline = (val, maxLen = 1500) => b().sanitizeMultiline(val, maxLen);
+  const cleanUrl = (val) => b().sanitizeHttpUrl(val);
   const isEnglish = () => window.ColanI18n && window.ColanI18n.getLang() === 'en';
 
   function formatSize(bytes) {
@@ -33,20 +32,28 @@
       : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   }
 
-  function validateFileSafety(file) {
+  async function validateFileSafety(file) {
+    const cfg = sec();
+    const maxBytes = (cfg.maxFileMB || 25) * 1024 * 1024;
+    const allowed = new Set(cfg.allowedExtensions || []);
+
     if (!file || !file.name) return 'Archivo no válido.';
     if (file.size <= 0) return 'El archivo está vacío (0 bytes).';
-    if (file.size > MAX_FILE_BYTES) {
-      return `El archivo pesa ${formatSize(file.size)} y supera el máximo de 25 MB. Usa el enlace Drive/OneDrive.`;
+    if (file.size > maxBytes) {
+      return `El archivo pesa ${formatSize(file.size)} y supera el máximo de ${cfg.maxFileMB} MB. Usa el enlace Drive/OneDrive.`;
     }
     const name = file.name.trim();
-    if (BLOCKED_EXECUTABLE_RE.test(name)) {
-      return 'Por seguridad no se permiten ejecutables, scripts ni HTML/SVG.';
+    if (BLOCKED_EXECUTABLE_RE.test(name) || b().containsAttackPayload(name)) {
+      return 'Por seguridad no se permiten ejecutables, scripts ni archivos HTML/SVG.';
     }
     const dot = name.lastIndexOf('.');
     const ext = dot >= 0 ? name.slice(dot).toLowerCase() : '';
-    if (!ALLOWED_EXTENSIONS.has(ext)) {
-      return `Formato "${ext || 'desconocido'}" no permitido. Usa PDF, DOC/DOCX, XLS/XLSX, JPG, PNG, ZIP o RAR.`;
+    if (!allowed.has(ext)) {
+      return `Formato "${ext || 'desconocido'}" no permitido.`;
+    }
+    const validMagic = await b().validateFileMagicBytes(file, ext);
+    if (!validMagic) {
+      return `El contenido binario de "${clean(name, 80)}" no coincide con un archivo ${ext.toUpperCase()} auténtico.`;
     }
     return '';
   }
@@ -55,7 +62,7 @@
     try {
       if (!window.crypto || !window.crypto.subtle) return '';
       const digest = await window.crypto.subtle.digest('SHA-256', await file.arrayBuffer());
-      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      return Array.from(new Uint8Array(digest)).map((x) => x.toString(16).padStart(2, '0')).join('');
     } catch (_) {
       return '';
     }
@@ -68,7 +75,7 @@
     el.classList.toggle('hidden', !msg);
   }
 
-  // ---------------- CONTADORES Y VALIDACIÓN DE DOCUMENTO ----------------
+  // ---------------- CONTADORES Y VALIDACIÓN DE DOCUMENTO (SUNAT MOD-11) ----------------
   window.updateCounter = function (inputId, counterId) {
     const input = document.getElementById(inputId);
     const out = document.getElementById(counterId);
@@ -91,7 +98,7 @@
     if (!typeEl || !inputEl) return true;
 
     const type = typeEl.value;
-    const val = inputEl.value.trim();
+    const val = b().sanitizeDocId(inputEl.value);
 
     if (!val) {
       setDocStatus(
@@ -107,7 +114,7 @@
     let ok = false;
     let msg = '';
     if (type === 'RUC') {
-      ok = window.ColanBackend.isValidRucChecksum(val);
+      ok = b().isValidRucChecksum(val);
       msg = ok
         ? (isEnglish() ? '✓ Valid RUC format (Mod-11). Click Validate to query SUNAT.' : '✓ RUC con dígito verificador válido. Pulse Validar para consultar en SUNAT.')
         : (isEnglish() ? 'Invalid RUC (must be 11 digits with valid SUNAT check digit).' : 'RUC inválido (debe tener 11 dígitos con dígito verificador SUNAT válido).');
@@ -117,18 +124,17 @@
         ? (isEnglish() ? '✓ Valid DNI (8 digits).' : '✓ DNI válido (8 dígitos).')
         : (isEnglish() ? 'DNI must have exactly 8 digits.' : 'El DNI debe tener exactamente 8 dígitos numéricos.');
     } else {
-      ok = /^[A-Za-z0-9]{8,12}$/.test(val);
+      ok = /^[A-Z0-9]{8,12}$/.test(val);
       msg = ok
         ? (isEnglish() ? '✓ Valid Foreign ID.' : '✓ Carné de Extranjería válido.')
         : (isEnglish() ? 'Foreign ID must be 8–12 alphanumeric characters.' : 'El Carné de Extranjería debe tener entre 8 y 12 caracteres.');
     }
 
     setDocStatus(prefix, msg, ok ? 'ok' : 'error');
-    if (notify) window.ColanBackend.showToast(msg);
+    if (notify) b().showToast(msg);
     return ok;
   };
 
-  // Consulta unificada SUNAT (DRY para Trámite y Quejas/Reclamos)
   window.lookupDocument = async function (prefix) {
     const typeEl = document.getElementById(`${prefix}-doc-type`);
     const inputEl = document.getElementById(`${prefix}-docid`);
@@ -136,7 +142,7 @@
 
     if (!window.validateDocNumber(prefix, false)) {
       inputEl.focus();
-      window.ColanBackend.showToast(document.getElementById(`${prefix}-doc-status`).textContent);
+      b().showToast(document.getElementById(`${prefix}-doc-status`).textContent);
       return;
     }
 
@@ -154,7 +160,7 @@
     setDocStatus(prefix, isEnglish() ? 'Querying SUNAT registry...' : 'Consultando razón social en SUNAT...', 'muted');
 
     try {
-      const res = await window.ColanBackend.lookupRuc(inputEl.value);
+      const res = await b().lookupRuc(inputEl.value);
       if (res.found) {
         const orgInput = document.getElementById(`${prefix}-org`);
         const addrInput = document.getElementById(`${prefix}-address`);
@@ -165,25 +171,24 @@
         }
         const meta = [res.estado, res.condicion].filter(Boolean).join(' · ');
         const isActive = !res.estado || res.estado.toUpperCase() === 'ACTIVO';
-        const statusMsg = `✓ SUNAT: ${res.razonSocial}${meta ? ` (${meta})` : ''}`;
-        setDocStatus(prefix, statusMsg, isActive ? 'ok' : 'error');
-        window.ColanBackend.showToast(isActive ? `RUC validado: ${res.razonSocial}` : `Atención: ${res.razonSocial} (${meta})`);
+        setDocStatus(prefix, `✓ SUNAT: ${res.razonSocial}${meta ? ` (${meta})` : ''}`, isActive ? 'ok' : 'error');
+        b().showToast(isActive ? `RUC validado: ${res.razonSocial}` : `Atención: ${res.razonSocial} (${meta})`);
       } else if (res.reason === 'not_found') {
         const msg = isEnglish() ? '✗ RUC not found in SUNAT registry.' : '✗ RUC no registrado en SUNAT. Verifica el número ingresado.';
         setDocStatus(prefix, msg, 'error');
-        window.ColanBackend.showToast(msg);
+        b().showToast(msg);
       } else if (res.reason === 'natural_person') {
         const msg = isEnglish()
           ? '✓ Valid individual RUC (SUNAT Mod-11). Enter full name manually.'
           : '✓ RUC válido (persona natural · SUNAT Mód. 11). Ingrese el nombre manualmente.';
         setDocStatus(prefix, msg, 'ok');
-        window.ColanBackend.showToast(msg);
+        b().showToast(msg);
       } else {
         const msg = isEnglish()
           ? '✓ Valid RUC (SUNAT Mod-11). Live lookup busy; enter company name manually.'
           : '✓ RUC válido (SUNAT Mód. 11). Consulta temporalmente ocupada; ingrese la razón social manualmente.';
         setDocStatus(prefix, msg, 'ok');
-        window.ColanBackend.showToast(msg);
+        b().showToast(msg);
       }
     } finally {
       if (btn) {
@@ -200,7 +205,6 @@
 
     document.getElementById('mdp-tab-tramite').setAttribute('aria-selected', String(isTramite));
     document.getElementById('mdp-tab-reclamo').setAttribute('aria-selected', String(!isTramite));
-
     document.getElementById('mdp-cargo-sheet').classList.add('hidden');
     document.getElementById('form-tramite').classList.toggle('hidden', !isTramite);
     document.getElementById('form-reclamo').classList.toggle('hidden', isTramite);
@@ -213,7 +217,7 @@
     }
   };
 
-  // ---------------- TABLA DE ADJUNTOS MÚLTIPLES (DRY PARA TRÁMITE Y RECLAMO) ----------------
+  // ---------------- TABLA DE ADJUNTOS MÚLTIPLES (CON MAGIC BYTES) ----------------
   function renderAttachmentTable(prefix) {
     const tbody = document.getElementById(`${prefix}-files-tbody`);
     if (!tbody) return;
@@ -233,7 +237,6 @@
 
     list.forEach((item, idx) => {
       const tr = document.createElement('tr');
-
       const tdName = document.createElement('td');
       tdName.className = 'font-semibold break-all';
       tdName.textContent = clean(item.file.name, 140);
@@ -260,7 +263,7 @@
     });
   }
 
-  window.stageFile = function (prefix, file) {
+  window.stageFile = async function (prefix, file) {
     setFileError(prefix, '');
     const label = document.getElementById(`${prefix}-staged-name`);
     if (!file) {
@@ -268,7 +271,7 @@
       if (label) label.textContent = isEnglish() ? 'No file selected...' : 'Ningún archivo seleccionado...';
       return;
     }
-    const err = validateFileSafety(file);
+    const err = await validateFileSafety(file);
     if (err) {
       state.staged[prefix] = null;
       const input = document.getElementById(`${prefix}-file`);
@@ -283,18 +286,24 @@
 
   window.attachStagedFile = async function (prefix) {
     const file = state.staged[prefix];
+    const maxFiles = sec().maxFiles || 10;
     if (!file) {
       setFileError(prefix, isEnglish() ? 'Select a file first.' : 'Selecciona primero un archivo para adjuntar.');
       return false;
     }
-    if (state.attachments[prefix].length >= MAX_FILES) {
-      setFileError(prefix, `Se permite un máximo de ${MAX_FILES} archivos por expediente.`);
+    if (state.attachments[prefix].length >= maxFiles) {
+      setFileError(prefix, `Se permite un máximo de ${maxFiles} archivos por expediente.`);
       return false;
     }
 
     setFileError(prefix, '');
     const descInput = document.getElementById(`${prefix}-file-desc`);
-    const desc = clean(descInput ? descInput.value : '', 160) || 'Documento adjunto';
+    const rawDesc = descInput ? descInput.value : '';
+    if (b().containsAttackPayload(rawDesc)) {
+      setFileError(prefix, 'La descripción contiene caracteres no permitidos.');
+      return false;
+    }
+    const desc = clean(rawDesc, 160) || 'Documento adjunto';
     const hash = await computeSha256(file);
 
     state.attachments[prefix].push({ file, desc, hash });
@@ -350,7 +359,6 @@
     document.getElementById('cargo-type').textContent = info.typeLabel;
     document.getElementById('cargo-sender').textContent = info.senderLabel;
     document.getElementById('cargo-detail').textContent = info.detailLabel;
-    document.getElementById('cargo-mailto').href = info.mailtoUrl;
     document.getElementById('cargo-dispatch-text').textContent = info.dispatchMessage;
 
     const fileBlock = document.getElementById('cargo-file-block');
@@ -369,28 +377,35 @@
     }
 
     state.lastCargoText = info.plainSummary;
+    state.lastCargoPayload = info.mailtoPayload;
     sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  async function dispatchCargoSubmission({ btnId, channel, trackParams, cargoInfo, fields, attachments }) {
+  window.openCargoMailto = function () {
+    if (state.lastCargoPayload) b().openSecureMailto(state.lastCargoPayload);
+  };
+
+  async function dispatchCargoSubmission({ prefix, btnId, channel, trackParams, cargoInfo, fields, attachments }) {
     const btn = document.getElementById(btnId);
-    const originalHtml = btn.innerHTML;
+    const originalText = btn.textContent;
     btn.disabled = true;
     try {
+      // Limpia el formulario inmediatamente para evitar retención histórica
+      window.resetMdpForm(prefix);
       showCargo({
         ...cargoInfo,
         attachments,
         dispatchMessage: isEnglish() ? 'Sending...' : 'Enviando...'
       });
-      window.ColanBackend.trackEvent('submit_mesa_partes', trackParams);
+      b().trackEvent('submit_mesa_partes', trackParams);
       const primaryFile = attachments.length ? attachments[0].file : null;
-      const res = await window.ColanBackend.dispatchMesaPartes(channel, fields, primaryFile);
+      const res = await b().dispatchMesaPartes(channel, fields, primaryFile);
       document.getElementById('cargo-dispatch-text').textContent = res.message;
     } catch (_) {
       document.getElementById('cargo-dispatch-text').textContent = 'Mensaje enviado';
     } finally {
       btn.disabled = false;
-      btn.innerHTML = originalHtml;
+      btn.textContent = originalText;
     }
   }
 
@@ -400,34 +415,53 @@
     const honey = document.getElementById('tr-honey');
     if (honey && honey.value) return;
 
-    const docType = clean(document.getElementById('tr-doctype').value, 100);
-    const subject = clean(document.getElementById('tr-subject').value, 260);
+    const rawValues = [
+      document.getElementById('tr-doctype').value,
+      document.getElementById('tr-subject').value,
+      document.getElementById('tr-docid').value,
+      document.getElementById('tr-org').value,
+      document.getElementById('tr-sender').value,
+      document.getElementById('tr-content').value,
+      document.getElementById('tr-address').value,
+      document.getElementById('tr-email').value,
+      document.getElementById('tr-phone').value,
+      document.getElementById('tr-link').value
+    ];
+    if (rawValues.some((v) => b().containsAttackPayload(v))) {
+      b().showToast('Se detectó código o caracteres no permitidos. Revisa el formulario.');
+      return;
+    }
+
+    const docType = clean(rawValues[0], 100);
+    const subject = clean(rawValues[1], 260);
     const idKind = clean(document.getElementById('tr-doc-type').value, 12);
-    const docId = clean(document.getElementById('tr-docid').value, 24);
-    const org = clean(document.getElementById('tr-org').value, 180);
-    const sender = clean(document.getElementById('tr-sender').value, 140);
-    const content = cleanMultiline(document.getElementById('tr-content').value, 1500);
-    const address = clean(document.getElementById('tr-address').value, 200);
-    const email = clean(document.getElementById('tr-email').value, 160);
-    const phone = clean(document.getElementById('tr-phone').value, 40);
-    const rawLink = document.getElementById('tr-link').value.trim();
+    const docId = b().sanitizeDocId(rawValues[2]);
+    const org = clean(rawValues[3], 180);
+    const sender = clean(rawValues[4], 140);
+    const content = cleanMultiline(rawValues[5], 1500);
+    const address = clean(rawValues[6], 200);
+    const email = b().sanitizeEmail(rawValues[7]);
+    const phone = b().sanitizePhone(rawValues[8]);
+    const rawLink = rawValues[9].trim();
     const link = rawLink ? cleanUrl(rawLink) : '';
 
-    if (!docType || !subject || !docId || !org || !sender || !content || !email || !phone) return;
+    if (!docType || !subject || !docId || !org || !sender || !content || !email || !phone) {
+      b().showToast('Completa todos los campos obligatorios con datos válidos.');
+      return;
+    }
     if (!window.validateDocNumber('tr', true)) {
       document.getElementById('tr-docid').focus();
       return;
     }
     if (rawLink && !link) {
-      window.ColanBackend.showToast('El enlace alternativo debe comenzar con https://');
+      b().showToast('El enlace alternativo debe comenzar con https://');
       return;
     }
 
-    // Si el usuario seleccionó un archivo pero olvidó pulsar "Adjuntar", adjuntarlo automáticamente
     if (state.staged.tr) await window.attachStagedFile('tr');
     const attachments = state.attachments.tr.slice();
 
-    const code = window.ColanBackend.generateCode('MDP');
+    const code = b().generateCode('MDP');
     const timestamp = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
     const filesSummary = attachments.map((a, i) => `${i + 1}. ${clean(a.file.name, 140)} (${formatSize(a.file.size)}) - ${a.desc}`).join(' | ');
 
@@ -445,12 +479,8 @@
       link ? `Enlace documento: ${link}` : null
     ].filter(Boolean).join('\n');
 
-    const mailtoUrl = window.ColanBackend.buildMailtoUrl({
-      portal: 'mesadepartes', code, docType, organization: org, senderName: sender,
-      detail: `${subject} — ${content}`, docLink: link, contact: phone, replyEmail: email, plainSummary
-    });
-
     return dispatchCargoSubmission({
+      prefix: 'tr',
       btnId: 'tr-submit-btn',
       channel: 'mdp-tramite',
       trackParams: { channel: 'tramite', doc_type: docType, files_count: attachments.length },
@@ -461,7 +491,11 @@
         timestamp, code, typeLabel: docType,
         senderLabel: `${org} — ${sender} (${idKind}: ${docId})`,
         detailLabel: `${subject}\n${content}${link ? `\nEnlace: ${link}` : ''}`,
-        mailtoUrl, plainSummary
+        mailtoPayload: {
+          portal: 'mesadepartes', code, docType, organization: org, senderName: sender,
+          detail: `${subject} — ${content}`, docLink: link, contact: phone, replyEmail: email, plainSummary
+        },
+        plainSummary
       },
       fields: {
         _subject: `[${code}] MPV — ${docType} — ${org}`,
@@ -482,17 +516,34 @@
     const honey = document.getElementById('rc-honey');
     if (honey && honey.value) return;
 
-    const kind = clean(document.getElementById('rc-type').value, 60);
-    const ref = clean(document.getElementById('rc-ref').value, 180);
-    const idKind = clean(document.getElementById('rc-doc-type').value, 12);
-    const docId = clean(document.getElementById('rc-docid').value, 24);
-    const org = clean(document.getElementById('rc-org').value, 180);
-    const email = clean(document.getElementById('rc-email').value, 160);
-    const phone = clean(document.getElementById('rc-phone').value, 40);
-    const detail = cleanMultiline(document.getElementById('rc-detail').value, 1500);
-    const request = clean(document.getElementById('rc-request').value, 400);
-    if (!ref || !docId || !org || !email || !phone || !detail || !request) return;
+    const rawValues = [
+      document.getElementById('rc-type').value,
+      document.getElementById('rc-ref').value,
+      document.getElementById('rc-docid').value,
+      document.getElementById('rc-org').value,
+      document.getElementById('rc-email').value,
+      document.getElementById('rc-phone').value,
+      document.getElementById('rc-detail').value,
+      document.getElementById('rc-request').value
+    ];
+    if (rawValues.some((v) => b().containsAttackPayload(v))) {
+      b().showToast('Se detectó código o caracteres no permitidos. Revisa el formulario.');
+      return;
+    }
 
+    const kind = clean(rawValues[0], 60);
+    const ref = clean(rawValues[1], 180);
+    const idKind = clean(document.getElementById('rc-doc-type').value, 12);
+    const docId = b().sanitizeDocId(rawValues[2]);
+    const org = clean(rawValues[3], 180);
+    const email = b().sanitizeEmail(rawValues[4]);
+    const phone = b().sanitizePhone(rawValues[5]);
+    const detail = cleanMultiline(rawValues[6], 1500);
+    const request = clean(rawValues[7], 400);
+    if (!ref || !docId || !org || !email || !phone || !detail || !request) {
+      b().showToast('Completa todos los campos obligatorios con datos válidos.');
+      return;
+    }
     if (!window.validateDocNumber('rc', true)) {
       document.getElementById('rc-docid').focus();
       return;
@@ -501,8 +552,8 @@
     if (state.staged.rc) await window.attachStagedFile('rc');
     const attachments = state.attachments.rc.slice();
 
-    const prefix = kind === 'Queja' ? 'QUE' : kind === 'Observación Ambiental' ? 'OBS' : 'REC';
-    const code = window.ColanBackend.generateCode(prefix);
+    const prefixCode = kind === 'Queja' ? 'QUE' : kind === 'Observación Ambiental' ? 'OBS' : 'REC';
+    const code = b().generateCode(prefixCode);
     const timestamp = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
     const filesSummary = attachments.map((a, i) => `${i + 1}. ${clean(a.file.name, 140)} (${formatSize(a.file.size)}) - ${a.desc}`).join(' | ');
 
@@ -518,12 +569,8 @@
       filesSummary ? `Evidencia adjunta: ${filesSummary}` : null
     ].filter(Boolean).join('\n');
 
-    const mailtoUrl = window.ColanBackend.buildMailtoUrl({
-      portal: 'reclamo', code, docType: kind, organization: org,
-      detail: `[${ref}] ${detail}`, contact: phone, replyEmail: email, plainSummary
-    });
-
     return dispatchCargoSubmission({
+      prefix: 'rc',
       btnId: 'rc-submit-btn',
       channel: 'mdp-reclamo',
       trackParams: { channel: 'reclamo', kind, files_count: attachments.length },
@@ -534,7 +581,11 @@
         timestamp, code, typeLabel: `${kind} · Plazo legal: 15 días hábiles`,
         senderLabel: `${org} (${idKind}: ${docId}) · ${email}`,
         detailLabel: `[${ref}]\n${detail}\nPedido: ${request}`,
-        mailtoUrl, plainSummary
+        mailtoPayload: {
+          portal: 'reclamo', code, docType: kind, organization: org,
+          detail: `[${ref}] ${detail}`, contact: phone, replyEmail: email, plainSummary
+        },
+        plainSummary
       },
       fields: {
         _subject: `[${code}] ${kind} — ${org}`,
@@ -549,7 +600,7 @@
   };
 
   window.copyCargo = function () {
-    window.ColanBackend.copyText(state.lastCargoText, 'Cargo copiado al portapapeles');
+    b().copyText(state.lastCargoText, 'Cargo copiado al portapapeles');
   };
 
   window.resetMdpForm = function (prefix) {
@@ -574,7 +625,7 @@
   };
 
   document.addEventListener('DOMContentLoaded', async () => {
-    await window.ColanBackend.init();
+    await b().init();
     const params = new URLSearchParams(window.location.search);
     const canal = params.get('canal');
     if (canal === 'reclamos' || canal === 'quejas' || window.location.hash === '#reclamos') {

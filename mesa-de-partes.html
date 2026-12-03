@@ -7,7 +7,7 @@
   <meta name="description" content="Mesa de Partes Virtual oficial y Libro de Quejas y Reclamos de Cuenca Colán E.I.R.L. (EO-RS-00208-2021-MINAM). Registra expedientes, oficios, bases de subasta, donaciones RAEE y adjuntos de hasta 25 MB." />
   <meta name="robots" content="index, follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co https://openruc.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co mailto:; base-uri 'self'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co https://openruc.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests;" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/png" href="./assets/img/logo-encabezado.png" />
 
@@ -194,7 +194,7 @@
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-code text-[11px] text-subtle">
         <span data-i18n="mdp.meta.hours">Registro 24/7 · Atención Lun–Vie 08:00–18:00</span>
         <span class="hidden sm:inline opacity-35">|</span>
-        <span data-i18n-html="mdp.dest">Destino: <strong class="text-ink" data-mail-text="mesadepartes">Canal protegido</strong></span>
+        <span class="text-ink font-semibold" data-i18n="mdp.dest">Canal Oficial Protegido · EO-RS MINAM</span>
       </div>
     </div>
   </nav>
@@ -219,7 +219,7 @@
         <!-- =============================================================== -->
         <!-- FORMULARIO 01: REGISTRO DE EXPEDIENTE MPV                       -->
         <!-- =============================================================== -->
-        <form id="form-tramite" class="step-fade" onsubmit="submitTramite(event)">
+        <form id="form-tramite" autocomplete="off" class="step-fade" onsubmit="submitTramite(event)">
           <input id="tr-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
           <!-- BLOQUE 1: TRÁMITE Y ASUNTO -->
@@ -446,7 +446,7 @@
         <!-- =============================================================== -->
         <!-- FORMULARIO 02: QUEJAS Y RECLAMOS (MISMA ESTRUCTURA MPV)         -->
         <!-- =============================================================== -->
-        <form id="form-reclamo" class="hidden step-fade" onsubmit="submitReclamo(event)">
+        <form id="form-reclamo" autocomplete="off" class="hidden step-fade" onsubmit="submitReclamo(event)">
           <input id="rc-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
           <!-- BLOQUE 1: TIPO Y REFERENCIA -->
@@ -679,13 +679,13 @@
           </div>
 
           <div class="pt-4 font-mono-code text-[11px] text-subtle">
-            Cuenca Colán E.I.R.L. · RUC 20607829749 · Registro MINAM EO-RS-00208-2021 · <span data-mail-text="mesadepartes"></span>
+            Cuenca Colán E.I.R.L. · RUC 20607829749 · Registro MINAM EO-RS-00208-2021 · Canal Protegido MPV
           </div>
 
           <div class="pt-7 flex flex-wrap items-center gap-4 no-print">
-            <a id="cargo-mailto" href="#mdp-cargo-sheet" class="btn-editorial" data-i18n="mdp.cargo.mail">
+            <button id="cargo-mailto" type="button" onclick="openCargoMailto()" class="btn-editorial" data-i18n="mdp.cargo.mail">
               Enviar / Adjuntar por Correo
-            </a>
+            </button>
             <button type="button" onclick="window.print()" class="btn-ghost-ink" data-i18n="mdp.cargo.print">
               Imprimir / Guardar PDF
             </button>
@@ -708,7 +708,7 @@
   <footer class="surface-dark pt-12 pb-10 no-print">
     <div class="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 rule-dark-b text-sm items-start">
-        <div class="md:col-span-6 space-y-4">
+        <div class="md:col-span-4 space-y-4">
           <div class="border-l-2 border-[#d83d2c] pl-5 py-1">
             <img src="./assets/img/pie-pagina-logo.png" alt="CCOL — Cuenca Colán E.I.R.L."
               class="h-20 sm:h-24 w-auto max-w-full object-contain brightness-110" />
@@ -718,11 +718,22 @@
           </p>
         </div>
 
-        <div class="md:col-span-6 md:text-right space-y-1.5 font-mono-code text-xs">
-          <span class="block text-[10px] uppercase tracking-[0.16em] text-white/45 mb-2" data-i18n="ft.emails">Correos Oficiales</span>
-          <a href="#form-tramite" data-mail-link="mesadepartes" class="block text-accent-light hover:underline">Canal Mesa de Partes Digital</a>
-          <a href="#form-tramite" data-mail-link="gerencia" class="block text-white/85 hover:text-accent-light transition-colors">Canal Gerencia General</a>
-          <a href="#form-tramite" data-mail-link="sostenibilidad" class="block text-white/85 hover:text-accent-light transition-colors">Canal Sostenibilidad EO-RS</a>
+        <div class="md:col-span-5 space-y-2">
+          <span class="block font-mono-code text-[10px] uppercase tracking-[0.16em] text-accent-light font-semibold" data-i18n="ft.services">Servicios</span>
+          <ul class="space-y-1.5 text-xs text-white/80">
+            <li data-i18n="ft.srv.1">Campañas ESG y Valorización de Chatarra</li>
+            <li data-i18n="ft.srv.2">Contingencias Viales y Salvataje 24/7</li>
+            <li data-i18n="ft.srv.3">Evacuación de Lodos No Peligrosos (Cuadro 06)</li>
+            <li data-i18n="ft.srv.4">Recolección de Aceite Vegetal Usado (AVU)</li>
+            <li data-i18n="ft.srv.5">Subastas Estatales y Baja Patrimonial (OCP)</li>
+            <li data-i18n="ft.srv.6">Retiro Gratuito de Bienes RAEE (Cuadro 05)</li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 md:text-right flex flex-col md:items-end gap-2 font-mono-code text-xs uppercase tracking-[0.1em]">
+          <span class="block text-[10px] uppercase tracking-[0.16em] text-white/45 mb-1" data-i18n="ft.channels">Canales Seguros</span>
+          <button type="button" onclick="switchMdpTab('tramite')" class="text-white/80 hover:text-accent-light bg-transparent border-0 cursor-pointer p-0" data-i18n="mdp.tab.1">Mesa de Partes Virtual</button>
+          <button type="button" onclick="switchMdpTab('reclamo')" class="text-white/80 hover:text-accent-light bg-transparent border-0 cursor-pointer p-0" data-i18n="mdp.tab.2">Quejas y Reclamos</button>
         </div>
       </div>
 

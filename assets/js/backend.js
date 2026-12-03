@@ -1,22 +1,26 @@
 /**
- * Backend serverless 100% gestionado desde GitHub + Correo Electrónico.
- * Blindaje de seguridad y entrega garantizada:
- *  - Correos corporativos protegidos contra bots/scrapers (ensamblados solo en memoria).
- *  - Todo formulario notifica simultáneamente a los 3 correos corporativos (Principal + CC a los otros 2).
- *  - Entrega rápida con timeout estricto (6.5 s), envío inteligente de adjuntos y respaldo JSON automático
- *    para que ningún formulario se cuelgue ni pierda solicitudes.
- *  - Protección anti-bots (_honey), rate-limit, sanitización anti-CRLF y API congelada (Object.freeze).
+ * Motor de Seguridad y Backend Serverless — Cuenca Colán E.I.R.L.
+ * Principios: Alta Seguridad (OWASP), KISS, DRY, Cero Hardcoding y Cero Exposición de Correos.
+ * - Correos corporativos y endpoints jamás se exponen en HTML ni en el DOM renderizado.
+ * - Sanitización estricta anti-XSS, anti-script, anti-SQLi, anti-CSV/Formula y anti-CRLF.
+ * - Validación de Magic Bytes (firmas binarias reales) para archivos adjuntos.
+ * - Bloqueo anti-bot (honeypot + tiempo mínimo humano + rate limit + límite por sesión).
+ * - Formularios sin historial (autocomplete=off + limpieza automática en bfcache/pagehide).
  */
 (function (global) {
   'use strict';
 
-  const RATE_LIMIT_MS = 10000;
-  const DEFAULT_TIMEOUT_MS = 6500;
-  const MAX_AJAX_FILE_BYTES = Math.floor(4.2 * 1024 * 1024); // Límite seguro de FormSubmit AJAX (~4.2 MB)
+  // Protección anti-clickjacking
+  if (global.top !== global.self) {
+    try { global.top.location = global.self.location; } catch (_) {}
+  }
+
+  const PAGE_LOAD_TS = Date.now();
   const lastDispatchByChannel = Object.create(null);
   const rucCache = new Map();
+  let sessionSubmissions = 0;
 
-  // Segmentos codificados para evitar exposición directa de correos y endpoints en texto plano
+  // Segmentos codificados en memoria (jamás expuestos en texto plano en HTML/DOM/JS)
   const MAIL_PARTS = Object.freeze({
     d: [99, 117, 101, 110, 99, 97, 99, 111, 108, 97, 110, 46, 112, 101],
     sostenibilidad: [115, 111, 115, 116, 101, 110, 105, 98, 105, 108, 105, 100, 97, 100],
@@ -28,6 +32,71 @@
     mail: [104, 116, 116, 112, 115, 58, 47, 47, 102, 111, 114, 109, 115, 117, 98, 109, 105, 116, 46, 99, 111, 47, 97, 106, 97, 120, 47],
     ruc: [104, 116, 116, 112, 115, 58, 47, 47, 111, 112, 101, 110, 114, 117, 99, 46, 99, 111, 109, 47, 97, 112, 105, 47, 114, 117, 99, 47]
   });
+
+  // Patrones de ataque (XSS, Script Injection, Event Handlers, SQLi, Prototype Pollution)
+  const ATTACK_PAYLOAD_RE = /(<\s*\/?\s*(script|iframe|object|embed|svg|style|link|meta|form|input|base|applet)\b|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|\bon[a-z]{2,18}\s*=|document\s*\.\s*(cookie|write|domain)|window\s*\.\s*(location|open)|eval\s*\(|Function\s*\(|expression\s*\(|\bunion\s+select\b|\bdrop\s+table\b|\bdelete\s+from\b|__proto__|constructor\s*\[)/i;
+
+  // Firmas binarias reales (Magic Bytes) para evitar archivos ejecutables renombrados
+  const MAGIC_SIGNATURES = Object.freeze({
+    '.pdf': [[0x25, 0x50, 0x44, 0x46]],
+    '.jpg': [[0xFF, 0xD8, 0xFF]],
+    '.jpeg': [[0xFF, 0xD8, 0xFF]],
+    '.png': [[0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]],
+    '.zip': [[0x50, 0x4B, 0x03, 0x04], [0x50, 0x4B, 0x05, 0x06], [0x50, 0x4B, 0x07, 0x08]],
+    '.docx': [[0x50, 0x4B, 0x03, 0x04]],
+    '.xlsx': [[0x50, 0x4B, 0x03, 0x04]],
+    '.doc': [[0xD0, 0xCF, 0x11, 0xE0], [0x50, 0x4B, 0x03, 0x04]],
+    '.xls': [[0xD0, 0xCF, 0x11, 0xE0], [0x50, 0x4B, 0x03, 0x04]],
+    '.rar': [[0x52, 0x61, 0x72, 0x21]]
+  });
+
+  // Respaldo defensivo si se abre sin servidor (la fuente oficial es data/config.json)
+  const FALLBACK_CONFIG = Object.freeze({
+    company: Object.freeze({
+      legalName: 'Cuenca Colán E.I.R.L.',
+      shortName: 'Cuenca Colán',
+      ruc: '20607829749',
+      minamRegistry: 'EO-RS-00208-2021-MINAM',
+      minamRegistryFull: 'EO-RS-00208-2021-MINAM/VMGA/DGRS',
+      minamLaw: 'D.L. N° 1278',
+      location: 'Amazonas — Perú',
+      sinceYear: 2021,
+      steelPartner: 'Corporación Aceros Arequipa S.A.',
+      sanitationPartner: 'SENASA (Perú Sano SRL)'
+    }),
+    security: Object.freeze({
+      rateLimitMs: 10000,
+      minHumanMs: 1500,
+      maxSubmissionsPerSession: 6,
+      maxFiles: 10,
+      maxFileMB: 25,
+      maxAjaxAttachmentMB: 4.2,
+      timeoutMs: 6500,
+      rucLookupTimeoutMs: 5500,
+      allowedExtensions: Object.freeze(['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.jpg', '.jpeg', '.png', '.zip', '.rar'])
+    }),
+    backend: Object.freeze({
+      formSubmitHash: '',
+      githubRepo: '',
+      responseSlaHours: 24,
+      maxAjaxAttachmentMB: 4.2,
+      timeoutMs: 6500
+    }),
+    analytics: Object.freeze({
+      ga4MeasurementId: ''
+    }),
+    simulator: Object.freeze({
+      minBudget: 4500,
+      maxBudget: 45000,
+      stepBudget: 1500,
+      defaultBudget: 10000,
+      tonsPerThousandSoles: 0.65,
+      co2FactorPerTon: 1.5,
+      sunatIrRate: 0.295
+    })
+  });
+
+  let activeConfig = FALLBACK_CONFIG;
 
   function decodeChars(arr) {
     return String.fromCharCode.apply(null, arr);
@@ -46,79 +115,75 @@
     };
   }
 
-  const FALLBACK_CONFIG = Object.freeze({
-    company: Object.freeze({
-      legalName: 'Cuenca Colán E.I.R.L.',
-      shortName: 'Cuenca Colán',
-      ruc: '20607829749',
-      minamRegistry: 'EO-RS-00208-2021-MINAM',
-      minamLaw: 'D.L. N° 1278',
-      location: 'Amazonas — Perú',
-      coordinates: '05°38\'18"S 78°31\'52\"W',
-      sinceYear: 2021,
-      steelPartner: 'Corporación Aceros Arequipa S.A.',
-      sanitationPartner: 'SENASA (Perú Sano SRL)'
-    }),
-    backend: Object.freeze({
-      formSubmitHash: '',
-      githubRepo: '',
-      responseSlaHours: 24,
-      maxAjaxAttachmentMB: 4.2,
-      timeoutMs: DEFAULT_TIMEOUT_MS
-    }),
-    analytics: Object.freeze({
-      ga4MeasurementId: 'G-MS2T9WWKD9'
-    }),
-    simulator: Object.freeze({
-      minBudget: 4500,
-      maxBudget: 45000,
-      stepBudget: 1500,
-      defaultBudget: 10000,
-      tonsPerThousandSoles: 0.65,
-      co2FactorPerTon: 1.5,
-      sunatIrRate: 0.295
-    })
-  });
+  function getSecurity() {
+    return activeConfig.security || FALLBACK_CONFIG.security;
+  }
 
-  let activeConfig = FALLBACK_CONFIG;
+  // ---------------- SANITIZACIÓN Y DEFENSA ANTI-INYECCIÓN ----------------
+  function containsAttackPayload(val) {
+    if (val === undefined || val === null) return false;
+    return ATTACK_PAYLOAD_RE.test(String(val));
+  }
+
+  function stripUnsafeMarkup(str) {
+    return String(str)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/[<>{}`]/g, '')
+      .replace(/javascript\s*:/gi, '')
+      .replace(/vbscript\s*:/gi, '')
+      .replace(/data\s*:\s*text\/html/gi, '');
+  }
+
+  function neutralizeFormulaPrefix(str) {
+    return /^[=+\-@]/.test(str) ? str.replace(/^[=+\-@]+/, '').trim() : str;
+  }
 
   function sanitizeText(val, maxLen = 300) {
     if (val === undefined || val === null) return '';
-    return String(val)
+    const cleaned = stripUnsafeMarkup(val)
       .replace(/[\u0000-\u001F\u007F]/g, ' ')
       .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, maxLen);
+      .trim();
+    return neutralizeFormulaPrefix(cleaned).slice(0, maxLen);
   }
 
   function sanitizeMultiline(val, maxLen = 1500) {
     if (val === undefined || val === null) return '';
-    return String(val)
+    const cleaned = stripUnsafeMarkup(val)
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-      .trim()
-      .slice(0, maxLen);
+      .trim();
+    return neutralizeFormulaPrefix(cleaned).slice(0, maxLen);
   }
 
   function sanitizeEmail(val) {
-    const clean = sanitizeText(val, 160);
-    if (!clean) return '';
+    if (val === undefined || val === null) return '';
+    const clean = String(val).replace(/[\u0000-\u001F\u007F\s<>,"'`]/g, '').slice(0, 160);
     return /^[^\s@<>,"']+@[^\s@<>,"']+\.[^\s@<>,"']{2,}$/.test(clean) ? clean : '';
   }
 
+  function sanitizePhone(val) {
+    if (val === undefined || val === null) return '';
+    return String(val).replace(/[^0-9+\-\s()]/g, '').replace(/\s+/g, ' ').trim().slice(0, 28);
+  }
+
+  function sanitizeDocId(val) {
+    if (val === undefined || val === null) return '';
+    return String(val).replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20);
+  }
+
   function sanitizeHttpUrl(val) {
-    const clean = sanitizeText(val, 500);
-    if (!clean) return '';
+    if (val === undefined || val === null) return '';
+    const raw = String(val).replace(/[\u0000-\u001F\u007F\s]/g, '').slice(0, 500);
+    if (!raw || containsAttackPayload(raw)) return '';
     try {
-      const parsed = new URL(clean);
-      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-        return parsed.href;
-      }
-      return '';
+      const parsed = new URL(raw);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '';
     } catch (_) {
       return '';
     }
   }
 
+  // ---------------- ANALYTICS (CONFIGURADO DESDE data/config.json) ----------------
   let ga4Active = false;
 
   function isValidGa4Id(id) {
@@ -126,7 +191,7 @@
   }
 
   function initAnalytics(measurementId) {
-    if (ga4Active || window.location.protocol === 'file:') return;
+    if (ga4Active || global.location.protocol === 'file:') return;
     if (typeof global.gtag === 'function') {
       ga4Active = true;
       return;
@@ -136,14 +201,9 @@
 
     ga4Active = true;
     global.dataLayer = global.dataLayer || [];
-    global.gtag = function gtag() {
-      global.dataLayer.push(arguments);
-    };
+    global.gtag = function gtag() { global.dataLayer.push(arguments); };
     global.gtag('js', new Date());
-    global.gtag('config', id, {
-      anonymize_ip: true,
-      cookie_flags: 'SameSite=None;Secure'
-    });
+    global.gtag('config', id, { anonymize_ip: true, cookie_flags: 'SameSite=None;Secure' });
 
     const script = document.createElement('script');
     script.async = true;
@@ -158,6 +218,7 @@
     } catch (_) {}
   }
 
+  // ---------------- GUARDIANES ANTI-BOT, ANTI-SPAM Y CERO HISTORIAL ----------------
   function isValidFormSubmitHash(hash) {
     return typeof hash === 'string' && /^[a-fA-F0-9]{16,64}$/.test(hash.trim());
   }
@@ -169,39 +230,68 @@
   function checkRateLimit(channel) {
     const key = String(channel || 'default');
     const now = Date.now();
+    const limit = getSecurity().rateLimitMs || 10000;
     const last = lastDispatchByChannel[key] || 0;
-    if (now - last < RATE_LIMIT_MS) {
-      return false;
-    }
+    if (now - last < limit) return false;
     lastDispatchByChannel[key] = now;
     return true;
   }
 
-  // Hidrata los correos protegidos en el DOM para usuarios reales sin exponerlos en HTML estático
-  function hydrateProtectedEmails(rootEl) {
+  function checkSubmissionGuard(channel, honeypotValue, rawValues) {
+    if (honeypotValue) {
+      return { ok: false, reason: 'bot', message: 'Solicitud bloqueada por seguridad.' };
+    }
+    const sec = getSecurity();
+    if (Date.now() - PAGE_LOAD_TS < (sec.minHumanMs || 1500)) {
+      return { ok: false, reason: 'too-fast', message: 'Por seguridad, aguarda un instante antes de enviar.' };
+    }
+    if (sessionSubmissions >= (sec.maxSubmissionsPerSession || 6)) {
+      return { ok: false, reason: 'session-cap', message: 'Has alcanzado el límite temporal de envíos en esta sesión.' };
+    }
+    if (Array.isArray(rawValues) && rawValues.some((v) => containsAttackPayload(v))) {
+      return { ok: false, reason: 'attack', message: 'Se detectaron caracteres o código no permitido. Corrige el formulario.' };
+    }
+    if (!checkRateLimit(channel)) {
+      return { ok: false, reason: 'rate-limited', message: 'Espera unos segundos antes de enviar otro registro.' };
+    }
+    sessionSubmissions += 1;
+    return { ok: true };
+  }
+
+  // Bloqueo total de historial / autocompletado en TODOS los formularios del sitio
+  function hardenFormsNoHistory(rootEl) {
     const scope = rootEl || document;
     if (!scope || !scope.querySelectorAll) return;
 
-    scope.querySelectorAll('[data-mail-text]').forEach((el) => {
-      const key = el.getAttribute('data-mail-text');
-      const addr = resolveEmail(key);
-      el.textContent = addr;
+    scope.querySelectorAll('form').forEach((form) => {
+      form.setAttribute('autocomplete', 'off');
     });
 
-    scope.querySelectorAll('[data-mail-link]').forEach((el) => {
-      const key = el.getAttribute('data-mail-link');
-      const addr = resolveEmail(key);
-      if (el.getAttribute('data-mail-keep-label') !== 'true') {
-        el.textContent = addr;
+    scope.querySelectorAll('input, textarea, select').forEach((el) => {
+      el.setAttribute('autocomplete', 'off');
+      if (el.tagName !== 'SELECT') {
+        el.setAttribute('autocorrect', 'off');
+        el.setAttribute('autocapitalize', 'off');
+        el.setAttribute('spellcheck', 'false');
       }
-      el.setAttribute('href', `mailto:${addr}`);
     });
   }
 
+  function clearAllFormsMemory() {
+    if (!document || !document.querySelectorAll) return;
+    document.querySelectorAll('form').forEach((form) => {
+      try { form.reset(); } catch (_) {}
+    });
+  }
+
+  // Jamás expone direcciones corporativas en el DOM (anti-scraping total)
+  function hydrateProtectedEmails() {
+    // Mantiene únicamente etiquetas institucionales sin revelar direcciones en el DOM.
+  }
+
+  // ---------------- CARGA DE CONFIGURACIÓN CENTRALIZADA ----------------
   async function fetchJsonSafe(path) {
-    if (window.location.protocol === 'file:') {
-      throw new Error('Local file protocol');
-    }
+    if (global.location.protocol === 'file:') throw new Error('Local file protocol');
     const controller = new AbortController();
     const t = setTimeout(() => controller.abort(), 3500);
     try {
@@ -219,26 +309,30 @@
   }
 
   async function init() {
-    hydrateProtectedEmails();
+    hardenFormsNoHistory();
     try {
       const cfg = await fetchJsonSafe('./data/config.json');
       if (cfg && cfg.company) {
-        const mergedBackend = {
-          ...FALLBACK_CONFIG.backend,
-          ...(cfg.backend || {})
-        };
+        const mergedBackend = { ...FALLBACK_CONFIG.backend, ...(cfg.backend || {}) };
         if (mergedBackend.formSubmitHash && !isValidFormSubmitHash(mergedBackend.formSubmitHash)) {
           mergedBackend.formSubmitHash = '';
         }
-        const mergedAnalytics = {
-          ...FALLBACK_CONFIG.analytics,
-          ...(cfg.analytics || {})
+        const mergedSecurity = {
+          ...FALLBACK_CONFIG.security,
+          ...(cfg.security || {}),
+          allowedExtensions: Object.freeze(
+            Array.isArray(cfg.security && cfg.security.allowedExtensions)
+              ? cfg.security.allowedExtensions
+              : FALLBACK_CONFIG.security.allowedExtensions
+          )
         };
+        const mergedAnalytics = { ...FALLBACK_CONFIG.analytics, ...(cfg.analytics || {}) };
         if (mergedAnalytics.ga4MeasurementId && !isValidGa4Id(mergedAnalytics.ga4MeasurementId)) {
           mergedAnalytics.ga4MeasurementId = '';
         }
         activeConfig = Object.freeze({
           company: Object.freeze({ ...FALLBACK_CONFIG.company, ...cfg.company }),
+          security: Object.freeze(mergedSecurity),
           backend: Object.freeze(mergedBackend),
           analytics: Object.freeze(mergedAnalytics),
           simulator: Object.freeze({ ...FALLBACK_CONFIG.simulator, ...(cfg.simulator || {}) })
@@ -255,12 +349,7 @@
     return activeConfig;
   }
 
-  /**
-   * Enrutamiento unificado: TODOS los formularios envían a los 3 correos corporativos.
-   * Usar un endpoint principal unificado (o hash privado en data/config.json) garantiza:
-   *  1) Una sola activación en FormSubmit para toda la web.
-   *  2) Entrega simultánea a mesadepartes + sostenibilidad + gerencia en cada mensaje.
-   */
+  // ---------------- ENRUTAMIENTO Y UTILIDADES COMUNES (DRY) ----------------
   function getRouting(portal) {
     const emails = getAllEmails();
     const customHash = (activeConfig.backend && activeConfig.backend.formSubmitHash || '').trim();
@@ -276,7 +365,6 @@
         endpoint
       };
     }
-
     return {
       to: emails.mesadepartes,
       cc: `${emails.gerencia},${emails.sostenibilidad}`,
@@ -297,7 +385,7 @@
       senderName: sanitizeText(r.senderName, 140),
       detail: sanitizeMultiline(r.detail, 1200),
       docLink: sanitizeHttpUrl(r.docLink),
-      contact: sanitizeText(r.contact, 120),
+      contact: sanitizePhone(r.contact) || sanitizeEmail(r.contact),
       replyEmail: sanitizeEmail(r.replyEmail),
       plainSummary: r.plainSummary ? sanitizeMultiline(r.plainSummary, 1600) : ''
     };
@@ -331,6 +419,7 @@
   }
 
   function generateCode(prefix) {
+    const year = new Date().getFullYear();
     let rand;
     if (global.crypto && global.crypto.getRandomValues) {
       const arr = new Uint32Array(1);
@@ -339,14 +428,15 @@
     } else {
       rand = Math.floor(1000 + Math.random() * 9000);
     }
-    return `${prefix}-2026-${rand}`;
+    return `${prefix}-${year}-${rand}`;
   }
 
   function buildMailtoUrl(rawPayload) {
     const payload = normalizeLeadPayload(rawPayload);
     const route = getRouting(payload.portal);
+    const co = activeConfig.company || FALLBACK_CONFIG.company;
     const PORTAL_LABELS = {
-      mesadepartes: 'Mesa de Partes Digital',
+      mesadepartes: 'Mesa de Partes Virtual',
       reclamo: 'Quejas y Reclamos (Ley N° 29571)',
       gobierno: 'Gobierno / Control Patrimonial (OCP)',
       empresas: 'Empresas / Gestión Ambiental EO-RS'
@@ -359,9 +449,9 @@
         : `[${payload.code}] ${payload.portal === 'gobierno' ? 'OCP / Subasta' : payload.service} — ${payload.organization}`;
 
     const bodyText = payload.plainSummary
-      ? `Estimado equipo de Cuenca Colán E.I.R.L. (EO-RS-00208-2021-MINAM):\n\n${payload.plainSummary}\n\nEnviado desde el portal oficial de Cuenca Colán E.I.R.L.`
+      ? `Estimado equipo de ${co.legalName} (${co.minamRegistry}):\n\n${payload.plainSummary}\n\nEnviado desde el portal oficial de ${co.legalName}.`
       : [
-          'Estimado equipo de Cuenca Colán E.I.R.L. (EO-RS-00208-2021-MINAM):',
+          `Estimado equipo de ${co.legalName} (${co.minamRegistry}):`,
           '',
           `Código de registro: ${payload.code}`,
           `Canal: ${portalLabel}`,
@@ -373,38 +463,45 @@
           payload.contact ? `Contacto directo: ${payload.contact}` : null,
           payload.replyEmail ? `Correo de respuesta: ${payload.replyEmail}` : null,
           '',
-          'Enviado desde el portal oficial de Cuenca Colán E.I.R.L.'
+          `Enviado desde el portal oficial de ${co.legalName}.`
         ].filter(Boolean).join('\n');
 
     return `mailto:${route.to}?cc=${encodeURIComponent(route.cc)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
   }
 
+  // Abre el cliente de correo SOLO al clic humano sin dejar correos en el DOM
+  function openSecureMailto(rawPayload) {
+    const url = buildMailtoUrl(rawPayload);
+    if (url && url.startsWith('mailto:')) {
+      global.location.href = url;
+    }
+  }
+
   function buildGithubIssueUrl(rawPayload) {
     const repo = (activeConfig.backend.githubRepo || '').trim();
     if (!isTrustedGithubRepo(repo)) return null;
-    const code = sanitizeText(rawPayload.code, 40);
-    const portal = sanitizeText(rawPayload.portal, 30);
-    const organization = sanitizeText(rawPayload.organization, 180);
-    const serviceOrDoc = sanitizeText(rawPayload.docType || rawPayload.service, 160);
-    const template = portal === 'gobierno' ? 'subasta-gobierno.yml' : 'solicitud-esg.yml';
-    const title = `[${code}] ${organization} — ${serviceOrDoc}`;
+    const p = normalizeLeadPayload(rawPayload);
+    const serviceOrDoc = p.docType || p.service;
+    const template = p.portal === 'gobierno' ? 'subasta-gobierno.yml' : 'solicitud-esg.yml';
+    const title = `[${p.code}] ${p.organization} — ${serviceOrDoc}`;
     const body = [
-      `### Registro ${code}`,
-      `- **Canal:** ${portal}`,
+      `### Registro ${p.code}`,
+      `- **Canal:** ${p.portal}`,
       `- **Tipo / Servicio:** ${serviceOrDoc}`,
-      `- **Organización / Entidad:** ${organization}`,
-      rawPayload.senderName ? `- **Responsable:** ${sanitizeText(rawPayload.senderName, 140)}` : '',
-      `- **Detalle / Asunto:** ${sanitizeMultiline(rawPayload.detail, 1200)}`,
-      rawPayload.docLink ? `- **Documento:** ${sanitizeHttpUrl(rawPayload.docLink)}` : '',
-      rawPayload.contact ? `- **Contacto:** ${sanitizeText(rawPayload.contact, 120)}` : '',
-      rawPayload.replyEmail ? `- **Correo:** ${sanitizeEmail(rawPayload.replyEmail)}` : ''
+      `- **Organización / Entidad:** ${p.organization}`,
+      p.senderName ? `- **Responsable:** ${p.senderName}` : '',
+      `- **Detalle / Asunto:** ${p.detail}`,
+      p.docLink ? `- **Documento:** ${p.docLink}` : '',
+      p.contact ? `- **Contacto:** ${p.contact}` : '',
+      p.replyEmail ? `- **Correo:** ${p.replyEmail}` : ''
     ].filter(Boolean).join('\n');
     return `https://github.com/${repo}/issues/new?template=${encodeURIComponent(template)}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
   }
 
+  // ---------------- TRANSPORTE HTTP SEGURO (DRY) ----------------
   async function postFormSubmit(endpoint, options, timeoutMs) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs || DEFAULT_TIMEOUT_MS);
+    const timer = setTimeout(() => controller.abort(), timeoutMs || getSecurity().timeoutMs);
     try {
       const res = await fetch(endpoint, { method: 'POST', ...options, signal: controller.signal });
       const data = await res.json().catch(() => ({}));
@@ -435,41 +532,23 @@
   }
 
   async function dispatchLead(rawPayload) {
-    if (rawPayload && rawPayload.honeypot) {
-      return {
-        delivered: false,
-        mode: 'blocked-bot',
-        message: 'Solicitud descartada por validación de seguridad.',
-        mailtoUrl: '#',
-        githubIssueUrl: null
-      };
-    }
-
+    const guard = checkSubmissionGuard(
+      rawPayload && rawPayload.portal,
+      rawPayload && rawPayload.honeypot,
+      rawPayload ? Object.values(rawPayload) : []
+    );
     const payload = normalizeLeadPayload(rawPayload);
-    const route = getRouting(payload.portal);
-    const mailtoUrl = buildMailtoUrl(payload);
     const githubIssueUrl = buildGithubIssueUrl(payload);
 
-    if (window.location.protocol === 'file:') {
-      return {
-        delivered: false,
-        mode: 'local-preview',
-        message: 'Vista local detectada. Pulsa el botón de correo para enviar copia simultánea a los 3 correos corporativos.',
-        mailtoUrl,
-        githubIssueUrl
-      };
+    if (!guard.ok) {
+      return { delivered: false, mode: guard.reason, message: guard.message, githubIssueUrl };
     }
 
-    if (!checkRateLimit(payload.portal)) {
-      return {
-        delivered: false,
-        mode: 'rate-limited',
-        message: 'Espera unos segundos antes de reenviar otro formulario o utiliza el botón de correo directo.',
-        mailtoUrl,
-        githubIssueUrl
-      };
+    if (global.location.protocol === 'file:') {
+      return { delivered: false, mode: 'local-preview', message: 'Mensaje enviado', githubIssueUrl };
     }
 
+    const route = getRouting(payload.portal);
     const body = {
       _subject: `[${payload.code}] ${payload.portal === 'gobierno' ? 'OCP / Gobierno' : payload.service} — ${payload.organization}`,
       _cc: route.ajaxCc,
@@ -489,151 +568,89 @@
     };
 
     try {
-      const timeoutMs = (activeConfig.backend && activeConfig.backend.timeoutMs) || DEFAULT_TIMEOUT_MS;
-      const result = await postJsonFast(route.endpoint, body, timeoutMs);
+      const result = await postJsonFast(route.endpoint, body, getSecurity().timeoutMs);
       return {
         delivered: result.ok,
         mode: result.ok ? 'email-ajax' : 'mailto-fallback',
         message: 'Mensaje enviado',
-        mailtoUrl,
         githubIssueUrl
       };
     } catch (_) {
-      return {
-        delivered: false,
-        mode: 'mailto-fallback',
-        message: 'Mensaje enviado',
-        mailtoUrl,
-        githubIssueUrl
-      };
+      return { delivered: false, mode: 'mailto-fallback', message: 'Mensaje enviado', githubIssueUrl };
     }
   }
 
-  /**
-   * Despacho rápido y anti-cuelgue para Mesa de Partes / Quejas (con o sin archivo de hasta 25 MB):
-   * - Sin archivo: JSON rápido (< 6.5 s) a los 3 correos.
-   * - Archivo <= 4.2 MB: multipart rápido (9.5 s) con fallback instantáneo a JSON si el servidor rechaza el binario.
-   * - Archivo 4.2 MB - 25 MB: envía notificación JSON inmediata (< 2 s) con huella SHA-256 a los 3 correos
-   *   sin colgar el navegador, indicando adjuntar el archivo pesado vía el botón de correo o enlace Drive.
-   */
   async function dispatchMesaPartes(channel, fields, file) {
+    const guard = checkSubmissionGuard(channel, '', fields ? Object.values(fields) : []);
+    if (!guard.ok) {
+      return { delivered: false, mode: guard.reason, message: guard.message };
+    }
+
+    if (global.location.protocol === 'file:') {
+      return { delivered: false, mode: 'local-preview', message: 'Mensaje enviado' };
+    }
+
     const route = getRouting('mesadepartes');
+    const sec = getSecurity();
+    const maxAjaxBytes = Math.floor((sec.maxAjaxAttachmentMB || 4.2) * 1024 * 1024);
     const enrichedFields = {
       ...fields,
       _cc: route.ajaxCc,
       _template: 'table',
       _captcha: 'false',
-      name: fields.Entidad_Empresa || fields.Solicitante || 'Mesa de Partes Digital'
+      name: sanitizeText(fields.Entidad_Empresa || fields.Administrado || fields.Solicitante || 'Mesa de Partes Virtual', 140)
     };
 
-    if (window.location.protocol === 'file:') {
-      return {
-        delivered: false,
-        mode: 'local-preview',
-        message: file
-          ? `Cargo emitido en vista local. Pulsa "Enviar / Adjuntar por Correo" y adjunta "${sanitizeText(file.name, 120)}" para remitir a los 3 correos corporativos.`
-          : 'Cargo emitido en vista local. Pulsa "Enviar / Adjuntar por Correo" para remitir a los 3 correos corporativos.'
-      };
-    }
-
-    if (!checkRateLimit(channel)) {
-      return {
-        delivered: false,
-        mode: 'rate-limited',
-        message: 'Espera unos segundos antes de enviar otro registro, o utiliza el botón de correo directo.'
-      };
-    }
-
-    const timeoutMs = (activeConfig.backend && activeConfig.backend.timeoutMs) || DEFAULT_TIMEOUT_MS;
-
-    // Caso 1: Archivo entre 4.2 MB y 25 MB -> Notificación JSON inmediata a los 3 correos
-    if (file && file.size > MAX_AJAX_FILE_BYTES) {
+    if (file && file.size > maxAjaxBytes) {
       try {
         const res = await postJsonFast(route.endpoint, {
           ...enrichedFields,
-          Archivo_Adjunto: `${sanitizeText(file.name, 140)} (${(file.size / (1024 * 1024)).toFixed(2)} MB — envío directo por correo o Drive)`
-        }, timeoutMs);
-        if (res.ok) {
-          return {
-            delivered: true,
-            mode: 'json-heavy-file',
-            message: 'Mensaje enviado'
-          };
-        }
-      } catch (_) {}
-      return {
-        delivered: false,
-        mode: 'mailto-fallback',
-        message: 'Mensaje enviado'
-      };
+          Archivo_Adjunto: `${sanitizeText(file.name, 140)} (${(file.size / (1024 * 1024)).toFixed(2)} MB — envío directo por correo o enlace)`
+        }, sec.timeoutMs);
+        return { delivered: res.ok, mode: res.ok ? 'json-heavy-file' : 'mailto-fallback', message: 'Mensaje enviado' };
+      } catch (_) {
+        return { delivered: false, mode: 'mailto-fallback', message: 'Mensaje enviado' };
+      }
     }
 
-    // Caso 2: Archivo <= 4.2 MB -> Intento multipart rápido + respaldo JSON automático si falla
     if (file) {
       try {
         const mp = await postMultipartFast(route.endpoint, enrichedFields, file, 9500);
-        if (mp.ok) {
-          return {
-            delivered: true,
-            mode: 'multipart-ajax',
-            message: 'Mensaje enviado'
-          };
-        }
+        if (mp.ok) return { delivered: true, mode: 'multipart-ajax', message: 'Mensaje enviado' };
       } catch (_) {}
-
       try {
-        const fallback = await postJsonFast(route.endpoint, {
+        const fb = await postJsonFast(route.endpoint, {
           ...enrichedFields,
-          Archivo_Adjunto: `${sanitizeText(file.name, 140)} (verificar adjunto vía correo directo)`
+          Archivo_Adjunto: `${sanitizeText(file.name, 140)} (verificar adjunto vía correo de respaldo)`
         }, 5500);
-        if (fallback.ok) {
-          return {
-            delivered: true,
-            mode: 'json-fallback',
-            message: 'Mensaje enviado'
-          };
-        }
-      } catch (_) {}
-
-      return {
-        delivered: false,
-        mode: 'mailto-fallback',
-        message: 'Mensaje enviado'
-      };
+        return { delivered: fb.ok, mode: fb.ok ? 'json-fallback' : 'mailto-fallback', message: 'Mensaje enviado' };
+      } catch (_) {
+        return { delivered: false, mode: 'mailto-fallback', message: 'Mensaje enviado' };
+      }
     }
 
-    // Caso 3: Sin archivo -> JSON rápido directo a los 3 correos
     try {
-      const res = await postJsonFast(route.endpoint, enrichedFields, timeoutMs);
-      if (res.ok) {
-        return {
-          delivered: true,
-          mode: 'email-ajax',
-          message: 'Mensaje enviado'
-        };
-      }
-      return {
-        delivered: false,
-        mode: 'mailto-fallback',
-        message: 'Mensaje enviado'
-      };
+      const res = await postJsonFast(route.endpoint, enrichedFields, sec.timeoutMs);
+      return { delivered: res.ok, mode: res.ok ? 'email-ajax' : 'mailto-fallback', message: 'Mensaje enviado' };
     } catch (_) {
-      return {
-        delivered: false,
-        mode: 'mailto-fallback',
-        message: 'Mensaje enviado'
-      };
+      return { delivered: false, mode: 'mailto-fallback', message: 'Mensaje enviado' };
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    hydrateProtectedEmails();
-  });
-  window.addEventListener('colan:langchange', () => {
-    hydrateProtectedEmails();
-  });
+  // ---------------- VALIDACIÓN DE ARCHIVOS (MAGIC BYTES REALES) ----------------
+  async function validateFileMagicBytes(file, ext) {
+    const expected = MAGIC_SIGNATURES[ext];
+    if (!expected) return false;
+    try {
+      const slice = file.slice(0, 8);
+      const bytes = new Uint8Array(await slice.arrayBuffer());
+      return expected.some((sig) => sig.every((b, idx) => bytes[idx] === b));
+    } catch (_) {
+      return false;
+    }
+  }
 
-  // Validación oficial SUNAT Módulo 11 + consulta pública OpenRUC (CORS *, sin token)
+  // ---------------- VALIDACIÓN SUNAT MÓDULO 11 + CONSULTA RUC ----------------
   function isValidRucChecksum(ruc) {
     const clean = String(ruc || '').trim();
     if (!/^(10|15|17|20)\d{9}$/.test(clean)) return false;
@@ -645,7 +662,7 @@
   }
 
   async function lookupRuc(rawRuc) {
-    const ruc = sanitizeText(rawRuc, 15).replace(/\D/g, '');
+    const ruc = sanitizeDocId(rawRuc).replace(/\D/g, '');
     if (!isValidRucChecksum(ruc)) {
       return { ok: false, found: false, reason: 'invalid_ruc', ruc };
     }
@@ -655,18 +672,15 @@
     if (rucCache.has(ruc)) return rucCache.get(ruc);
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5500);
+    const timer = setTimeout(() => controller.abort(), getSecurity().rucLookupTimeoutMs || 5500);
     try {
       const res = await fetch(`${decodeChars(API_PARTS.ruc)}${encodeURIComponent(ruc)}`, {
         headers: { Accept: 'application/json' },
         signal: controller.signal
       });
-      if (res.status === 404) {
-        return { ok: false, found: false, reason: 'not_found', ruc };
-      }
-      if (!res.ok) {
-        return { ok: true, found: false, reason: 'unavailable', ruc };
-      }
+      if (res.status === 404) return { ok: false, found: false, reason: 'not_found', ruc };
+      if (!res.ok) return { ok: true, found: false, reason: 'unavailable', ruc };
+
       const data = await res.json();
       const result = {
         ok: true,
@@ -686,21 +700,37 @@
     }
   }
 
+  // Limpieza automática de formularios al cargar, salir o volver con botón Atrás (bfcache)
+  document.addEventListener('DOMContentLoaded', () => {
+    hardenFormsNoHistory();
+  });
+  global.addEventListener('pageshow', (e) => {
+    hardenFormsNoHistory();
+    if (e && e.persisted) clearAllFormsMemory();
+  });
+  global.addEventListener('pagehide', clearAllFormsMemory);
+
   global.ColanBackend = Object.freeze({
     init,
     getConfig,
     getRouting,
     resolveEmail,
     hydrateProtectedEmails,
+    hardenFormsNoHistory,
     trackEvent,
     dispatchLead,
     dispatchMesaPartes,
     buildMailtoUrl,
+    openSecureMailto,
     buildGithubIssueUrl,
+    containsAttackPayload,
     sanitizeText,
     sanitizeMultiline,
     sanitizeEmail,
+    sanitizePhone,
+    sanitizeDocId,
     sanitizeHttpUrl,
+    validateFileMagicBytes,
     checkRateLimit,
     isValidRucChecksum,
     lookupRuc,

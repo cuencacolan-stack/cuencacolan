@@ -12,9 +12,11 @@
     empService: 'Campaña ESG y Valorización Amazónica (100% Deducible)',
     empPrefix: 'ESG',
     empLastSummary: '',
+    empLastPayload: null,
     gobService: 'Subasta Pública / Restringida de Vehículos y Maquinaria (Chatarra)',
     gobKey: 'vehiculos',
     gobLastSummary: '',
+    gobLastPayload: null,
     simBudget: 10000,
     videoPaused: false
   };
@@ -637,12 +639,17 @@
     submitBtn.disabled = true;
     submitBtn.textContent = isEnglish() ? 'Sending...' : 'Enviando...';
 
+    if (prefix === 'emp') state.empLastPayload = payload;
+    else state.gobLastPayload = payload;
+
     document.getElementById(`${prefix}-res-code`).textContent = payload.code;
     document.getElementById(`${prefix}-res-service`).textContent = payload.service;
     document.getElementById(prefix === 'emp' ? 'emp-res-company' : 'gob-res-entity').textContent = orgLabel;
-    document.getElementById(`${prefix}-mailto`).href = window.ColanBackend.buildMailtoUrl(payload);
 
-    document.getElementById(`${prefix}-step-2`).classList.add('hidden');
+    // Limpiar el formulario inmediatamente para no retener datos históricos en pantalla
+    const formEl = document.getElementById(`${prefix}-step-2`);
+    if (formEl) formEl.reset();
+    formEl.classList.add('hidden');
     document.getElementById(`${prefix}-step-3`).classList.remove('hidden');
 
     const dispatchText = document.getElementById(`${prefix}-dispatch-text`);
@@ -652,7 +659,6 @@
       window.ColanBackend.trackEvent('generate_lead', { portal: payload.portal, service: payload.service });
       const result = await window.ColanBackend.dispatchLead(payload);
       dispatchText.textContent = result.message;
-      document.getElementById(`${prefix}-mailto`).href = result.mailtoUrl;
 
       const ghBtn = document.getElementById(`${prefix}-gh-issue`);
       ghBtn.classList.toggle('hidden', !result.githubIssueUrl);
@@ -661,23 +667,43 @@
       dispatchText.textContent = 'Mensaje enviado';
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `${isEnglish() ? submitLabelEn : submitLabelEs} <span aria-hidden="true">→</span>`;
+      submitBtn.textContent = `${isEnglish() ? submitLabelEn : submitLabelEs} →`;
     }
   }
 
+  window.openLastMailto = function (type) {
+    const payload = type === 'emp' ? state.empLastPayload : state.gobLastPayload;
+    if (payload) window.ColanBackend.openSecureMailto(payload);
+  };
+
   window.submitEmpForm = function (event) {
     event.preventDefault();
+    const b = window.ColanBackend;
     const honey = document.getElementById('emp-honey');
     if (honey && honey.value) return;
 
-    const company = document.getElementById('emp-company').value.trim();
-    const senderName = document.getElementById('emp-sender').value.trim();
-    const rawDetail = document.getElementById('emp-detail').value.trim();
-    const phone = document.getElementById('emp-phone').value.trim();
-    const replyEmail = document.getElementById('emp-email').value.trim();
-    if (!company || !senderName || !replyEmail) return;
+    const rawCompany = document.getElementById('emp-company').value;
+    const rawSender = document.getElementById('emp-sender').value;
+    const rawDetail = document.getElementById('emp-detail').value;
+    const rawPhone = document.getElementById('emp-phone').value;
+    const rawEmail = document.getElementById('emp-email').value;
 
-    const code = window.ColanBackend.generateCode(state.empPrefix || 'ESG');
+    if ([rawCompany, rawSender, rawDetail, rawPhone, rawEmail].some((v) => b.containsAttackPayload(v))) {
+      b.showToast('Se detectaron caracteres o código no permitido.');
+      return;
+    }
+
+    const company = b.sanitizeText(rawCompany, 160);
+    const senderName = b.sanitizeText(rawSender, 140);
+    const cleanDetail = b.sanitizeText(rawDetail, 260);
+    const phone = b.sanitizePhone(rawPhone);
+    const replyEmail = b.sanitizeEmail(rawEmail);
+    if (!company || !senderName || !replyEmail) {
+      b.showToast('Verifica los campos obligatorios y el correo corporativo.');
+      return;
+    }
+
+    const code = b.generateCode(state.empPrefix || 'ESG');
     const formattedPhone = phone ? (phone.startsWith('+') ? phone : `+51 ${phone}`) : '';
 
     state.empLastSummary = [
@@ -687,7 +713,7 @@
       `Responsable: ${senderName}`,
       `Correo: ${replyEmail}`,
       formattedPhone ? `Teléfono: ${formattedPhone}` : null,
-      rawDetail ? `Mensaje: ${rawDetail}` : null
+      cleanDetail ? `Mensaje: ${cleanDetail}` : null
     ].filter(Boolean).join('\n');
 
     return runIntakeSubmit({
@@ -698,12 +724,12 @@
         service: state.empService,
         organization: company,
         senderName,
-        detail: rawDetail || 'Solicitud de propuesta técnico-económica',
+        detail: cleanDetail || 'Solicitud de propuesta técnico-económica',
         contact: formattedPhone || replyEmail,
         replyEmail,
         honeypot: ''
       },
-      orgLabel: rawDetail ? `${company} — ${senderName} (${rawDetail})` : `${company} — ${senderName}`,
+      orgLabel: cleanDetail ? `${company} — ${senderName} (${cleanDetail})` : `${company} — ${senderName}`,
       submitLabelEs: 'Solicitar Propuesta',
       submitLabelEn: 'Request Proposal'
     });
@@ -732,23 +758,39 @@
 
   window.submitGobForm = function (event) {
     event.preventDefault();
+    const b = window.ColanBackend;
     const honey = document.getElementById('gob-honey');
     if (honey && honey.value) return;
 
-    const entity = document.getElementById('gob-entity').value.trim();
-    const senderName = document.getElementById('gob-sender').value.trim();
-    const rawDetail = document.getElementById('gob-detail').value.trim();
-    const contact = document.getElementById('gob-contact').value.trim();
-    if (!entity || !senderName || !contact) return;
+    const rawEntity = document.getElementById('gob-entity').value;
+    const rawSender = document.getElementById('gob-sender').value;
+    const rawDetail = document.getElementById('gob-detail').value;
+    const rawContact = document.getElementById('gob-contact').value;
 
-    const code = window.ColanBackend.generateCode('OCP');
+    if ([rawEntity, rawSender, rawDetail, rawContact].some((v) => b.containsAttackPayload(v))) {
+      b.showToast('Se detectaron caracteres o código no permitido.');
+      return;
+    }
+
+    const entity = b.sanitizeText(rawEntity, 180);
+    const senderName = b.sanitizeText(rawSender, 140);
+    const cleanDetail = b.sanitizeText(rawDetail, 260);
+    const contactEmail = b.sanitizeEmail(rawContact);
+    const contactPhone = b.sanitizePhone(rawContact);
+    const contact = contactEmail || contactPhone;
+    if (!entity || !senderName || !contact) {
+      b.showToast('Verifica los campos obligatorios y el correo o celular.');
+      return;
+    }
+
+    const code = b.generateCode('OCP');
 
     state.gobLastSummary = [
       `Código OCP: ${code}`,
       `Modalidad: ${state.gobService}`,
       `Entidad: ${entity}`,
       `Responsable: ${senderName}`,
-      rawDetail ? `Detalle: ${rawDetail}` : null,
+      cleanDetail ? `Detalle: ${cleanDetail}` : null,
       `Contacto: ${contact}`
     ].filter(Boolean).join('\n');
 
@@ -760,12 +802,12 @@
         service: state.gobService,
         organization: entity,
         senderName,
-        detail: rawDetail || 'Solicitud de carpeta legal EO-RS',
+        detail: cleanDetail || 'Solicitud de carpeta legal EO-RS',
         contact,
-        replyEmail: contact.includes('@') ? contact : '',
+        replyEmail: contactEmail,
         honeypot: ''
       },
-      orgLabel: rawDetail ? `${entity} — ${senderName} (${rawDetail})` : `${entity} — ${senderName}`,
+      orgLabel: cleanDetail ? `${entity} — ${senderName} (${cleanDetail})` : `${entity} — ${senderName}`,
       submitLabelEs: 'Solicitar Carpeta EO-RS',
       submitLabelEn: 'Request EO-RS Folder'
     });
