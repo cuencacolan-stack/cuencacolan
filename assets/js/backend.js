@@ -15,6 +15,14 @@
     try { global.top.location = global.self.location; } catch (_) {}
   }
 
+  // URLs limpias: oculta "index.html" y ".html" de la barra de direcciones
+  if (global.location.protocol !== 'file:' && global.history && global.history.replaceState) {
+    const cleanPath = global.location.pathname.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+    if (cleanPath !== global.location.pathname) {
+      global.history.replaceState(null, '', cleanPath + global.location.search + global.location.hash);
+    }
+  }
+
   const PAGE_LOAD_TS = Date.now();
   const lastDispatchByChannel = Object.create(null);
   const rucCache = new Map();

@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Sistema Bilingüe Nativo ES / EN — Cuenca Colán E.I.R.L. (EO-RS-00208-2021-MINAM)
  * - Guarda preferencia en localStorage y soporta ?lang=en en la URL.
- * - Traduce instantáneamente tanto index.html como mesa-de-partes.html y los módulos JS.
+ * - Traduce instantáneamente tanto la portada como Mesa de Partes y los módulos JS.
  */
 (function (global) {
   'use strict';
@@ -359,7 +359,7 @@
     });
 
     // Keep Mesa de Partes links synced with current language
-    document.querySelectorAll('a[href^="./mesa-de-partes.html"]').forEach((link) => {
+    document.querySelectorAll('a[href^="./mesa-de-partes"]').forEach((link) => {
       const base = link.getAttribute('href').split('#')[0];
       const [path, qs] = base.split('?');
       const params = new URLSearchParams(qs || '');
