@@ -15,8 +15,14 @@
   <script>
     (function () {
       var p = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-      if (p === '/mesa-de-partes' || p === '/mesa-de-partes.html') {
-        window.location.replace('/mesa-de-partes' + window.location.search + window.location.hash);
+      var routes = {
+        '/mesa-de-partes': '/mesa-de-partes',
+        '/mesa-de-partes.html': '/mesa-de-partes',
+        '/servicios': '/#emp-beneficios',
+        '/publicaciones': '/'
+      };
+      if (routes[p]) {
+        window.location.replace(routes[p] + window.location.search + window.location.hash);
       }
     })();
   </script>
