@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -10,40 +10,87 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https://assets.mixkit.co; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formsubmit.co mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests;" />
   <meta name="theme-color" content="#ffffff" />
+  <meta name="geo.region" content="PE-AMA" />
+  <meta name="geo.placename" content="Amazonas, Perú" />
   <link rel="canonical" href="https://www.cuencacolan.pe/" />
+  <link rel="alternate" hreflang="es-PE" href="https://www.cuencacolan.pe/" />
+  <link rel="alternate" hreflang="en" href="https://www.cuencacolan.pe/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://www.cuencacolan.pe/" />
+  <link rel="alternate" type="text/plain" href="https://www.cuencacolan.pe/llms.txt" title="LLM & GEO Context" />
   <link rel="icon" type="image/png" href="./assets/img/logo-encabezado.png" />
 
   <!-- Open Graph & Social SEO -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.cuencacolan.pe/" />
   <meta property="og:locale" content="es_PE" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:site_name" content="Cuenca Colán E.I.R.L." />
   <meta property="og:title" content="Cuenca Colán | EO-RS MINAM · Reciclaje de Chatarra, Proyectos ESG Deducibles y Subastas Estatales" />
-  <meta property="og:description" content="Operador ambiental MINAM: reciclaje de chatarra y campañas ESG deducibles ante SUNAT, compra de chatarra del Estado con pago previo, retiro gratuito de RAEE, lodos PTAP/PTAR y aceite vegetal usado." />
+  <meta property="og:description" content="Operador ambiental MINAM (EO-RS-00208-2021-MINAM/VMGA/DGRS): reciclaje de chatarra y campañas ESG deducibles del IR, compra de chatarra y vehículos del Estado con abono previo, retiro gratuito de RAEE, lodos y AVU." />
+  <meta property="og:image" content="https://www.cuencacolan.pe/assets/video/hero-empresas-poster.jpg" />
+  <meta property="og:image:alt" content="Cuenca Colán E.I.R.L. — Operador Ambiental EO-RS MINAM en la Amazonía del Perú" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Cuenca Colán | Operador Ambiental MINAM (EO-RS) en Perú" />
-  <meta name="twitter:description" content="Reciclaje de chatarra, proyectos ESG deducibles ante SUNAT, subastas del Estado, retiro gratuito de RAEE y gestión de residuos con certificado MINAM." />
+  <meta name="twitter:description" content="Reciclaje de chatarra, proyectos ESG deducibles del IR, subastas del Estado con abono previo, retiro gratuito de RAEE y gestión de residuos con respaldo MINAM." />
+  <meta name="twitter:image" content="https://www.cuencacolan.pe/assets/video/hero-empresas-poster.jpg" />
 
-  <!-- Datos Estructurados SEO (JSON-LD: Empresa Ambiental + Catálogo de Servicios + Preguntas Frecuentes) -->
+  <!-- Datos Estructurados SEO & GEO (Knowledge Graph: Entidad EO-RS + Catálogo de 6 Servicios + 10 FAQs Empresas y Gobierno) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "LocalBusiness"],
+        "@id": "https://www.cuencacolan.pe/#organization",
         "name": "Cuenca Colán E.I.R.L.",
-        "alternateName": "CCOL Operador Ambiental MINAM",
+        "legalName": "Cuenca Colán E.I.R.L.",
+        "alternateName": "CCOL Operador Ambiental EO-RS MINAM",
         "taxID": "20607829749",
+        "foundingDate": "2021",
         "url": "https://www.cuencacolan.pe/",
-        "areaServed": {
-          "@type": "Country",
-          "name": "Perú"
-        },
+        "logo": "https://www.cuencacolan.pe/assets/img/logo-encabezado.png",
+        "image": "https://www.cuencacolan.pe/assets/video/hero-empresas-poster.jpg",
+        "description": "Empresa Operadora de Residuos Sólidos autorizada por el MINAM (EO-RS-00208-2021-MINAM/VMGA/DGRS, vigencia indeterminada) especializada en reciclaje de chatarra, campañas ESG deducibles del Impuesto a la Renta, compra de vehículos y chatarra del Estado con abono previo, retiro gratuito de RAEE, lodos no peligrosos, aceite vegetal usado y contingencias viales 24/7.",
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Amazonas" },
+          { "@type": "Country", "name": "Perú" }
+        ],
         "address": {
           "@type": "PostalAddress",
           "addressRegion": "Amazonas",
           "addressCountry": "PE"
         },
-        "description": "Empresa Operadora de Residuos Sólidos (EO-RS-00208-2021-MINAM) especializada en reciclaje de chatarra, campañas ESG deducibles ante SUNAT, compra de chatarra y vehículos del Estado, donación de bienes RAEE, evacuación de lodos no peligrosos, aceite vegetal usado y atención de contingencias viales 24/7.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Registro Autoritativo de Empresa Operadora de Residuos Sólidos (EO-RS)",
+          "credentialCategory": "Autorización Ambiental Indeterminada",
+          "identifier": "EO-RS-00208-2021-MINAM/VMGA/DGRS",
+          "recognizedBy": {
+            "@type": "GovernmentOrganization",
+            "name": "Ministerio del Ambiente del Perú (MINAM)"
+          }
+        },
+        "knowsAbout": [
+          "Gestión integral de residuos sólidos (D.L. N° 1278)",
+          "Valorización siderúrgica de chatarra metálica",
+          "Proyectos ESG deducibles del Impuesto a la Renta (Art. 37 LIR)",
+          "Subastas públicas y restringidas de bienes muebles estatales (Directiva N° 0006-2021-EF/54.01)",
+          "Donación y manejo de RAEE (Directiva N° 001-2020-EF/54.01 y Cuadro 05 MINAM)",
+          "Declaración SIGERSOL y trazabilidad OEFA",
+          "Huella de Carbono Perú (MINAM) y reportes SMV / NIIF S1-S2"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios Ambientales EO-RS MINAM",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Campañas ESG y Valorización de Chatarra en la Amazonía (100% Deducible IR)", "serviceType": "Gestión Ambiental B2B", "areaServed": "Perú" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Atención de Contingencias Viales y Salvataje 24/7 (Eje Belaúnde Terry)", "serviceType": "Emergencias Ambientales y Bioseguridad SENASA", "areaServed": "Amazonas, Perú" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Evacuación y Disposición Final de Lodos No Peligrosos (Cuadro 06 MINAM)", "serviceType": "Limpieza PTAP, PTAR y Biodigestores", "areaServed": "Amazonas, Perú" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Recolección de Aceite Vegetal Usado (AVU)", "serviceType": "Valorización de Residuos No Peligrosos", "areaServed": "Amazonas, Perú" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Compra de Vehículos, Maquinaria y Chatarra del Estado (Subasta OCP con Abono Previo 100% CUT)", "serviceType": "Disposición Final Patrimonial DGA-MEF", "areaServed": "Perú" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retiro y Transporte Formal de Bienes RAEE en Donación sin Pago (Cuadro 05 MINAM)", "serviceType": "Manejo de RAEE Estatal Dir. 001-2020-EF/54.01", "areaServed": "Perú" } }
+          ]
+        },
         "contactPoint": [
           {
             "@type": "ContactPoint",
@@ -60,38 +107,79 @@
         ]
       },
       {
+        "@type": "WebSite",
+        "@id": "https://www.cuencacolan.pe/#website",
+        "url": "https://www.cuencacolan.pe/",
+        "name": "Cuenca Colán E.I.R.L. — Operador Ambiental EO-RS MINAM",
+        "inLanguage": ["es-PE", "en"],
+        "publisher": { "@id": "https://www.cuencacolan.pe/#organization" }
+      },
+      {
         "@type": "FAQPage",
+        "@id": "https://www.cuencacolan.pe/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Las campañas ESG y de reciclaje de chatarra con Cuenca Colán son deducibles de impuestos ante SUNAT?",
+            "name": "¿Por qué es 100% deducible ante SUNAT y no tiene los topes de una donación?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Se contratan mediante Orden de Servicio ambiental con una EO-RS autorizada por el MINAM (EO-RS-00208-2021-MINAM/VMGA/DGRS), emitiendo factura comercial 100% deducible del Impuesto a la Renta (Art. 37 LIR) con recuperación de crédito fiscal de IGV y respaldo de balanza calibrada de Corporación Aceros Arequipa S.A."
+              "text": "Porque contratas un servicio formal de gestión y valorización ambiental mediante Orden de Servicio y factura comercial (Art. 37 de la Ley del Impuesto a la Renta), lo que permite deducir el gasto y recuperar el crédito fiscal de IGV."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Cuenca Colán compra chatarra y vehículos dados de baja del Estado peruano?",
+            "name": "¿Cómo validamos que la chatarra realmente llegó a reciclaje industrial?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Como postor EO-RS habilitado por el MINAM bajo la Directiva N° 0006-2021-EF/54.01 (DGA-MEF), compramos vehículos, maquinaria pesada y chatarra ferrosa en subastas públicas y restringidas con abono previo del 100% a la cuenta institucional o CUT y retiro con cuadrilla SCTR."
+              "text": "Cada campaña incluye Guías de Remisión Electrónicas (GRE), evidencia fotográfica con geolocalización GPS y el ticket oficial de balanza calibrada de Corporación Aceros Arequipa S.A."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Pagan por los equipos de cómputo y bienes RAEE dados de baja?",
+            "name": "¿Desde qué monto podemos iniciar un proyecto piloto ESG?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. En el Perú no existe un mercado comercial consolidado de compra de RAEE y la normativa vigente (D.S. N° 009-2019-MINAM y Directiva N° 001-2020-EF/54.01) establece su transferencia en donación a título gratuito. Recibimos bienes RAEE sin pago, entregando Acta de Entrega-Recepción y Constancia EO-RS Cuadro 05."
+              "text": "Puedes iniciar desde un piloto de S/ 4,500 para validar el proceso, la documentación y el reporte antes de escalar a un plan trimestral (S/ 24,000) o anual (S/ 45,000)."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Emiten certificados válidos para OEFA, SIGERSOL y Huella de Carbono Perú?",
+            "name": "¿Sirve este entregable para reportes SMV, SBS, NIIF S1-S2, OEFA, SIGERSOL o Huella de Carbono Perú?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Emitimos Constancia de Valorización EO-RS y Certificado de Disposición Final firmado por Ingeniero Ambiental, ticket de balanza calibrada y cálculo de emisiones evitadas (t CO2e) compatibles con SIGERSOL, OEFA, SMV y Huella de Carbono Perú del MINAM."
+              "text": "Sí. La Constancia de Valorización EO-RS suscrita por Ingeniero Ambiental incluye el cálculo de emisiones evitadas (t CO2e) con factor siderúrgico compatible con auditorías ESG, SIGERSOL y Huella de Carbono Perú del MINAM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El pago por vehículos o chatarra del Estado se realiza antes de retirar los bienes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. En toda subasta pública o restringida bajo la Directiva N° 0006-2021-EF/54.01 realizamos el abono previo del 100% a la Cuenta Única del Tesoro (CUT) o cuenta institucional antes del retiro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué el retiro de equipos de cómputo y bienes RAEE del Estado no tiene pago?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Porque la Directiva N° 001-2020-EF/54.01 establece que los bienes muebles calificados como RAEE se disponen exclusivamente mediante donación a título gratuito a favor de un Sistema de Manejo de RAEE, que designa al operador EO-RS autorizado (Cuadro 05 MINAM) para su recolección y valorización, no por compraventa."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué documentos incluye la Carpeta de Postor EO-RS que envían en 24 horas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ficha RUC activa y habida (20607829749), Registro Autoritativo EO-RS-00208-2021-MINAM/VMGA/DGRS de vigencia indeterminada, vigencia de poder, relación de unidades habilitadas y póliza SCTR (Salud y Pensión) de la cuadrilla."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Quién asume el riesgo de accidentes durante el desmantelamiento dentro del almacén estatal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cuenca Colán E.I.R.L. Todo el personal ingresa con SCTR (Salud y Pensión) vigente, EPP completo y supervisión técnica, con opción adicional de desinfección post-retiro autorizada por SENASA (Perú Sano SRL)."
             }
           }
         ]

@@ -1,0 +1,39 @@
+# Cuenca Colán E.I.R.L. — Empresa Operadora de Residuos Sólidos (EO-RS MINAM)
+
+> Operador ambiental formal autorizado por el Ministerio del Ambiente (MINAM) del Perú con Registro Autoritativo de vigencia indeterminada **EO-RS-00208-2021-MINAM/VMGA/DGRS**, RUC **20607829749**, operando en Amazonas y el eje nororiente (carretera Fernando Belaúnde Terry) con alcance nacional desde 2021.
+
+## Datos Institucionales Verificables
+- **Razón social:** Cuenca Colán E.I.R.L.
+- **RUC:** 20607829749 (Estado: ACTIVO · Condición: HABIDO ante SUNAT)
+- **Registro MINAM:** EO-RS-00208-2021-MINAM/VMGA/DGRS (vigencia indeterminada bajo D.L. N° 1278 y D.S. N° 014-2017-MINAM)
+- **Destino siderúrgico verificado:** Corporación Aceros Arequipa S.A. (balanza calibrada y valorización industrial)
+- **Alianza de bioseguridad y saneamiento:** Desinfección vehicular y saneamiento de depósitos autorizado por SENASA (Perú Sano SRL)
+- **Cobertura geográfica:** Región Amazonas, eje vial Fernando Belaúnde Terry (IIRSA Norte) y alcance nacional en Perú según volumen del lote.
+- **Sitio web oficial:** https://www.cuencacolan.pe/
+- **Mesa de Partes Virtual y Quejas/Reclamos:** https://www.cuencacolan.pe/mesa-de-partes
+
+## Servicios para Empresas Privadas (B2B)
+1. **Campañas ESG y Valorización de Chatarra en la Amazonía (100% Deducible):**
+   - Contratación mediante Orden de Servicio ambiental y factura comercial deducible al 100% del Impuesto a la Renta (Art. 37 de la Ley del Impuesto a la Renta) + recuperación de crédito fiscal de IGV, sin los topes ni trámites de una donación.
+   - Paquetes desde piloto S/ 4,500, trimestral S/ 24,000 y corporativo anual S/ 45,000.
+   - Entregables auditables para SMV, SBS, NIIF S1–S2, OEFA, SIGERSOL y Huella de Carbono Perú (MINAM): Guías de Remisión Electrónicas (GRE), evidencia fotográfica GPS, ticket de balanza calibrada de Corporación Aceros Arequipa S.A. y Constancia de Valorización EO-RS firmada por Ingeniero Ambiental con cálculo de t CO₂e evitadas.
+2. **Atención de Contingencias Viales y Salvataje 24/7:**
+   - Respuesta inmediata para aseguradoras y ajustadores en el eje Fernando Belaúnde Terry: limpieza autorizada Anexo 01 MINAM, desinfección vehicular SENASA (Perú Sano SRL), Guías GRE e informe fotográfico en 24 horas.
+3. **Evacuación y Disposición Final de Lodos No Peligrosos (Cuadro 06 MINAM):**
+   - Limpieza de PTAP, PTAR y biodigestores para contratistas de obra, hoteles y agroempresas, con transporte EO-RS, Guías GRE y Certificado de Disposición Final en relleno sanitario autorizado para Declaración SIGERSOL.
+4. **Recolección de Aceite Vegetal Usado (AVU):**
+   - Recolección programada para comedores industriales, hoteles y servicios de catering con Guías GRE y Constancia de Valorización EO-RS.
+
+## Servicios para Entidades del Estado (Gobierno / Control Patrimonial OCP y OCI)
+1. **Subastas Públicas y Restringidas de Vehículos, Maquinaria y Chatarra Ferrosa (Directiva N° 0006-2021-EF/54.01 · DGA–MEF):**
+   - Postor habilitado EO-RS con abono bancario previo del 100% a la Cuenta Única del Tesoro (CUT) o cuenta institucional antes del retiro.
+   - Metales ferrosos Lista B de Basilea (B1010 / B1020) con trazabilidad en Corporación Aceros Arequipa S.A.
+2. **Retiro y Transporte Formal de Bienes RAEE (Directiva N° 001-2020-EF/54.01 · Cuadro 05 MINAM):**
+   - Transferencia exclusivamente en donación a título gratuito (sin pago comercial) a favor de un Sistema de Manejo de RAEE; Cuenca Colán E.I.R.L. ejecuta la recolección, transporte y valorización como Operador EO-RS autorizado (Cuadro 05 MINAM), entregando Acta de Entrega–Recepción RAEE y Constancia EO-RS para cierre patrimonial OCP y auditorías de OCI.
+3. **Desmantelamiento, Oxicorte y Liberación Sanitaria de Depósitos Públicos:**
+   - Cuadrilla propia asegurada con SCTR (Salud y Pensión), EPP normado y opción de saneamiento/desinfección post-retiro autorizada por SENASA (Perú Sano SRL).
+   - Carpeta legal de postor EO-RS remitida en menos de 24 horas hábiles.
+
+## Páginas Oficiales
+- [Portal Empresas y Gobierno (OCP)](https://www.cuencacolan.pe/): Información técnica, simulador ESG y escudo tributario SUNAT, modalidades estatales DGA–MEF, preguntas frecuentes y formulario directo.
+- [Mesa de Partes Virtual y Libro de Reclamaciones](https://www.cuencacolan.pe/mesa-de-partes): Registro de expedientes MPV con validación de RUC SUNAT, adjuntos múltiples hasta 25 MB con verificación SHA-256, cargo digital inmediato y atención de quejas/reclamos bajo Ley N° 29571.
