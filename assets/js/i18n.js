@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Sistema Bilingüe Nativo ES / EN — Cuenca Colán E.I.R.L. (EO-RS-00208-2021-MINAM)
  * - Guarda preferencia en localStorage y soporta ?lang=en en la URL.
  * - Traduce instantáneamente tanto la portada como Mesa de Partes y los módulos JS.
